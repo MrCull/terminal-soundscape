@@ -27,6 +27,15 @@ class EquipmentTest(unittest.TestCase):
                 self.assertEqual(hashlib.sha256((root / track['file']).read_bytes()).hexdigest(),
                                  track['sha256'])
 
+    def test_field_landings(self):
+        clips = [self.bank['Landing-' + kind] for kind in ('heavy', 'square', 'light')]
+        self.assertEqual(len({t['source']['start'] for t in clips}), 3)
+        for t in clips:
+            self.assertFalse(t['loop'])
+            self.assertFalse(t['source'].get('hybrid'))
+            self.assertTrue(t['source']['attribution'])
+            self.assertIn('contact', t['events'])
+
     def test_moves(self):
         moves = json.loads((root / 'moves.json').read_text())
         self.assertEqual(set(moves), {'sts', 'asc', 'shc', 'truck', 'vessel'})

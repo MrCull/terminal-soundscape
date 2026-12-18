@@ -111,9 +111,6 @@ def strike(t, pitch, decay):
 
 
 cues = {
-    'Landing-heavy': ('Container landing', 'Low four-corner thud with long steel resonance'),
-    'Landing-square': ('Container landing', 'Close-spaced contacts for a level placement'),
-    'Landing-light': ('Container landing', 'Higher, shorter shell ring for a light load'),
     'Twistlock-engage': ('Spreader lock', 'Latch followed by a tight double click'),
     'Twistlock-release': ('Spreader unlock', 'Double click followed by a return knock'),
     'Lock-pair': ('Spreader lock', 'Two lower clacks as the pins seat'),
@@ -131,12 +128,15 @@ for name, pitch, offsets, decay in [
     ('Unlock-snap', 3.95, [0,.042,.066,.092], .25),
     ('Couple-pin', 1.91, [0,.155,.19], .59),
     ('Couple-jaws', 1.45, [0,.031,.24,.28], .72),
-    ('Landing-heavy', .89, [0,.026,.087,.19], 1.35),
-    ('Landing-square', 1.03, [0,.012,.053], 1),
-    ('Landing-light', 1.24, [0,.043,.12], .72),
     ('Twistlock-engage', 4.3, [0,.118,.132], .31),
     ('Twistlock-release', 3.6, [0,.021,.193], .39),
 ]:
+    if name == 'Twistlock-engage':
+        # Preserve the seeded noise stream after retiring the three synth landings.
+        for decay_old, offsets_old in [(1.35,[0,.026,.087,.19]), (1,[0,.012,.053]), (.72,[0,.043,.12])]:
+            for offset in offsets_old:
+                rng.uniform()
+                rng.standard_normal(int(rate*(decay_old*1.55+.35))-round(rate*offset))
     t = np.arange(int(rate*(decay*1.55+.35))) / rate
     x = np.zeros_like(t)
     for i, delay in enumerate(offsets):

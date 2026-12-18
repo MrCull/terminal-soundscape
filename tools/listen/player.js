@@ -89,7 +89,7 @@ chooseMove()
 const cache=new Map()
 async function decode(t){
  if(!cache.has(t.id)){
-  cache.set(t.id,fetch(t.file).then(r=>{
+  cache.set(t.id,fetch(t.file+'?v='+t.sha256.slice(0,12)).then(r=>{
    if(!r.ok)throw Error(r.status)
    return r.arrayBuffer()
   }).then(b=>context.decodeAudioData(b)).catch(e=>{cache.delete(t.id);throw e}))
@@ -413,5 +413,6 @@ document.addEventListener('keydown',e=>{
  if(e.code==='Space'){e.preventDefault();toggle(current)}
 })
 $('#summary').textContent=tracks.length+' sounds · '+new Set(tracks.map(t=>t.group)).size+' scenarios · Matched at −24 LUFS'
+$('#search input').value=new URLSearchParams(location.search).get('q')||''
 adjust()
 render()

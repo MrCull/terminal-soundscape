@@ -15,6 +15,9 @@ STACK = 'WWS_Containerreachstackers'
 
 # name, family, source, offset, length (before loop overlap), loop, low cut, listening cue
 takes = [
+    ('Landing-heavy', 'Container landing', GANTRY, 68.71, 1.04, False, 45, 'Deep slam followed by a rolling second thump during ship loading at Rauma.'),
+    ('Landing-square', 'Container landing', GANTRY, 61.11, .49, False, 66, 'Single blunt knock with a hollow steel tail at Rauma. Cut before the following squeal.'),
+    ('Landing-light', 'Container landing', GANTRY, 21.13, .86, False, 85, 'Bright uneven pair of clacks with a short trailing chatter at Rauma.'),
     ('Quay-impact', 'Container landing', GANTRY, 78.59, 1.31, False, 85, 'A sharp knock and a second, higher rattle during loading at Rauma.'),
     ('Quay-hiss', 'Truck brake', GANTRY, 31.53, 1.1, False, 440, 'A short air release in the crane recording, useful as a brake substitute.'),
     ('Rauma-horn', 'Crane start', GANTRY, 94.05, 1.01, False, 240, 'One clear horn over the quay. The signalling vehicle is uncertain.'),

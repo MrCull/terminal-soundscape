@@ -20,7 +20,7 @@ groups = {
     'Vessels': 'Vessel movement|Vessel engine|Deck machinery|Vessel signal|Engine telegraph',
     'Signals': 'Crane start|Gate clearance|Gate rejection|Reversing alarm',
 }
-featured = ['Box-loaded','Hoist-take-up','Quay-impact','Rockaway-diesel','Telegraph-double',
+featured = ['Landing-heavy','Landing-square','Landing-light','Box-loaded','Hoist-take-up','Quay-impact','Rockaway-diesel','Telegraph-double',
             'Carrier-pass','Hobe-tide','Rail-squeal','Latch-seated','Box-empty','Trolley-run',
             'Niehl-evening','Chain-tension','Ice-hall','Nixe-whistle','Dortmund-pair']
 scenes = [
