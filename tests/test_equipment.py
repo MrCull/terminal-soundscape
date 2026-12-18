@@ -27,6 +27,19 @@ class EquipmentTest(unittest.TestCase):
                 self.assertEqual(hashlib.sha256((root / track['file']).read_bytes()).hexdigest(),
                                  track['sha256'])
 
+    def test_curated_bank(self):
+        self.assertEqual({p.name for p in root.glob('*.wav')},
+                         {t['file'] for t in self.bank.values()})
+        for t in self.bank.values():
+            self.assertGreaterEqual(min(t['ratings'].values()), 3)
+            self.assertEqual(t['review'] == 'review-for-replacement',
+                             t['ratings']['usefulness'] == 3)
+        short = [t for t in self.bank.values() if t['loop'] and t['seconds'] <= 4]
+        for key in ('sts', 'asc', 'shc', 'truck', 'vessel', 'harbour'):
+            self.assertTrue(any(key in t['equipment'] for t in short), key)
+        for name in ('Gull-single', 'Gull-answer', 'Gull-flock'):
+            self.assertFalse(self.bank[name]['loop'])
+
     def test_field_landings(self):
         clips = [self.bank['Landing-' + kind] for kind in ('heavy', 'square', 'light')]
         self.assertEqual(len({t['source']['start'] for t in clips}), 3)

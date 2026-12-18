@@ -15,19 +15,48 @@ STACK = 'WWS_Containerreachstackers'
 
 # name, family, source, offset, length (before loop overlap), loop, low cut, listening cue
 takes = [
+    ('Shuttle-glide', 'AGV travel', ICE, 94, 3.5, True, 130, 'Smooth ice plant whir as a distant electric drive proxy.'),
+    ('Dock-warning', 'Crane start', 'aporee-41806-47658', 252.53, 1.04, False, 310, 'Shorter Seahouses recovery signal for crane motion.'),
+    ('Pump-hold', 'Forklift hydraulics', 'aporee-26870-30981', 105, 2.5, True, 120, 'Steady high motor buzz from a cooling plant for a hydraulic lift.'),
+    ('Rail-glide', 'RMG rail crane', RAIL, 385, 3.5, True, 70, 'Continuous freight rolling texture for long gantry travel.'),
+    ('RTG-roll', 'RTG yard crane', STACK, 71.9, 3.5, True, 46, 'Reach stacker engine in the yard as a rubber-tyred gantry proxy.'),
+    ('Back-up', 'Reversing alarm', STACK, 50, 2.5, True, 470, 'Warning beeps amid moving equipment at Rauma.'),
+    ('Pin-seat', 'Spreader lock', GANTRY, 58.63, .68, False, 105, 'Single hollow contact from ship loading as a latch proxy.'),
+    ('Pin-return', 'Spreader unlock', GANTRY, 51.18, .94, False, 175, 'Chattering series of contacts as pins withdraw. Ship loading proxy.'),
+    ('Carrier-roll', 'Straddle carrier', STACK, 34, 3.5, True, 52, 'Reach stacker engine as a wheeled carrier travel bed.'),
+    ('Fifth-wheel', 'Trailer coupling', STACK, 23.69, 1.25, False, 78, 'Two separated impacts during truck handling for a hitch closing.'),
+    ('Trolley-glide', 'Trolley traverse', GANTRY, 82, 3.5, True, 90, 'Continuous crane texture for a trolley in motion.'),
+    ('Valve-release', 'Truck brake', GANTRY, 61.61, 1.03, False, 650, 'Brief squealing air sound from the gantry recording for a brake release.'),
+    ('Tug-drive', 'Yard tractor drive', 'port-gdynia-lorries', 53.1, 2.5, True, 52, 'Passing road lorry used for a terminal tug rolling under load.'),
+    ('Tug-idle', 'Yard tractor engine', 'aporee-41806-47658', 375, 3.5, True, 43, 'Low diesel bed from a lifeboat recovery as a waiting tug substitute.'),
+
+    ('Muggia-ripples', 'Waterline', 'aporee-19669-22848', 20, 4.5, True, 80, 'Light water bubbling over a soft distant motor. Quiet waterfront bed.'),
+    ('Trieste-lapping', 'Waterline', 'aporee-19779-22967', 134, 3.5, True, 110, 'Water lapping against the quay with distant harbour traffic.'),
+    ('Hobe-waves', 'Waterline', 'aporee-28762-33129', 63, 4.5, True, 95, 'Continuous breaking waves for an exposed waterfront.'),
+    ('Gull-single', 'Harbour', 'aporee-54232-62000', 81.93, .68, False, 390, 'One short seagull cry at Reine. Trigger sparingly over light water.'),
+    ('Gull-answer', 'Harbour', 'aporee-54232-62000', 82.69, 1.48, False, 350, 'Two rising gull calls above the Norwegian fishing harbour.'),
+    ('Gull-flock', 'Harbour', 'aporee-54232-62000', 89.32, 2.22, False, 410, 'A brief chorus of seagulls for the outer harbour.'),
+    ('Quay-klaxon', 'Crane start', 'aporee-41806-47658', 334.62, 1.18, False, 280, 'Movement warning from the Seahouses lifeboat recovery operation. Crane start proxy.'),
+    ('Tractor-pull', 'Yard tractor drive', 'aporee-41806-47658', 342, 3.5, True, 45, 'Loaded diesel rumble during tracked tractor recovery. Yard tug proxy.'),
+    ('Tractor-hum', 'Yard tractor engine', 'aporee-41806-47658', 369, 2.5, True, 40, 'Steady machinery at Seahouses for a waiting tug. Engine state unconfirmed.'),
+    ('Rail-travel', 'RMG rail crane', RAIL, 379, 2.5, True, 55, 'Freight wheels rolling at Bratislava as a rail gantry travel substitute.'),
+    ('STS-traverse', 'STS gantry crane', GANTRY, 34, 3.5, True, 55, 'Short machinery bed from the Rauma ship crane for trolley travel.'),
+    ('Stacker-roll', 'Reach stacker', STACK, 68.82, 2.5, True, 55, 'Short travel texture from the reach stacker operation. Also suits a shuttle.'),
+    ('Truck-roll', 'Truck traffic', 'port-gdynia-lorries', 43, 3.5, True, 52, 'Gdynia road noise for short truck movements.'),
+    ('Berth-hum', 'Vessel engine', FERRY, 34, 2.5, True, 38, 'Ferry diesel under load for low-speed ship motion.'),
+    ('Cooler-air', 'Reefer', ICE, 115, 3.5, True, 68, 'Short steady ice plant fan for refrigerated stacks.'),
+    ('Yard-distant', 'Terminal yard', 'aporee-18867-21882', 121, 4.5, True, 72, 'Distant industrial activity to sit behind water and gulls.'),
+
     ('Landing-heavy', 'Container landing', GANTRY, 68.71, 1.04, False, 45, 'Deep slam followed by a rolling second thump during ship loading at Rauma.'),
     ('Landing-square', 'Container landing', GANTRY, 61.11, .49, False, 66, 'Single blunt knock with a hollow steel tail at Rauma. Cut before the following squeal.'),
     ('Landing-light', 'Container landing', GANTRY, 21.13, .86, False, 85, 'Bright uneven pair of clacks with a short trailing chatter at Rauma.'),
     ('Quay-impact', 'Container landing', GANTRY, 78.59, 1.31, False, 85, 'A sharp knock and a second, higher rattle during loading at Rauma.'),
     ('Quay-hiss', 'Truck brake', GANTRY, 31.53, 1.1, False, 440, 'A short air release in the crane recording, useful as a brake substitute.'),
-    ('Rauma-horn', 'Crane start', GANTRY, 94.05, 1.01, False, 240, 'One clear horn over the quay. The signalling vehicle is uncertain.'),
-    ('Dortmund-pair', 'Crane start', 'WWS_ContainerTerminalatthePortofDortmund', 59.34, 1.52, False, 310, 'Two high calls above the yard traffic.'),
     ('Stacker-tail', 'Reach stacker', STACK, 88.12, 2.79, False, 54, 'A mechanical scrape ends with a low clunk in the reach stacker recording.'),
     ('Gothenburg-strike', 'Steel contact', METAL, 42.39, .85, False, 67, 'A bright strike with a short reflection at Gotenius shipyard.'),
     ('Gothenburg-return', 'Steel contact', METAL, 43.21, 1.91, False, 66, 'Two spaced knocks with a lighter return in between.'),
     ('Cab-toggle', 'Cab controls', CAB, 13.01, .86, False, 170, 'Small mechanical click in a waste crane cabin.'),
     ('Cab-detent', 'Cab controls', CAB, 14.77, .91, False, 150, 'A heavier double click over a soft motor bed.'),
-    ('Nixe-whistle', 'Vessel signal', 'warning-wws-nixe-whistle', 1.61, 5.98, False, 100, 'A steam whistle swells into a sustained blast then cuts off.'),
     ('Telegraph-double', 'Engine telegraph', BELL, .79, 1.55, False, 140, 'Two close bell strikes from the Sołdek engine telegraph.'),
     ('Telegraph-triple', 'Engine telegraph', BELL, 2.36, 2.25, False, 140, 'Three strikes with a long bright decay.'),
     ('Rail-squeal', 'Rail shunting', RAIL, 134.82, 3.72, False, 70, 'Sharp wheel squeal and clatter at Bratislava cargo port.'),
@@ -41,7 +70,6 @@ takes = [
     ('Rockaway-diesel', 'Vessel engine', FERRY, 30, 9.5, True, 33, 'NYC ferry diesel with audible pitch movement and hull vibration.'),
     ('Breskens-departure', 'Vessel engine', 'aporee-42868-48871', 181, 12.5, True, 35, 'Low beating propeller texture from a departing ferry.'),
     ('Niehl-evening', 'Terminal yard', 'aporee-18867-21882', 110, 18.5, True, 40, 'Distant container yard traffic with occasional ticks at Cologne.'),
-    ('Niehl-gull', 'Harbour', 'aporee-18867-21880', 53, 9.5, True, 60, 'A high call above an evening engine bed at the Rhine container port.'),
 ]
 
 
@@ -81,6 +109,18 @@ def render(sources, save, digest, rate):
         credit = dict(credits[base], hybrid=True)
         credit['changes'] += ' ' + edit
         save(name, x, loop, credit, group, description)
+
+    # Lower a recorded movement horn to approximate a small workboat signal.
+    horn = cache['Quay-klaxon']
+    y = signal.resample_poly(horn[:int(.79*rate)], 3, 1)
+    hybrid('Workboat-call', 'Vessel signal', 'Quay-klaxon', fade(y, rate, .18, .55),
+           'Low harbour signal made from a slowed recovery klaxon. Workboat proxy.',
+           'Resampled to one third speed with a softened tail.')
+
+    short = signal.resample_poly(cache['Dock-warning'][:int(.69*rate)], 5, 2)
+    hybrid('Harbour-toot', 'Vessel signal', 'Dock-warning', fade(short, rate, .13, .38),
+           'Short higher-pitched harbour call for manoeuvring. Recovery horn proxy.',
+           'Trimmed and slowed to 40 percent speed.')
 
     rng = np.random.default_rng(9127)
     for name, group, base, speed, gaps, body, description in [
