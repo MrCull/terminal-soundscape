@@ -1,0 +1,22 @@
+{
+  "sts": {
+    "parts": ["STS-pickup", "STS-carry", "STS-putdown"],
+    "triggers": ["Spreader acquires box", "Loaded trolley travel during carrying or loading", "Box lands on ground position or vessel"]
+  },
+  "asc": {
+    "parts": ["ASC-pickup", "ASC-carry", "ASC-putdown"],
+    "triggers": ["locking", "Loaded travel to slot or pad after lifting", "Contact before unlocking"]
+  },
+  "shc": {
+    "parts": ["SHC-pickup", "SHC-carry", "SHC-putdown"],
+    "triggers": ["locking", "routing-loaded while driving", "End of lowering before unlocking"]
+  },
+  "truck": {
+    "parts": ["Truck-start", "Truck-drive", "Truck-stop"],
+    "triggers": ["Drive begins", "Driving to holding, stall or exit", "Drive ends at rest"]
+  },
+  "vessel": {
+    "parts": ["Vessel-approach", "Vessel-berth", "Vessel-departure"],
+    "triggers": ["mooring", "berthed", "unmooring"]
+  }
+}

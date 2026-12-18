@@ -9,12 +9,15 @@ import wave
 
 here = Path(__file__).resolve().parent
 bank = here.parents[1] / 'starter'
+sys.path.insert(0, str(bank))
+from equipment import labels
+
 groups = {
-    'Cranes': 'Crane hoist|STS gantry crane|RTG yard crane|RMG rail crane|Mobile harbour crane|Trolley traverse|Cab controls',
+    'Cranes': 'STS movement|ASC movement|Crane hoist|STS gantry crane|RTG yard crane|RMG rail crane|Mobile harbour crane|Trolley traverse|Cab controls',
     'Containers': 'Container landing|Spreader lock|Spreader unlock|Steel contact|Reefer',
-    'Vehicles': 'Yard tractor engine|Yard tractor drive|Truck traffic|Truck brake|Trailer coupling|Reach stacker|AGV travel|Straddle carrier|Forklift hydraulics',
+    'Vehicles': 'Truck movement|SHC movement|Yard tractor engine|Yard tractor drive|Truck traffic|Truck brake|Trailer coupling|Reach stacker|AGV travel|Straddle carrier|Forklift hydraulics',
     'Port & rail': 'Rail shunting|Terminal yard|Harbour|Waterline',
-    'Vessels': 'Vessel engine|Deck machinery|Vessel signal|Engine telegraph',
+    'Vessels': 'Vessel movement|Vessel engine|Deck machinery|Vessel signal|Engine telegraph',
     'Signals': 'Crane start|Gate clearance|Gate rejection|Reversing alarm',
 }
 featured = ['Box-loaded','Hoist-take-up','Quay-impact','Rockaway-diesel','Telegraph-double',
@@ -54,7 +57,8 @@ def build(dest):
     assert set(featured) <= ids
     assert all(name in ids for _,_,layers in scenes for name,_,_ in layers)
     tracks.sort(key=lambda a: featured.index(a['id']) if a['id'] in featured else len(featured))
-    data = dict(tracks=tracks, scenes=scenes, categories=list(groups))
+    moves = json.loads((bank/'moves.json').read_text())
+    data = dict(equipment=labels, moves=moves, tracks=tracks, scenes=scenes, categories=list(groups))
     (dest/'library.json').write_text(json.dumps(data,ensure_ascii=False))
 
 

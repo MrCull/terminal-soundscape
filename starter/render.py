@@ -9,6 +9,8 @@ from scipy import signal
 from scipy.io import wavfile
 
 import yard
+import motion
+import equipment
 
 out = Path(__file__).parent
 rate = 32000
@@ -210,16 +212,18 @@ for name, freq, envelope, group, desc in [
     save(name, envelope*y, group=group, description=desc)
 
 yard.render(sources, save, digest, rate)
+motion.render(bank, out, save, rate)
 
 bank.sort(key=lambda a: a['group'])
 lines = ['# Astra sound index', '', 'All clips are audition drafts. See [pack notes](README.md) and [credits](bank.json).', '',
-         '| Scenario | WAV | Origin | Playback | Description |', '|---|---|---|---|---|']
+         '| Scenario | WAV | Origin | Playback | Description | Equipment | Realism | Sim use |', '|---|---|---|---|---|---|---|---|']
 for a in bank:
+    equipment.annotate(a)
     kind = 'Synth'
     if isinstance(a['source'], dict):
         kind = 'Hybrid' if a['source'].get('hybrid') else 'Field'
     mode = 'Loop' if a['loop'] else 'Once'
-    lines.append(f"| {a['group']} | [{a['id']}]({a['file']}) | {kind} | {mode} · {a['seconds']:.2f}s | {a['description']} |")
+    lines.append(f"| {a['group']} | [{a['id']}]({a['file']}) | {kind} | {mode} · {a['seconds']:.2f}s | {a['description']} | {', '.join(a['equipment'])} | {a['ratings']['realism']}/5 | {a['ratings']['usefulness']}/5 |")
 (out/'CATALOGUE.md').write_text('\n'.join(lines)+'\n')
 
 (out/'bank.json').write_text(json.dumps(bank, indent=2, ensure_ascii=False)+'\n')

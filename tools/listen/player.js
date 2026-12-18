@@ -15,7 +15,7 @@ function icon(k,size=19){
  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${['play','pause','next','prev'].includes(k)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[k]}"/></svg>`
 }
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
-const {tracks,scenes,categories}=await fetch('library.json').then(r=>r.json()).catch(e=>{
+const {tracks,scenes,categories,equipment,moves}=await fetch('library.json').then(r=>r.json()).catch(e=>{
  $('#summary').textContent='Library unavailable. Refresh to try again.'
  throw e
 })
@@ -36,6 +36,56 @@ function update(t,props){
 }
 let results=[],category='All sounds',saved=false,current=tracks[0],running=false,repeat=false
 let context, master, source, start=0, offset=0, version=0
+const fleet=$('#equipment'), machine=$('#machine')
+const twin=document.createElement('optgroup'), extra=document.createElement('optgroup')
+twin.label='Terminal Twin'
+extra.label='Other equipment & environments'
+fleet.append(twin,extra)
+for(const [key,label] of Object.entries(equipment)){
+ const count=tracks.filter(t=>t.equipment.includes(key)).length
+ const group=moves[key]?twin:extra
+ group.append(new Option(label+' ('+count+')',key))
+ if(moves[key])machine.add(new Option(label,key))
+}
+let stage=-1, envelope, pausedPart=-1
+function setStage(index){
+ stage=index
+ $('#finish').disabled=index!==1
+ $('#phase').textContent=['Starting…','Looping until you finish','Ending…'][index]||'Start a move or play any part below.'
+ for(const [i,b] of [...$('#parts').children].entries())b.classList.toggle('active',i===index)
+}
+function playPart(i){
+ launch(byId.get(moves[machine.value].parts[i]),0,i)
+}
+function chooseMove(){
+ pausedPart=-1
+ if(stage>=0){stop();offset=0;paint()}
+ const move=moves[machine.value]
+ $('#parts').replaceChildren(...move.parts.map((id,i)=>{
+  const b=document.createElement('button')
+  b.textContent=(i===1?'↻ ':'▶ ')+name(byId.get(id))
+  b.title=move.triggers[i]
+  b.onclick=()=>i===0?launch(byId.get(id)):playPart(i)
+  return b
+ }))
+ setStage(-1)
+}
+$('#moves').onclick=()=>{
+ const panel=$('#cycle')
+ panel.hidden=!panel.hidden
+ $('#moves').setAttribute('aria-expanded',!panel.hidden)
+ $('#moves').textContent=panel.hidden?'▶ Try a movement':'Close movement'
+ if(panel.hidden&&stage>=0){stop();offset=0;paint()}
+}
+machine.onchange=chooseMove
+fleet.onchange=()=>{
+ if(moves[fleet.value]){machine.value=fleet.value;chooseMove()}
+ render()
+}
+$('#begin').onclick=()=>playPart(0)
+$('#finish').onclick=()=>playPart(2)
+chooseMove()
+
 const cache=new Map()
 async function decode(t){
  if(!cache.has(t.id)){
@@ -72,17 +122,24 @@ function position(){
 }
 function stop(){
  version++
+ setStage(-1)
  if(source){
   source.onended=null
-  source.stop()
-  source.disconnect()
+  const now=context.currentTime
+  envelope.gain.cancelScheduledValues(now)
+  envelope.gain.setValueAtTime(envelope.gain.value,now)
+  envelope.gain.linearRampToValueAtTime(0,now+.07)
+  source.stop(now+.08)
   source=null
  }
  running=false
 }
-async function launch(t,at=0){
+async function launch(t,at=0,part=-1){
  stop()
- if(t!==current)repeat=!!t.loop
+ pausedPart=-1
+ setStage(part)
+ if(t!==current||part>=0)repeat=!!t.loop
+
  current=t
  offset=at
  running=true
@@ -96,13 +153,26 @@ async function launch(t,at=0){
    adjust()
   }
   await context.resume()
+  if(part===0){
+   for(const id of moves[machine.value].parts.slice(1))decode(byId.get(id)).catch(()=>{})
+  }
   const data=await buffer(t)
   if(ticket!==version)return
   source=context.createBufferSource()
   source.buffer=data
   source.loop=repeat
-  source.connect(master)
-  source.onended=()=>{if(version===ticket){stop();offset=0;paint()}}
+  envelope=context.createGain()
+  source.connect(envelope).connect(master)
+  if(t.loop){
+   envelope.gain.setValueAtTime(0,context.currentTime)
+   envelope.gain.linearRampToValueAtTime(1,context.currentTime+.09)
+  }
+  source.onended=()=>{
+   if(version!==ticket)return
+   source=null
+   if(part===0){playPart(1);return}
+   stop();offset=0;paint()
+  }
   start=context.currentTime-at
   source.start(0,at)
  }catch(e){
@@ -115,12 +185,14 @@ async function launch(t,at=0){
 }
 function toggle(t){
  if(t===current&&running){
+  pausedPart=stage
   offset=position()
   stop()
   paint()
- }else launch(t,t===current?offset:0)
+ }else launch(t,t===current?offset:0,t===current?pausedPart:-1)
 }
 function paint(){
+ $('#repeat').disabled=stage>=0
  $('#title').textContent=name(current)
  $('#sub').textContent=current.layers?'Scene mix · Show sounds':current.group+' · '+current.kind
  $('#cover').innerHTML=landscape(art(current),'coverArt')
@@ -174,7 +246,7 @@ $('#repeat').onclick=()=>{
 }
 $('#seek').oninput=e=>{
  const at=Math.min(.9999,e.target.value)*current.seconds
- if(running)launch(current,at)
+ if(running)launch(current,at,stage)
  else{offset=at;progress()}
 }
 function skip(step){
@@ -204,6 +276,13 @@ function details(t){
   add('button','Play full mix').onclick=()=>launch(t)
  }else{
   add('p',t.description)
+  add('p',t.equipment.map(k=>equipment[k]).join(' · '))
+  add('p','Events · '+t.events.join(' / '))
+  for(const [key,label] of [['realism','Realism'],['usefulness','Sim use']]){
+   const n=t.ratings[key]
+   add('p',label+'  '+'★'.repeat(n)+'☆'.repeat(5-n)+'  '+n+'/5')
+  }
+  add('small','Astra estimates for this role. Tags describe possible uses. Check credits for the recorded source.')
   add('p',[t.group,t.kind,t.loop?'Loop':'One-shot',duration(t),t.lufs+' LUFS',t.true_peak_dbtp+' dBTP'].join(' · '))
   add('button','Play from start').onclick=()=>launch(t)
   add('button','Similar sounds').onclick=()=>{
@@ -251,9 +330,12 @@ function row(t){
  const el=document.createElement('div')
  el.className='row'
  el.dataset.id=t.id
+ const keys=fleet.value?[fleet.value,...t.equipment.filter(k=>k!==fleet.value)]:t.equipment
+ const tags=keys.slice(0,3).join(' / ').toUpperCase()+(keys.length>3?' +'+(keys.length-3):'')
  const bars=t.wave.map((v,i)=>'M'+(i*3+1)+' '+(50-v/2)+'v'+Math.max(3,v)).join('')
  const wave='<svg aria-hidden="true" viewBox="0 0 432 100" preserveAspectRatio="none"><path d="'+bars+'" stroke="currentColor" stroke-width="2"/></svg>'
- el.innerHTML=`<button class="circle"></button><button class="name">${name(t)}<small>${t.group}</small></button>
+ el.innerHTML=`<button class="circle"></button><button class="name">${name(t)}<small>${t.group} · ${tags}</small>
+ <small class="rating">★ ${t.ratings.realism} realism · ★ ${t.ratings.usefulness} sim use</small></button>
  <button class="wave" aria-label="Play from position in ${name(t)}">${wave+wave}</button>
  <span>${duration(t)}</span><span class="kind ${t.kind}">${t.kind}</span>
  <span class="mode">${icon(t.loop?'loop':'one',16)}${t.loop?'Loop':'One-shot'}</span>
@@ -285,10 +367,15 @@ function render(){
  results=tracks.filter(t=>{
   if((category!=='All sounds'&&t.category!==category)||(saved&&!notes[t.id]?.saved))return false
   if(kind&&kind!==t.kind||mode&&t.loop!==(mode==='Loop'))return false
-  const wordsInTrack=[t.id,name(t),t.group,t.description,t.kind,t.category,t.source.attribution,notes[t.id]?.text].join(' ').toLowerCase()
+  if(fleet.value&&!t.equipment.includes(fleet.value))return false
+  const wordsInTrack=[...t.events,...t.equipment,...t.equipment.map(k=>equipment[k]),t.id,name(t),t.group,t.description,t.kind,t.category,t.source.attribution,notes[t.id]?.text].join(' ').toLowerCase()
   return words.every(w=>wordsInTrack.includes(w))
  })
  const order=$('#sort').value
+ if(order==='Realism'||order==='Sim use'){
+  const key=order==='Realism'?'realism':'usefulness'
+  results.sort((a,b)=>b.ratings[key]-a.ratings[key])
+ }
  if(order==='Name')results.sort((a,b)=>a.id.localeCompare(b.id))
  if(order==='Shortest'||order==='Longest')results.sort((a,b)=>(a.seconds-b.seconds)*(order==='Shortest'?1:-1))
  for(const button of $('nav').children)pressed(button,category===button.textContent)
@@ -310,7 +397,7 @@ function reset(){
  saved=false
  category='All sounds'
  $('#search input').value=''
- for(const el of document.querySelectorAll('select'))el.selectedIndex=0
+ for(const el of document.querySelectorAll('#options select,#equipment'))el.selectedIndex=0
  render()
 }
 $('#reset').onclick=reset
@@ -319,7 +406,7 @@ $('#filters').onclick=()=>{
  $('#options').hidden=!$('#options').hidden
  $('#filters').setAttribute('aria-expanded',!$('#options').hidden)
 }
-for(const el of document.querySelectorAll('select,#search input'))el.oninput=render
+for(const el of document.querySelectorAll('#options select,#search input'))el.oninput=render
 document.addEventListener('keydown',e=>{
  if($('dialog').open||e.target.matches('input,textarea,select,button')||e.metaKey||e.ctrlKey)return
  if(e.key==='/'){e.preventDefault();$('#search input').focus()}
