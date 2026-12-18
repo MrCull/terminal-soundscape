@@ -1,5 +1,6 @@
 """Exercise the player and optionally the real Terminal Twin playback modules."""
 import argparse
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -24,20 +25,40 @@ def player(page, url):
     page.reload()
     page.wait_for_selector('#takes button')
     assert page.input_value('#pick') == 'Dortmund-warning'
+    first = page.locator('#results .row').first
+    stars = first.locator('.stars')
+    first.locator('.circle').click()
+    stars.first.locator('button').nth(3).click()
+    stars.last.locator('button').nth(4).click()
+    assert first.locator('.filled').count() == 9
+    assert page.locator('dialog[open]').count() == 0
+    assert 'active' in first.get_attribute('class')
+    page.reload()
+    page.wait_for_selector('#takes button')
+    assert stars.first.locator('.filled').count() == 4
+    assert stars.last.locator('.filled').count() == 5
+    stars.first.locator('button').nth(3).click()
+    assert stars.first.locator('.filled').count() == 0
     page.click('#busy')
     page.wait_for_function("document.querySelector('#elapsed').textContent !== '0:00'")
     page.locator('.row .name').first.click()
     page.get_by_text('Hear loop join', exact=True).click()
     page.select_option('#my-verdict', 'Replace')
     page.select_option('#my-realism', '3')
+    assert page.input_value('#my-usefulness') == '5'
     page.fill('#detail textarea', 'Loop test')
     page.keyboard.press('Escape')
+    page.set_viewport_size({'width': 375, 'height': 800})
+    stars.last.locator('button').nth(1).click()
+    assert stars.last.locator('.filled').count() == 2
     page.click('#desk summary')
     page.fill('#reviewer', 'Automated test')
     page.click('#export')
     page.wait_for_function("document.querySelector('#transfer').value.includes('Loop test')")
     page.evaluate("localStorage.clear()")
     saved = page.input_value('#transfer')
+    record = json.loads(saved)['reviews'][first.get_attribute('data-id')]
+    assert (record['realism'], record['usefulness'], record['notes']) == ('3', '2', 'Loop test')
     page.reload()
     page.wait_for_selector('#takes button')
     page.locator('#desk').evaluate('el=>el.open=true')
