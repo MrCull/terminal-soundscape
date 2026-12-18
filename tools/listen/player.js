@@ -318,8 +318,7 @@ function details(t){
   add('legend','My review · saved locally',review)
   for(const [key,title,values] of [
    ['verdict','Verdict',['Unrated','Keep','Replace','Reject']],
-   ['realism','Realism',['—','1','2','3','4','5']],
-   ['usefulness','Sim use',['—','1','2','3','4','5']]
+   ['overall','Overall vote',['—','1','2','3','4','5']]
   ]){
    const field=add('label',title,review)
    const select=add('select','',field)
@@ -373,20 +372,20 @@ function showScenes(){
 }
 $('#collection').onchange=showScenes
 showScenes()
-function starCell(cell,t,key,title){
- cell.innerHTML=`<span><b>${title} · </b>Astra ${t.ratings[key]}/5</span>`
+function starCell(cell,t){
+ cell.innerHTML='<b>My vote</b>'
  const stars=document.createElement('div')
  stars.className='stars'
  stars.setAttribute('role','group')
- stars.setAttribute('aria-label','My '+title.toLowerCase()+' for '+name(t))
+ stars.setAttribute('aria-label','My overall vote for '+name(t))
  cell.append(stars)
  function show(){
-  const score=Number(rating(t)[key])||0
+  const score=Number(rating(t).overall)||0
   for(const [i,button] of [...stars.children].entries()){
    const selected=score===i+1
    pressed(button,selected)
    button.classList.toggle('filled',i<score)
-   button.title=selected?'Clear my rating':title+' · '+(i+1)+' of 5'
+   button.title=selected?'Clear my rating':'Overall · '+(i+1)+' of 5'
   }
  }
  for(let n=1;n<=5;n++){
@@ -394,10 +393,12 @@ function starCell(cell,t,key,title){
   button.textContent='★'
   button.setAttribute('aria-label',n+' of 5')
   button.onclick=()=>{
-   const value=rating(t)[key]===String(n)?'—':String(n)
-   update(t,{opinion:{...rating(t),sha256:t.sha256,[key]:value}})
-   show()
-   updateTally()
+   const value=rating(t).overall===String(n)?'—':String(n)
+   update(t,{opinion:{...rating(t),sha256:t.sha256,overall:value}})
+   if(voteFilter==='all'){
+    show()
+    updateTally()
+   }else render()
   }
   stars.append(button)
  }
@@ -415,14 +416,13 @@ function row(t){
  el.innerHTML=`<button class="circle"></button><button class="name">${name(t)}<small>${t.group} · ${tags}${opinion&&opinion!=='Unrated'?' · '+opinion:''}</small>
  ${t.review==='review-for-replacement'?'<small class="rating">Review for replacement</small>':''}</button>
  <button class="wave" aria-label="Play from position in ${name(t)}">${wave+wave}</button>
- <div class="score"></div><div class="score"></div>
+ <div class="score"></div>
+ <div class="score estimates"><b>Astra</b>Realism ${t.ratings.realism}/5<br>Sim use ${t.ratings.usefulness}/5</div>
  <span>${duration(t)}</span><span class="kind ${t.kind}">${t.kind}</span>
  <span class="mode">${icon(t.loop?'loop':'one',16)}${t.loop?'Loop':'One-shot'}</span>
  <button class="fav" aria-label="Favourite ${name(t)}">${icon('heart')}</button>
  <button class="info" aria-label="Details for ${name(t)}">${icon('info')}</button>`
- const cells=el.querySelectorAll('.score')
- starCell(cells[0],t,'realism','Realism')
- starCell(cells[1],t,'usefulness','Sim use')
+ starCell(el.querySelector('.score'),t)
  el.querySelector('.circle').onclick=()=>toggle(t)
  el.querySelector('.wave').onclick=e=>{
   const rect=e.currentTarget.getBoundingClientRect()
@@ -443,21 +443,30 @@ for(const c of ['All sounds',...categories]){
  button.onclick=()=>{category=c;render()}
  $('nav').append(button)
 }
+let voteFilter='all',matching=[]
+const voted=t=>Number(rating(t).overall)>0
+const voteButtons=document.querySelectorAll('#votes button')
+for(const button of voteButtons)button.onclick=()=>{
+ voteFilter=button.value
+ render()
+}
 function updateTally(){
- const counts=tracks.filter(t=>{
-  const r=rating(t)
-  return +r.realism||+r.usefulness||(r.verdict&&r.verdict!=='Unrated')
- }).length
+ const counts=tracks.filter(voted).length
+ const n=matching.filter(voted).length
+ const totals={all:matching.length,voted:n,pending:matching.length-n}
+ for(const button of voteButtons){
+  pressed(button,button.value===voteFilter)
+  button.querySelector('b').textContent=totals[button.value]
+ }
  const flagged=tracks.filter(t=>['Replace','Reject'].includes(rating(t).verdict)).length
- $('#tally').textContent=counts+' / '+tracks.length+' assessed · '+flagged+' flagged'
+ $('#tally').textContent=counts+' / '+tracks.length+' voted · '+flagged+' flagged'
 }
 function render(){
  const verdict=$('#verdict')
- updateTally()
  $('#compare').hidden=!role.value
  const words=$('#search input').value.toLowerCase().trim().split(/\s+/)
  const kind=$('#origin').value,mode=$('#mode').value,review=$('#review').value
- results=tracks.filter(t=>{
+ matching=tracks.filter(t=>{
   if((category!=='All sounds'&&t.category!==category)||(saved&&!notes[t.id]?.saved))return false
   if(verdict.value&&verdict.value!==(rating(t).verdict||'Unrated'))return false
   if(kind&&kind!==t.kind)return false
@@ -469,6 +478,8 @@ function render(){
   const wordsInTrack=[t.twin,...(pack.profiles[t.twin]?.states||[]),...t.events,t.review==='review-for-replacement'?'review':'',t.loop&&t.seconds<=4?'short loop':'',...t.equipment,...t.equipment.map(k=>equipment[k]),t.id,name(t),t.group,t.description,t.kind,t.category,t.source.attribution,note(t)].join(' ').toLowerCase()
   return words.every(w=>wordsInTrack.includes(w))
  })
+ updateTally()
+ results=matching.filter(t=>voteFilter==='all'||voted(t)===(voteFilter==='voted'))
  const order=$('#sort').value
  if(order==='Realism'||order==='Sim use'){
   const key=order==='Realism'?'realism':'usefulness'
@@ -492,6 +503,7 @@ function render(){
  paint()
 }
 function reset(){
+ voteFilter='all'
  role.value=''
  saved=false
  category='All sounds'
@@ -610,12 +622,12 @@ $('#restore').onclick=()=>{
    const t=byId.get(id)
    if(!t||t.sha256!==r.sha256||typeof r.notes!=='string'||
      ![undefined,'Unrated','Keep','Reject','Replace'].includes(r.verdict)||
-     ![r.realism,r.usefulness].every(x=>[undefined,'—','1','2','3','4','5'].includes(x)))throw Error()
-   changes.push([t,{opinion:{sha256:t.sha256,verdict:r.verdict,realism:r.realism,usefulness:r.usefulness},
+     ![r.overall,r.realism,r.usefulness].every(x=>[undefined,'—','1','2','3','4','5'].includes(x)))throw Error()
+   changes.push([t,{opinion:{sha256:t.sha256,verdict:r.verdict,overall:r.overall,realism:r.realism,usefulness:r.usefulness},
                     text:r.notes,textHash:t.sha256}])
   }
   if(!changes.length)throw Error()
-  if(!confirm('Import '+changes.length+' reviews? This replaces your verdicts and notes for these clips.'))return
+  if(!confirm('Import '+changes.length+' reviews? This replaces your votes, verdicts and notes for these clips.'))return
   for(const [t,change] of changes)update(t,change)
   reviewer.value=data.reviewer
   reviewer.oninput()

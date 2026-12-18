@@ -32,7 +32,7 @@
 <select id="equipment" aria-label="Filter by equipment"><option value="">All equipment</option></select>
 <select id="role" aria-label="Compare Terminal Twin sounds"><option value="">Compare Twin sounds…</option></select>
 <button id="moves" aria-expanded="false">▶ Try a movement</button>
-<span>Click a star to rate · Click it again to clear</span>
+<span>One overall vote · Click the same star to clear</span>
 </section>
 <section id="compare" hidden>
 <strong id="cue"></strong>
@@ -62,7 +62,12 @@
 <label>Order <select id="sort"><option>Featured</option><option>Realism</option><option>Sim use</option><option>Name</option><option>Shortest</option><option>Longest</option></select></label>
 <button id="reset">Reset all</button>
 </div>
-<div class="row heads"><span></span><span id="count">Sound</span><span>Waveform</span><span>My realism</span><span>My sim use</span><span>Duration</span><span>Source</span><span>Playback</span></div>
+<div id="votes" role="group" aria-label="Filter by my votes">
+<button value="all">All <b></b></button>
+<button value="voted">Voted <b></b></button>
+<button value="pending">Not voted <b></b></button>
+</div>
+<div class="row heads"><span></span><span id="count">Sound</span><span>Waveform</span><span>My vote</span><span>Astra scores</span><span>Duration</span><span>Source</span><span>Playback</span></div>
 <div id="results"></div>
 <p id="notice" role="status"></p>
 </main>
