@@ -48,6 +48,7 @@ groups = {
     'Yard tractor engine': ('tractor','idle',2,3),
 }
 overrides = {
+    'Queue-release':(3,4), 'Truck-idle':(3,4),
     'Shuttle-glide':(3,4), 'Pump-hold':(3,4), 'Rail-glide':(3,4), 'RTG-roll':(3,3),
     'Back-up':(4,3), 'Pin-seat':(3,4), 'Pin-return':(3,4), 'Fifth-wheel':(3,4),
     'Tug-drive':(3,4), 'Tug-idle':(3,3), 'Harbour-toot':(3,3),
@@ -71,6 +72,8 @@ synth_scores = {
     'Gate-pass': (3,4), 'Gate-clear': (3,4),
 }
 actions = {
+    'Gantry-pulse':'gantrying warning', 'Gantry-call':'gantrying warning',
+    'Truck-idle':'idle', 'Queue-release':'braking',
     'Gull-single':'ambience gull', 'Gull-answer':'ambience gull', 'Gull-flock':'ambience gull',
     'Stacker-roll':'drive carry', 'STS-traverse':'trolley carry', 'Truck-roll':'drive',
     'Hoist-take-up':'pickup lift', 'Hoist-pay-out':'lower putdown',
@@ -92,6 +95,8 @@ def annotate(track):
     realism, usefulness = overrides.get(name, (realism, usefulness))
     if isinstance(track['source'], str):
         realism, usefulness = synth_scores[name]
+    if name == 'STS-traverse':
+        machines += ' asc'
     if name == 'Stacker-roll':
         machines += ' shc'
     track['equipment'] = machines.split()

@@ -1,0 +1,54 @@
+{
+  "version": "0.1.0",
+  "mixerBlob": "93868ac12c98c1f70ffb76f9ea01bf120f81e374",
+  "profiles": {
+    "gantryAlarm": {
+      "file": "gantry-alarm.wav", "loop": true,
+      "machines": ["sts", "asc"], "states": ["gantrying"],
+      "choices": ["Gantry-pulse", "Gantry-call"],
+      "note": "Recovery horn proxy. Seek an isolated crane travel alarm."
+    },
+    "motorWhine": {
+      "file": "motor-whine.wav", "loop": true,
+      "machines": ["sts", "asc"], "states": ["working"],
+      "choices": ["Trolley-glide", "STS-traverse"],
+      "note": "Compare two Rauma crane beds under repeated hoist travel."
+    },
+    "twistlock": {
+      "file": "twistlock.wav", "loop": false,
+      "machines": ["sts", "asc", "shc"], "states": ["locking", "unlocking"],
+      "choices": ["Latch-seated", "Latch-open", "Pin-seat"],
+      "note": "Both directions share a cue. Seek isolated twistlock recordings."
+    },
+    "landingThud": {
+      "file": "landing-thud.wav", "loop": false,
+      "machines": ["sts", "asc", "shc"], "states": ["landing"],
+      "choices": ["Landing-heavy", "Landing-square", "Landing-light"],
+      "note": "Rauma loading impacts. Check contact timing and tail in a busy yard."
+    },
+    "reverseBeeper": {
+      "file": "reverse-beeper.wav", "loop": true,
+      "machines": ["shc", "truck"], "states": ["reversing"],
+      "choices": ["Reverse-pulse", "Back-up"],
+      "note": "Check repeated beeps against the gantry alarm. Seek a cleaner field alternative."
+    },
+    "truckEngine": {
+      "file": "truck-engine.wav", "loop": true,
+      "machines": ["truck"], "states": ["idle", "driving"],
+      "choices": ["Truck-idle", "Truck-drive", "Truck-roll"],
+      "note": "One engine covers idle and driving. Check for passing traffic during long waits."
+    },
+    "airBrake": {
+      "file": "air-brake.wav", "loop": false,
+      "machines": ["truck"], "states": ["braking"],
+      "choices": ["Queue-release", "Quay-hiss", "Valve-release"],
+      "note": "Check air hiss at stop. Confirm source with a close truck brake recording."
+    },
+    "harbourAmbience": {
+      "file": "harbour-ambience.wav", "loop": true, "positional": false,
+      "machines": ["harbour"], "states": ["idle"],
+      "choices": ["Muggia-channel", "Trieste-wash", "Hobe-tide", "Muggia-ripples", "Trieste-lapping", "Hobe-waves"],
+      "note": "Listen through several repeats. Keep gull calls separate."
+    }
+  }
+}

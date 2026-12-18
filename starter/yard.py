@@ -42,6 +42,8 @@ takes = [
     ('Rail-travel', 'RMG rail crane', RAIL, 379, 2.5, True, 55, 'Freight wheels rolling at Bratislava as a rail gantry travel substitute.'),
     ('STS-traverse', 'STS gantry crane', GANTRY, 34, 3.5, True, 55, 'Short machinery bed from the Rauma ship crane for trolley travel.'),
     ('Stacker-roll', 'Reach stacker', STACK, 68.82, 2.5, True, 55, 'Short travel texture from the reach stacker operation. Also suits a shuttle.'),
+    ('Truck-idle', 'Truck traffic', 'port-gdynia-lorries', 35.9, 2.95, True, 40, 'Steady low rumble at the Gdynia lorry queue. Idle proxy with background traffic.'),
+    ('Queue-release', 'Truck brake', 'port-gdynia-lorries', 16.34, 1.18, False, 1250, 'Short air release in Gdynia lorry traffic. Brake proxy, exact valve unknown.'),
     ('Truck-roll', 'Truck traffic', 'port-gdynia-lorries', 43, 3.5, True, 52, 'Gdynia road noise for short truck movements.'),
     ('Berth-hum', 'Vessel engine', FERRY, 34, 2.5, True, 38, 'Ferry diesel under load for low-speed ship motion.'),
     ('Cooler-air', 'Reefer', ICE, 115, 3.5, True, 68, 'Short steady ice plant fan for refrigerated stacks.'),
@@ -109,6 +111,17 @@ def render(sources, save, digest, rate):
         credit = dict(credits[base], hybrid=True)
         credit['changes'] += ' ' + edit
         save(name, x, loop, credit, group, description)
+
+    # Leave half a second before the pulse for save() to fold onto the tail.
+    for name, base, period in [('Gantry-pulse', 'Dock-warning', 1.8),
+                               ('Gantry-call', 'Quay-klaxon', 2.5)]:
+        pulse = fade(cache[base], rate, .03, .24)
+        y = np.zeros(round((period+.5)*rate))
+        y[rate//2:rate//2+len(pulse)] = pulse
+        credit = dict(credits[base])
+        credit['changes'] += f' Padded to a {period} s cycle with a silent wrap.'
+        save(name, y, True, credit, 'Crane start',
+             f'Seahouses recovery horn every {period} s as a gantry travel warning proxy.')
 
     # Lower a recorded movement horn to approximate a small workboat signal.
     horn = cache['Quay-klaxon']

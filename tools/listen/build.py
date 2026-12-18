@@ -61,7 +61,12 @@ def build(dest):
     assert all(name in ids for _,_,layers in scenes for name,_,_ in layers)
     tracks.sort(key=lambda a: featured.index(a['id']) if a['id'] in featured else len(featured))
     moves = json.loads((bank/'moves.json').read_text())
-    data = dict(equipment=labels, moves=moves, tracks=tracks, scenes=scenes, categories=list(groups))
+    pack = json.loads((bank.parent/'packs/terminal-twin/manifest.json').read_text())
+    for key, profile in pack['profiles'].items():
+        for t in tracks:
+            if t['id'] in profile['choices']:
+                t['twin'] = key
+    data = dict(pack=pack, equipment=labels, moves=moves, tracks=tracks, scenes=scenes, categories=list(groups))
     (dest/'library.json').write_text(json.dumps(data,ensure_ascii=False))
 
 

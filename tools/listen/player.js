@@ -15,7 +15,7 @@ function icon(k,size=19){
  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${['play','pause','next','prev'].includes(k)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[k]}"/></svg>`
 }
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
-const {tracks,scenes,categories,equipment,moves}=await fetch('library.json').then(r=>r.json()).catch(e=>{
+const {pack,tracks,scenes,categories,equipment,moves}=await fetch('library.json').then(r=>r.json()).catch(e=>{
  $('#summary').textContent='Library unavailable. Refresh to try again.'
  throw e
 })
@@ -104,7 +104,7 @@ async function buffer(t){
    const s=offline.createBufferSource(),gain=offline.createGain()
    s.buffer=await decode(byId.get(id))
    s.loop=byId.get(id).loop
-   const end=Math.min(t.seconds,at+(id==='Reverse-pulse'?3:t.seconds))
+   const end=Math.min(t.seconds,at+(byId.get(id).group==='Reversing alarm'?3:t.seconds))
    gain.gain.setValueAtTime(s.loop?0:level,at)
    gain.gain.linearRampToValueAtTime(level,at+(s.loop ? .36 : .01))
    gain.gain.setValueAtTime(level,end-.7)
@@ -277,6 +277,7 @@ function details(t){
  }else{
   if(t.review==='review-for-replacement')add('p','Review for possible replacement · 3/5 sim use')
   add('p',t.description)
+  if(t.twin)add('p',t.twin+' · '+pack.profiles[t.twin].states.join(' / '))
   add('p',t.equipment.map(k=>equipment[k]).join(' · '))
   add('p','Events · '+t.events.join(' / '))
   for(const [key,label] of [['realism','Realism'],['usefulness','Sim use']]){
@@ -372,6 +373,7 @@ for(const c of ['All sounds',...categories]){
  $('nav').append(button)
 }
 function render(){
+ $('#compare').hidden=!role.value
  const words=$('#search input').value.toLowerCase().trim().split(/\s+/)
  const kind=$('#origin').value,mode=$('#mode').value,review=$('#review').value
  results=tracks.filter(t=>{
@@ -381,7 +383,8 @@ function render(){
   if(mode.startsWith('Short')&&(!t.loop||t.seconds>4))return false
   if(review&&(review==='review')!==(t.review==='review-for-replacement'))return false
   if(fleet.value&&!t.equipment.includes(fleet.value))return false
-  const wordsInTrack=[...t.events,t.review==='review-for-replacement'?'review':'',t.loop&&t.seconds<=4?'short loop':'',...t.equipment,...t.equipment.map(k=>equipment[k]),t.id,name(t),t.group,t.description,t.kind,t.category,t.source.attribution,notes[t.id]?.text].join(' ').toLowerCase()
+  if(role.value&&role.value!==t.twin)return false
+  const wordsInTrack=[t.twin,...(pack.profiles[t.twin]?.states||[]),...t.events,t.review==='review-for-replacement'?'review':'',t.loop&&t.seconds<=4?'short loop':'',...t.equipment,...t.equipment.map(k=>equipment[k]),t.id,name(t),t.group,t.description,t.kind,t.category,t.source.attribution,notes[t.id]?.text].join(' ').toLowerCase()
   return words.every(w=>wordsInTrack.includes(w))
  })
  const order=$('#sort').value
@@ -407,6 +410,7 @@ function render(){
  paint()
 }
 function reset(){
+ role.value=''
  saved=false
  category='All sounds'
  $('#search input').value=''
@@ -425,7 +429,67 @@ document.addEventListener('keydown',e=>{
  if(e.key==='/'){e.preventDefault();$('#search input').focus()}
  if(e.code==='Space'){e.preventDefault();toggle(current)}
 })
+const role=$('#role'),pick=$('#pick')
+const roles=Object.entries(pack.profiles)
+const label=key=>key.replace(/[A-Z]/g,c=>' '+c.toLowerCase())
+for(const [key] of roles)role.add(new Option(label(key),key))
+function preference(key){
+ const saved=notes[key]?.pick
+ return pack.profiles[key].choices.find(id=>id===saved?.id&&byId.get(id).sha256===saved.sha256)
+}
+function compare(){
+ const key=role.value
+ if(key){
+  const p=pack.profiles[key]
+  $('#cue').textContent=key+' · '+p.machines.join(' / ').toUpperCase()+' · '+p.states.join(' / ')
+  $('#guidance').textContent=p.note
+  $('#takes').replaceChildren()
+  pick.replaceChildren(new Option('Undecided',''))
+  for(const [i,id] of p.choices.entries()){
+   const t=byId.get(id),button=document.createElement('button')
+   button.textContent='▶ '+String.fromCharCode(65+i)+' · '+name(t)+(i?'':' (default)')
+   button.onclick=()=>{repeat=t.loop;launch(t)}
+   $('#takes').append(button)
+   pick.add(new Option(name(t),id))
+  }
+  pick.value=preference(key)||''
+  feedback()
+ }
+ render()
+}
+function feedback(){
+ const n=roles.filter(([key])=>preference(key)).length
+ $('#feedback').textContent=n+' of '+roles.length+' picked on this device · Mix uses defaults for undecided sounds.'
+}
+pick.onchange=()=>{
+ const t=byId.get(pick.value)
+ update({id:role.value},{pick:t?{id:t.id,sha256:t.sha256}:null})
+ feedback()
+}
+role.onchange=compare
+$('#busy').onclick=()=>{
+ const layers=[['harbourAmbience',0,.12],['motorWhine',.3,.25],['truckEngine',1,.25],
+  ['gantryAlarm',2,.16],['twistlock',4,.55],['reverseBeeper',6,.24],
+  ['airBrake',9,.38],['landingThud',11,.65],['twistlock',12.4,.5]]
+ launch({id:'Busy terminal',art:'crane',group:'Scene mix',seconds:16,
+  layers:layers.map(([key,time,gain])=>[preference(key)||pack.profiles[key].choices[0],time,gain])})
+}
+$('#copy').onclick=async()=>{
+ const picks={}
+ for(const [key,p] of roles){
+  const id=preference(key)
+  picks[key]={id:id||null,sha256:byId.get(id)?.sha256,
+   notes:Object.fromEntries(p.choices.filter(i=>notes[i]?.text).map(i=>[i,notes[i].text]))}
+ }
+ try{
+  await navigator.clipboard.writeText(JSON.stringify({version:pack.version,picks},null,2))
+  $('#feedback').textContent='Copied picks and listening notes for all eight sounds.'
+ }catch{$('#feedback').textContent='Clipboard unavailable. Check browser permissions.'}
+}
+const requested=new URLSearchParams(location.search).get('role')
+if(roles.some(([key])=>key===requested))role.value=requested
+
 $('#summary').textContent=tracks.length+' sounds · '+new Set(tracks.map(t=>t.group)).size+' scenarios · Matched at −24 LUFS'
 $('#search input').value=new URLSearchParams(location.search).get('q')||''
 adjust()
-render()
+compare()
