@@ -48,13 +48,23 @@ groups = {
     'Yard tractor engine': ('tractor','idle',2,3),
 }
 overrides = {
-    'Box-loaded':(4,5), 'Box-empty':(4,5), 'Box-settle':(4,5),
+    'Landing-heavy':(4,4), 'Landing-square':(4,4), 'Landing-light':(3,4),
+    'Box-loaded':(3,4), 'Box-empty':(3,4), 'Box-settle':(3,4),
     'Quay-impact':(4,4), 'Latch-seated':(4,5), 'Latch-open':(4,5),
     'Hoist-take-up':(4,4), 'Hoist-pay-out':(4,4), 'Carrier-pass':(4,3),
     'Rauma-horn':(3,2), 'Dortmund-pair':(3,2), 'Niehl-gull':(5,2),
     'Nixe-whistle':(2,2), 'Quay-hiss':(3,4), 'Trolley-run':(4,4),
     'Ice-hall':(3,3), 'Ice-motor':(3,3), 'Niehl-evening':(5,5),
     'Shuttle-approach':(3,3), 'Stacker-tail':(4,4), 'Muggia-channel':(5,5)
+}
+# Auditioned synth sketches. A recognisable trigger can still sound artificial.
+synth_scores = {
+    **dict.fromkeys('Lock-pair Unlock-snap Twistlock-engage Twistlock-release Couple-pin Couple-jaws'.split(), (1,2)),
+    **dict.fromkeys('AGV-creep AGV-cruise Hoist-loaded Hoist-empty RTG-electric Trolley-electric Vessel-horn Vessel-short'.split(), (1,2)),
+    **dict.fromkeys('Forklift-lift Forklift-lower RMG-roll RMG-transfer RTG-diesel Straddle-low Straddle-fast Trolley-rail Reefer-compressor'.split(), (2,3)),
+    **dict.fromkeys('Air-brake Brake-double Crane-bell Crane-buzzer Gate-hold Gate-retry'.split(), (2,3)),
+    'Reefer-fan': (3,4), 'Reverse-pulse': (3,4), 'Reverse-broadband': (2,4),
+    'Gate-pass': (3,4), 'Gate-clear': (3,4),
 }
 actions = {
     'Hoist-take-up':'pickup lift', 'Hoist-pay-out':'lower putdown',
@@ -74,6 +84,8 @@ def annotate(track):
         return
     machines, events, realism, usefulness = groups[track['group']]
     realism, usefulness = overrides.get(name, (realism, usefulness))
+    if isinstance(track['source'], str):
+        realism, usefulness = synth_scores[name]
     track['equipment'] = machines.split()
     track['events'] = actions.get(name,events).split()
     track['ratings'] = dict(realism=realism, usefulness=usefulness)
