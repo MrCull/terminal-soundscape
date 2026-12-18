@@ -1,0 +1,138 @@
+"""Field edits and hybrids. Source offsets in seconds, named by manifest stem."""
+import subprocess
+
+import numpy as np
+from scipy import signal
+
+GANTRY = 'WWS_Containershipgantrycrane'
+RAIL = 'aporee-53845-61563'
+CAB = 'crane-soc-waste-cabin'
+METAL = 'crane-soc-shipyard'
+BELL = 'ship-wws-soldek-telegraph'
+FERRY = 'aporee-46313-52612'
+ICE = 'aporee-26652-30754'
+STACK = 'WWS_Containerreachstackers'
+
+# name, family, source, offset, length (before loop overlap), loop, low cut, listening cue
+takes = [
+    ('Quay-impact', 'Container landing', GANTRY, 78.59, 1.31, False, 85, 'A sharp knock and a second, higher rattle during loading at Rauma.'),
+    ('Quay-hiss', 'Truck brake', GANTRY, 31.53, 1.1, False, 440, 'A short air release in the crane recording, useful as a brake substitute.'),
+    ('Rauma-horn', 'Crane start', GANTRY, 94.05, 1.01, False, 240, 'One clear horn over the quay. The signalling vehicle is uncertain.'),
+    ('Dortmund-pair', 'Crane start', 'WWS_ContainerTerminalatthePortofDortmund', 59.34, 1.52, False, 310, 'Two high calls above the yard traffic.'),
+    ('Stacker-tail', 'Reach stacker', STACK, 88.12, 2.79, False, 54, 'A mechanical scrape ends with a low clunk in the reach stacker recording.'),
+    ('Gothenburg-strike', 'Steel contact', METAL, 42.39, .85, False, 67, 'A bright strike with a short reflection at Gotenius shipyard.'),
+    ('Gothenburg-return', 'Steel contact', METAL, 43.21, 1.91, False, 66, 'Two spaced knocks with a lighter return in between.'),
+    ('Cab-toggle', 'Cab controls', CAB, 13.01, .86, False, 170, 'Small mechanical click in a waste crane cabin.'),
+    ('Cab-detent', 'Cab controls', CAB, 14.77, .91, False, 150, 'A heavier double click over a soft motor bed.'),
+    ('Nixe-whistle', 'Vessel signal', 'warning-wws-nixe-whistle', 1.61, 5.98, False, 100, 'A steam whistle swells into a sustained blast then cuts off.'),
+    ('Telegraph-double', 'Engine telegraph', BELL, .79, 1.55, False, 140, 'Two close bell strikes from the Sołdek engine telegraph.'),
+    ('Telegraph-triple', 'Engine telegraph', BELL, 2.36, 2.25, False, 140, 'Three strikes with a long bright decay.'),
+    ('Rail-squeal', 'Rail shunting', RAIL, 134.82, 3.72, False, 70, 'Sharp wheel squeal and clatter at Bratislava cargo port.'),
+    ('Rail-jolt', 'Rail shunting', RAIL, 381.24, 2.72, False, 43, 'Hollow wagon knocks over a rolling motor sound.'),
+    ('Ferry-chains', 'Deck machinery', 'aporee-31096-35743', 20.65, 7.5, True, 105, 'Light intermittent rattling from a ferry with the engine bass rolled off.'),
+    ('Ice-hall', 'Reefer', ICE, 112, 10.5, True, 46, 'An ice plant in Magong supplies a broad cooling fan substitute.'),
+    ('Ice-motor', 'Reefer', 'aporee-26870-30981', 101, 10.5, True, 42, 'Lower machinery pulse from a second ice factory recording.'),
+    ('Hobe-tide', 'Waterline', 'aporee-28762-33129', 116, 14.5, True, 76, 'Close splashes against the edge of Hobe fishing port.'),
+    ('Trieste-wash', 'Waterline', 'aporee-19779-22967', 90, 13.5, True, 76, 'Irregular sloshing and a distant ship at Molo 4.'),
+    ('Muggia-channel', 'Waterline', 'aporee-19669-22848', 47, 14.5, True, 40, 'Soft ripples with a low passing engine across the channel.'),
+    ('Rockaway-diesel', 'Vessel engine', FERRY, 30, 9.5, True, 33, 'NYC ferry diesel with audible pitch movement and hull vibration.'),
+    ('Breskens-departure', 'Vessel engine', 'aporee-42868-48871', 181, 12.5, True, 35, 'Low beating propeller texture from a departing ferry.'),
+    ('Niehl-evening', 'Terminal yard', 'aporee-18867-21882', 110, 18.5, True, 40, 'Distant container yard traffic with occasional ticks at Cologne.'),
+    ('Niehl-gull', 'Harbour', 'aporee-18867-21880', 53, 9.5, True, 60, 'A high call above an evening engine bed at the Rhine container port.'),
+]
+
+
+def excerpt(a, start, duration, cutoff, rate):
+    raw = subprocess.check_output([
+        'ffmpeg', '-loglevel', 'error', '-i', a['file'], '-af', f'aresample={rate},atrim=start_sample={round(start*rate)}:end_sample={round((start+duration)*rate)}',
+        '-ac', '1', '-ar', str(rate), '-f', 'f32le', '-'])
+    x = np.frombuffer(raw, '<f4')
+    assert len(x) == round(duration*rate), (a['file'], len(x))
+    sos = signal.butter(3, cutoff, 'highpass', fs=rate, output='sos')
+    x = signal.sosfilt(sos, x)
+    return x / np.std(x)
+
+
+def fade(x, rate, attack=.025, release=.21):
+    t = np.arange(len(x))/rate
+    return x * np.minimum(1, t/attack) * np.minimum(1, t[::-1]/release)
+
+
+def render(sources, save, digest, rate):
+    cache = {}
+    credits = {}
+    for name, group, key, start, length, loop, cutoff, description in takes:
+        a = sources[key]
+        assert digest(a['file']) == a['sha256'] and a['commercial_use'] in ('allowed', True)
+        x = excerpt(a, start, length, cutoff, rate)
+        cache[name] = x
+        credit = {k: a[k] for k in ('file', 'sha256', 'creator', 'source_url', 'license',
+                                     'license_url', 'attribution', 'commercial_use')}
+        edit = '500 ms loop crossfade' if loop else 'edge fades'
+        credit.update(start=start, length=length, changes=f'Mono excerpt, {cutoff} Hz low cut, {edit}, loudness match and peak control.')
+        credits[name] = credit
+        save(name, x if loop else fade(x, rate), loop, credit, group, description)
+
+    # Each design uses a single credited field source plus procedurally generated layers.
+    def hybrid(name, group, base, x, description, edit, loop=False):
+        credit = dict(credits[base], hybrid=True)
+        credit['changes'] += ' ' + edit
+        save(name, x, loop, credit, group, description)
+
+    rng = np.random.default_rng(9127)
+    for name, group, base, speed, gaps, body, description in [
+        ('Box-loaded', 'Container landing', 'Gothenburg-strike', .68, [0,.061,.102,.226], 58, 'Loaded box. A dull first contact gives way to a short corner rattle.'),
+        ('Box-empty', 'Container landing', 'Gothenburg-return', 1.22, [0,.048,.172], 106, 'Empty box. Thin wall resonance and a loose second bounce.'),
+        ('Box-settle', 'Container landing', 'Quay-impact', .84, [0,.12], 73, 'Uneven placement with a low settling thud and deck reflections.'),
+        ('Latch-seated', 'Spreader lock', 'Cab-detent', .72, [0,.085,.14], 167, 'Three damped latch clicks with a low pin knock.'),
+        ('Latch-open', 'Spreader unlock', 'Cab-toggle', 1.16, [0,.184], 210, 'Light spring return followed by a second pin.'),
+        ('Chassis-catch', 'Trailer coupling', 'Rail-jolt', 1.08, [0,.067,.244], 86, 'Rail impact reshaped into the heavy catch of a chassis coupling.'),
+        ('Chain-tension', 'Deck machinery', 'Ferry-chains', 1.38, [0,.28,.49], 144, 'Short gathering chain effect with three uneven pulls.'),
+    ]:
+        x = cache[base]
+        onset = np.argmax(abs(x[:int(.52*rate)]) > .32*max(abs(x[:int(.52*rate)])))
+        x = x[max(0,onset-int(.018*rate)):]
+        t = np.arange(round(rate*(1.85 if body < 120 else 1.1)))/rate
+        y = np.zeros_like(t)
+        for i, gap in enumerate(gaps):
+            u = np.maximum(0, t-gap)
+            strike = np.interp(u*rate*speed*rng.uniform(.95,1.05), np.arange(len(x)), x, right=0)
+            hit = strike*np.exp(-u*6)
+            for f in (1,1.58,2.14,3.37,5.29,8.01):
+                hit += 1.5/f*np.sin(2*np.pi*(body*f*u+0.09*(1-np.exp(-u*60))))*np.exp(-u*(5+f)*body/90)
+            y += (t>=gap)*hit*.59**i
+        for delay in [.029,.067,.113]:
+            n = int(rate*delay)
+            y[n:] += .12*y[:-n].copy()
+        if name == 'Chain-tension':
+            # Retain the individual links. Suppress the low modes that mask them.
+            links = signal.sosfilt(signal.butter(3, 700, 'highpass', fs=rate, output='sos'), x)
+            y = .09*y + np.interp(t*rate*1.12, np.arange(len(links)), links)/np.std(links)
+        hybrid(name, group, base, fade(y,rate,.002), description,
+               'Retimed transients with synthetic shell modes and early reflections.')
+
+    for name, group, base, hz, sweep, desc in [
+        ('Hoist-take-up','Crane hoist','Ice-hall',67,1.7,'Winch ramps up under load and brakes to a stop.'),
+        ('Hoist-pay-out','Crane hoist','Ice-motor',97,1.18,'Lowering run with a softer coast down.'),
+        ('Shuttle-approach','AGV travel','Niehl-evening',139,1.15,'Electric shuttle passing the listener, with tyre noise.'),
+        ('Carrier-pass','Straddle carrier','Rockaway-diesel',39,1.4,'Heavy diesel pass with a falling pitch at the closest point.'),
+        ('Gantry-crossing','RTG yard crane','Ice-hall',54,1.28,'Yard crane crossing, low geared drive with a wide noise bed.'),
+        ('Forks-rise','Forklift hydraulics','Ice-motor',155,1.52,'Hydraulic pump builds pressure, holds, then releases.'),
+        ('Trolley-run','Trolley traverse','Ferry-chains',91,1.75,'Rail trolley starts, rattles across the beam and slows.'),
+    ]:
+        x = cache[base][:rate*6]
+        t = np.arange(len(x))/rate
+        distance = np.hypot(1,(t-3)*1.23)
+        if name in ('Carrier-pass','Shuttle-approach','Gantry-crossing'):
+            speed = 1-.074*np.gradient(distance)*rate
+            env = distance**-1.6
+        else:
+            env = np.minimum(1,t/1.25)*np.minimum(1,(6-t)/1.48)
+            speed = .54 + .46*env
+        p = 2*np.pi*hz*sweep*np.cumsum(speed)/rate
+        gear = np.sin(5*p + .32*np.sin(p))
+        motor = np.sin(p) + .44*np.sin(2*p) + .28*gear + .13*np.sin(11*p)
+        bed = np.interp(np.cumsum(speed),np.arange(len(x)),x)
+        y = env*(bed + .55*motor)
+        hybrid(name,group,base,fade(y,rate,.55,.64),desc,
+               'Variable playback rate, motor harmonics and distance envelope.')

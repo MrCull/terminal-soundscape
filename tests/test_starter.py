@@ -33,3 +33,24 @@ class StarterTest(unittest.TestCase):
                     self.assertTrue(source['attribution'] and source['license_url'])
                     master = root.parent / source['file']
                     self.assertEqual(hashlib.sha256(master.read_bytes()).hexdigest(), source['sha256'])
+
+    def test_browser_library(self):
+        import tempfile
+        from tools.listen.build import build
+
+        with tempfile.TemporaryDirectory() as folder:
+            dest = Path(folder)
+            build(dest)
+            data = json.loads((dest / 'library.json').read_text())
+            tracks = {a['id']: a for a in data['tracks']}
+            self.assertEqual(set(data['categories']), {t['category'] for t in tracks.values()})
+            self.assertEqual({t['kind'] for t in tracks.values()}, {'Field', 'Synth', 'Hybrid'})
+            for track in tracks.values():
+                self.assertTrue((dest / track['file']).is_file())
+                self.assertEqual(len(track['wave']), 144)
+                self.assertEqual(max(track['wave']), 100)
+            for _, _, layers in data['scenes']:
+                for name, at, gain in layers:
+                    self.assertIn(name, tracks)
+                    self.assertTrue(0 <= at < 16)
+                    self.assertTrue(0 < gain <= 1)

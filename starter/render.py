@@ -8,6 +8,8 @@ import numpy as np
 from scipy import signal
 from scipy.io import wavfile
 
+import yard
+
 out = Path(__file__).parent
 rate = 32000
 rng = np.random.default_rng(421)
@@ -207,11 +209,15 @@ for name, freq, envelope, group, desc in [
     y = sum(np.sin(k*phase)/k for k in range(1,10))
     save(name, envelope*y, group=group, description=desc)
 
+yard.render(sources, save, digest, rate)
+
 bank.sort(key=lambda a: a['group'])
 lines = ['# Astra sound index', '', 'All clips are audition drafts. See [pack notes](README.md) and [credits](bank.json).', '',
          '| Scenario | WAV | Origin | Playback | Description |', '|---|---|---|---|---|']
 for a in bank:
-    kind = 'Field' if isinstance(a['source'], dict) else 'Synth'
+    kind = 'Synth'
+    if isinstance(a['source'], dict):
+        kind = 'Hybrid' if a['source'].get('hybrid') else 'Field'
     mode = 'Loop' if a['loop'] else 'Once'
     lines.append(f"| {a['group']} | [{a['id']}]({a['file']}) | {kind} | {mode} · {a['seconds']:.2f}s | {a['description']} |")
 (out/'CATALOGUE.md').write_text('\n'.join(lines)+'\n')
