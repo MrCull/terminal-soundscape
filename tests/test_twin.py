@@ -80,6 +80,9 @@ class TwinTest(unittest.TestCase):
         data = dict(reviewer='Test', version=self.spec['version'], reviews={name: row})
         result = report(self.spec, self.tracks, validate(data, self.spec, self.tracks))
         self.assertEqual(result['cues']['gantryAlarm']['flagged'], [name])
+        low = dict(row, verdict='Unrated', overall='2')
+        feedback = validate(dict(data, reviewer='', reviews={name: low}), self.spec, self.tracks)
+        self.assertIn(name, report(self.spec, self.tracks, feedback)['replacementQueue'])
         self.assertIn(['Fifth-wheel', 'Handling-thump'], result['overlappingExcerpts']
                       + [pair[::-1] for pair in result['overlappingExcerpts']])
         for key, value in [('sha256', 'obsolete'), ('verdict', 'Approved'), ('realism', '6')]:

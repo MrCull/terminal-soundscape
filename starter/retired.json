@@ -1,0 +1,20 @@
+{
+  "Box-empty": "5ee310356257c01a34aec4131ae6ce58dcf85488850da44be6d95b7112c616fb",
+  "Box-loaded": "010df4f68470ba243a77c356b0563dd46e2d86317b0652c26d7c790d8e2f391a",
+  "Cab-detent": "b67f2a0e3243b72dcada68bac4af7da781ae2aafe630d031c6269ef397933e55",
+  "Cab-toggle": "739bf71e64fdba523d0d19a3dfd2a6374b1d06980d6bdc92faa2848d3be10e53",
+  "Dock-warning": "e7a06cd855a3b8471b4a4217861180d45099362039104a802fa466095a64d718",
+  "Gantry-call": "f6f2c2541475d9bbe6ea49e685b3af9e5aee51a190673c8c1b31ef24fd5fa2b1",
+  "Gantry-pulse": "1370d1151ca4da59777fc7acf004e926b72389d2fa1a75651dbd98da64716c45",
+  "Gothenburg-return": "de802ec95c6b1a0c6eb82abad4bee1afa56e1f4de1dee14df33638e6fd95037f",
+  "Gothenburg-strike": "6fb87f37e7ad22c47bc74e0d4179a791debe59a433059a10bf8181e412fb5647",
+  "Handling-click": "4dc8f85afedae178a0b3bf9e1f2c44e3621797bb87bd6f56ff484bd1b605a013",
+  "Landing-light": "1134e040b8c0f54fc26c2d6b96bb72bc8d63d153f9fdab111c0ebaff6b30b7d2",
+  "Latch-open": "9705857e067a20972fe6c44cc0930e2aff49b391baf7b2038ed0f839fdff00e2",
+  "Latch-seated": "715c010e0bfc2e608a81f4fd5e89a9469006b50ae42a338a5ab126c91fbcd230",
+  "Pin-seat": "fcf888531cf2cdfb0d04f9acb92358f760424ef09dd5068ee498e863cab36d07",
+  "Quay-klaxon": "dd8eebdee171d7d76996b8059335e2598466751524fbcdb5058d394ddf97d95e",
+  "STS-pickup": "ca4dcbb02ebab3c574bac2c3a61ec331cf6b2fa146f064a9b92e23ad3339e7cf",
+  "STS-putdown": "fcad4cb7be18724e136c0f13ad1ba8a2cbbaac86c784167cef11d868fcdab57f",
+  "Telegraph-double": "8212f322728f347aa4bb39ad518d8d4f09a56ce5c5599dcde06200b838eab173"
+}

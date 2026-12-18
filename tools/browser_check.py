@@ -27,6 +27,12 @@ def player(page, url):
     assert page.input_value('#pick') == 'Dortmund-warning'
     first = page.locator('#results .row').first
     stars = first.locator('.stars')
+    def check_layout():
+        play = first.locator('.circle').bounding_box()
+        vote = stars.bounding_box()
+        assert 0 <= vote['x']-play['x']-play['width'] <= 20
+        assert abs(vote['y']+vote['height']/2-play['y']-play['height']/2) < 2
+    check_layout()
     first.locator('.circle').click()
     assert stars.count() == 1
     stars.locator('button').nth(3).click()
@@ -55,6 +61,7 @@ def player(page, url):
     page.fill('#detail textarea', 'Loop test')
     page.keyboard.press('Escape')
     page.set_viewport_size({'width': 375, 'height': 800})
+    check_layout()
     stars.last.locator('button').nth(1).click()
     assert stars.last.locator('.filled').count() == 2
     page.click('#desk summary')
@@ -80,7 +87,16 @@ def player(page, url):
     page.set_viewport_size({'width': 375, 'height': 800})
     assert page.evaluate('document.documentElement.scrollWidth') <= 375
     page.click('#reset')
-    assert page.locator('#results .row').count() == len(twin.read(twin.BANK/'bank.json'))
+    total = len(twin.read(twin.BANK/'bank.json'))
+    assert page.locator('#results .row').count() == total - 1
+    page.click('#votes [value=low]')
+    assert page.locator('#results .row').count() == 1
+    stars.locator('button').nth(2).click()
+    assert page.locator('#results .row').count() == 0
+    page.click('#votes [value=library]')
+    assert page.locator('#results .row').count() == total
+    stars.locator('button').first.click()
+    assert page.locator('#results .row').count() == total - 1
     page.click('#moves')
     page.select_option('#travel','3')
     page.locator('#parts button').nth(1).click()

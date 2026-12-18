@@ -14,24 +14,24 @@ from equipment import labels
 
 groups = {
     'Cranes': 'STS movement|ASC movement|Crane hoist|STS gantry crane|RTG yard crane|RMG rail crane|Mobile harbour crane|Trolley traverse|Cab controls',
-    'Containers': 'Container landing|Spreader lock|Spreader unlock|Steel contact|Reefer',
+    'Containers': 'Container landing|Spreader mechanism|Steel contact|Reefer',
     'Vehicles': 'Truck movement|SHC movement|Yard tractor engine|Yard tractor drive|Truck traffic|Truck brake|Trailer coupling|Reach stacker|AGV travel|Straddle carrier|Forklift hydraulics',
     'Port & rail': 'Rail shunting|Terminal yard|Harbour|Waterline',
     'Vessels': 'Vessel movement|Vessel engine|Deck machinery|Vessel signal|Engine telegraph',
     'Signals': 'Crane start|Gate clearance|Gate rejection|Reversing alarm',
 }
-featured = ['Landing-heavy','Landing-square','Landing-light','Box-loaded','Hoist-take-up','Quay-impact','Rockaway-diesel','Telegraph-double',
-            'Carrier-pass','Hobe-tide','Rail-squeal','Latch-seated','Box-empty','Trolley-run',
-            'Niehl-evening','Chain-tension','Ice-hall','Quay-klaxon','Gull-single']
+featured = ['Landing-heavy','Landing-square','Handling-thump','Box-settle','Hoist-take-up','Quay-impact','Rockaway-diesel','Telegraph-triple',
+            'Carrier-pass','Hobe-tide','Rail-squeal','Yard-catch','Yard-knock','Trolley-run',
+            'Niehl-evening','Chain-tension','Ice-hall','Rauma-warning','Gull-single']
 scenes = [
     ('Sheltered basin','ship',[('Muggia-ripples',0,.48),('Gull-single',7,.085)]),
     ('Working quay','crane',[('Trieste-lapping',0,.44),('Yard-distant',0,.18),('Gull-answer',5,.08)]),
     ('Outer harbour','yard',[('Hobe-waves',0,.39),('Muggia-channel',0,.18),('Gull-flock',10,.065)]),
-    ('Quayside lift', 'crane', [('Niehl-evening',0,.26),('Quay-klaxon',1,.42),('Hoist-pay-out',2,.64),
-                               ('Box-loaded',7.45,.91),('Latch-open',9,.77),('Hoist-take-up',10,.52)]),
+    ('Quayside lift', 'crane', [('Niehl-evening',0,.26),('Rauma-warning',1,.19),('Hoist-pay-out',2,.64),
+                               ('Box-settle',7.45,.91),('Pin-return',9,.77),('Hoist-take-up',10,.52)]),
     ('Yard transfer','yard',[('Ice-hall',0,.17),('Carrier-pass',.2,.69),('Reverse-pulse',5,.26),
                             ('Quay-hiss',8,.55),('Chassis-catch',9,.78),('Shuttle-approach',10,.63)]),
-    ('Harbour departure','ship',[('Hobe-tide',0,.35),('Telegraph-double',.7,.35),
+    ('Harbour departure','ship',[('Hobe-tide',0,.35),('Telegraph-triple',.7,.35),
                                  ('Breskens-departure',2,.55),('Workboat-call',5,.52),('Gull-answer',8,.23)]),
     ('Morning tide','ship',[('Muggia-channel',0,.35),('Trieste-lapping',0,.12),('Gull-single',11,.05)]),
     ('Night shift','crane',[('Yard-distant',0,.18),('Muggia-channel',0,.24),('Berth-hum',3,.09)]),
