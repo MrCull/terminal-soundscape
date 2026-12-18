@@ -1,7 +1,7 @@
 # Terminal Soundscape
 
 
-**[Play Astra online](https://astra-terminal-yard.moistjasmine32.chatgpt.site)** (owner access) · Explore 106 level-matched sounds in [38 scenarios](starter/CATALOGUE.md), including 43 field edits, 29 hybrids and 34 synthesised effects. Filter by equipment, then try a movement. For AI lookup see [bank.json](starter/bank.json) and [moves.json](starter/moves.json). The [browser library](tools/listen/README.md) and [offline mixer](starter/README.md) use the same audition drafts.
+**[Play Astra online](https://astra-terminal-yard.moistjasmine32.chatgpt.site)** (owner access) · Explore 102 level-matched sounds in [38 scenarios](starter/CATALOGUE.md), including 65 field edits, 31 hybrids and 6 synthesised effects. Filter by equipment, then try a movement. For AI lookup see [bank.json](starter/bank.json) and [moves.json](starter/moves.json). The [browser library](tools/listen/README.md) and [offline mixer](starter/README.md) use the same audition drafts.
 
 An independently usable, traceable collection of real terminal and port audio for browser simulations. The inventory contains 106 unauditioned audio candidates and six browser-compatible MP3 previews. There are no release-ready assets or validated event mappings yet. The 100 additions are source-documented port and harbour field recordings. Eight source descriptions mention cargo, terminal, or vessel operations; the other 92 are port and harbour soundscapes. All remain unauditioned.
 

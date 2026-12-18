@@ -78,10 +78,6 @@ for group, key, takes, description in [
     ('Mobile harbour crane', 'WWS_Mobileharbourcrane', [('Mobile-crane',14,10),('Mobile-Gottwald',32,11)], 'Gottwald HMK7408B at Rauma'),
     ('Reach stacker', 'WWS_Containerreachstackers', [('Reach-stacker',31,14),('Reach-Rauma',64,12)], 'SMV 4531 TB5 truck handling context'),
     ('Truck traffic', 'port-gdynia-lorries', [('Gdynia-road',8,14),('Gdynia-lorries',42,16)], 'Gdynia port lorry traffic'),
-    ('Yard tractor drive', 'vehicle-ursus-driving', [('Ursus-drive',21,10)], 'Agricultural tractor substitute'),
-    ('Yard tractor drive', 'vehicle-ursus-c328-driving', [('C328-drive',7,11)], 'C328 agricultural tractor substitute'),
-    ('Yard tractor engine', 'vehicle-ursus-c328-engine', [('C328-engine',15,9)], 'C328 agricultural engine substitute'),
-    ('Yard tractor engine', 'vehicle-ursus-c342-engine', [('C342-engine',11,10)], 'C342 prototype tractor substitute'),
 ]:
   for name, start, duration in takes:
     a = sources[key]
@@ -101,111 +97,28 @@ def noise(t, low, high):
     return y / y.std()
 
 
-def strike(t, pitch, decay):
-    # Inharmonic shell modes and the short, bright contact transient.
-    y = noise(t, 450, 8200) * np.exp(-t/.009)
-    for f, amp in zip([66, 107, 181, 294, 481, 757, 1221, 2110, 3690],
-                      [1, .72, .48, .4, .26, .21, .16, .13, .09]):
-        y += amp * np.sin(tau*f*pitch*t) * np.exp(-t*(3+f/250)/decay)
-    return y
-
-
 cues = {
-    'Twistlock-engage': ('Spreader lock', 'Latch followed by a tight double click'),
-    'Twistlock-release': ('Spreader unlock', 'Double click followed by a return knock'),
-    'Lock-pair': ('Spreader lock', 'Two lower clacks as the pins seat'),
-    'Unlock-snap': ('Spreader unlock', 'Rapid spring return and short metallic tail'),
     'Reefer-fan': ('Reefer', 'Fan wash with a 50 Hz motor and harmonics'),
-    'Air-brake': ('Truck brake', 'Valve knock followed by a short air discharge'),
     'Reverse-pulse': ('Reversing alarm', 'Single 1040 Hz beep per second'),
-    'Vessel-horn': ('Vessel signal', 'Two-note sustained harbour blast'),
-    'Couple-pin': ('Trailer coupling', 'Fifth wheel pin contact and latch'),
-    'Couple-jaws': ('Trailer coupling', 'Heavy jaw closure with delayed rattle'),
 }
-
-for name, pitch, offsets, decay in [
-    ('Lock-pair', 2.8, [0,.074], .44),
-    ('Unlock-snap', 3.95, [0,.042,.066,.092], .25),
-    ('Couple-pin', 1.91, [0,.155,.19], .59),
-    ('Couple-jaws', 1.45, [0,.031,.24,.28], .72),
-    ('Twistlock-engage', 4.3, [0,.118,.132], .31),
-    ('Twistlock-release', 3.6, [0,.021,.193], .39),
-]:
-    if name == 'Twistlock-engage':
-        # Preserve the seeded noise stream after retiring the three synth landings.
-        for decay_old, offsets_old in [(1.35,[0,.026,.087,.19]), (1,[0,.012,.053]), (.72,[0,.043,.12])]:
-            for offset in offsets_old:
-                rng.uniform()
-                rng.standard_normal(int(rate*(decay_old*1.55+.35))-round(rate*offset))
-    t = np.arange(int(rate*(decay*1.55+.35))) / rate
-    x = np.zeros_like(t)
-    for i, delay in enumerate(offsets):
-        j = round(rate*delay)
-        x[j:] += .66**i * strike(t[:len(t)-j], pitch*rng.uniform(.96,1.04), decay)
-    save(name, x)
 
 t = np.arange(rate*8.5)/rate
 fan = noise(t, 90, 850)*.44 + noise(t, 900, 4200)*.08
 phase = tau*49.7*t + .24*np.sin(tau*.4*t)
 save('Reefer-fan', fan*(1+.09*np.sin(phase/2)) + .45*np.sin(2*phase) +
      .23*np.sin(phase*3.04) + .12*np.sin(7*phase), True)
-t = np.arange(rate*1.4)/rate
-save('Air-brake', noise(t, 650, 7900)*(1-np.exp(-90*t))*np.exp(-4*t) +
-     .55*strike(t, 2, .3))
 t = np.arange(rate*1.5)/rate
 save('Reverse-pulse', np.tanh(1.6*np.sin(tau*1040*t))*np.clip((t-.5)*90,0,1)*
      np.clip((.86-t)*55,0,1), True)
-t = np.arange(rate*3)/rate
-horn = sum(np.sin(tau*f*t + .14*np.sin(19*t))/i for base in [121, 153]
-           for i in range(1,9) for f in [base*i])
-save('Vessel-horn', horn*(1-np.exp(-10*t))*np.exp(-5*np.maximum(t-1.65,0)))
-
-# Rotating machinery: fundamental, gear mesh, bearing noise and cyclic load.
-t = np.arange(rate*6.5)/rate
-for group, variants in [
-    ('Reefer', [('Reefer-compressor',59,3,.54,'Compressor drone with broad airflow')]),
-    ('Crane hoist', [('Hoist-loaded',84,7,.23,'Slow loaded winch and cable rasp'),
-                     ('Hoist-empty',125,9,.12,'Faster high gear whine for an empty spreader')]),
-    ('Trolley traverse', [('Trolley-rail',68,6,.43,'Steel wheels with rhythmic rail joints'),
-                          ('Trolley-electric',102,8,.22,'Smooth traverse with motor whine')]),
-    ('RTG yard crane', [('RTG-diesel',32,5,.48,'Rubber tyre gantry engine and tyre wash'),
-                        ('RTG-electric',93,7,.32,'Electric yard gantry traction hum')]),
-    ('RMG rail crane', [('RMG-roll',74,5,.45,'Low rail rumble with joints'),
-                        ('RMG-transfer',115,9,.21,'Higher rail transfer gear tone')]),
-    ('Straddle carrier', [('Straddle-low',28,4,.4,'Slow diesel crossing'),
-                          ('Straddle-fast',42,6,.55,'Higher revs and tyre rush')]),
-    ('AGV travel', [('AGV-creep',79,10,.18,'Low speed electric platform'),
-                    ('AGV-cruise',136,8,.38,'Faster inverter and rolling noise')]),
-    ('Forklift hydraulics', [('Forklift-lift',142,4,.38,'Mast pump under load'),
-                             ('Forklift-lower',97,3,.68,'Return valve hiss and pump')]),
-]:
-    for name, hz, gear, wash, desc in variants:
-        phase = tau*hz*t + 1.8*np.sin(tau*.52*t) + .22*np.sin(tau*3.3*t)
-        motor = sum(np.sin(k*phase)/k**.85 for k in range(1,10))
-        y = motor + .23*np.sin(gear*phase+.5*np.sin(phase))
-        y += wash*noise(t, 75, 1500)*(1+.2*np.cos(.5*phase))
-        if name.startswith(('RMG','Trolley-rail')):
-            y += .55*noise(t,200,3200)*np.exp(-25*(t%.75))
-        if hz < 50:
-            y += noise(t,70,420)*np.maximum(0,np.sin(phase))**6
-        save(name, y, True, group=group, description=desc)
-
 t = np.arange(rate*2)/rate
 def gate(start, end, fade=.015):
     return np.clip((t-start)/fade,0,1)*np.clip((end-t)/fade,0,1)
 
-save('Brake-double', noise(t,400,5400)*(gate(.01,.31)+.68*gate(.37,1.23,.15)),
-     group='Truck brake', description='Two-stage pneumatic exhaust')
-save('Reverse-broadband', noise(t,800,3100)*(gate(.52,.83)+gate(1.27,1.58)), True,
-     group='Reversing alarm', description='Broadband reversing bursts at 80 per minute')
 for name, freq, envelope, group, desc in [
-    ('Vessel-short', 92, gate(0,1.21,.19), 'Vessel signal', 'Short low ship horn'),
-    ('Crane-bell', 622, gate(0,.43)+gate(.54,1.02), 'Crane start', 'Two bright warning tones'),
-    ('Crane-buzzer', 275, gate(0,1.38), 'Crane start', 'Sustained low warning buzz'),
+    ('Reader-error', 825, gate(.01,.09)+gate(.15,.23)+gate(.29,.56), 'Gate rejection', 'Two short reader chirps and a longer error tone.'),
+    ('Gate-denied', 660, gate(.01,.11)+gate(.18,.28)+gate(.35,.45), 'Gate rejection', 'Three rapid reader chirps for a failed check.'),
     ('Gate-pass', 740, gate(0,.1)+gate(.14,.24), 'Gate clearance', 'Quick double reader chirp'),
     ('Gate-clear', 988, gate(0,.32), 'Gate clearance', 'Single high clearance chime'),
-    ('Gate-hold', 196, gate(0,.62), 'Gate rejection', 'Low sustained denial tone'),
-    ('Gate-retry', 330, gate(0,.22)+gate(.29,.51), 'Gate rejection', 'Two short retry tones'),
 ]:
     phase = tau*freq*t + .08*np.sin(31*t)
     y = sum(np.sin(k*phase)/k for k in range(1,10))
@@ -216,14 +129,16 @@ motion.render(bank, out, save, rate)
 
 bank.sort(key=lambda a: a['group'])
 lines = ['# Astra sound index', '', 'All clips are audition drafts. See [pack notes](README.md) and [credits](bank.json).', '',
-         '| Scenario | WAV | Origin | Playback | Description | Equipment | Realism | Sim use |', '|---|---|---|---|---|---|---|---|']
+         '| Scenario | WAV | Origin | Playback | Description | Equipment | Realism | Sim use | Review |', '|---|---|---|---|---|---|---|---|---|']
 for a in bank:
     equipment.annotate(a)
+    if min(a['ratings'].values()) <= 2:
+        raise ValueError(f"Below library threshold: {a['id']}")
     kind = 'Synth'
     if isinstance(a['source'], dict):
         kind = 'Hybrid' if a['source'].get('hybrid') else 'Field'
     mode = 'Loop' if a['loop'] else 'Once'
-    lines.append(f"| {a['group']} | [{a['id']}]({a['file']}) | {kind} | {mode} · {a['seconds']:.2f}s | {a['description']} | {', '.join(a['equipment'])} | {a['ratings']['realism']}/5 | {a['ratings']['usefulness']}/5 |")
+    lines.append(f"| {a['group']} | [{a['id']}]({a['file']}) | {kind} | {mode} · {a['seconds']:.2f}s | {a['description']} | {', '.join(a['equipment'])} | {a['ratings']['realism']}/5 | {a['ratings']['usefulness']}/5 | {a['review']} |")
 (out/'CATALOGUE.md').write_text('\n'.join(lines)+'\n')
 
 (out/'bank.json').write_text(json.dumps(bank, indent=2, ensure_ascii=False)+'\n')

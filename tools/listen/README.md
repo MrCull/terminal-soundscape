@@ -2,6 +2,8 @@
 
 [Open the owner-private library](https://astra-terminal-yard.moistjasmine32.chatgpt.site). Select a scene to hear the layers together, then select the playing title to audition its parts. Click a waveform to start from that point. Loop clips repeat until paused or replaced. Click a sound name for its origin, notes and related takes. Hearts and notes live in this browser's local storage and never change a review status.
 
+Choose Waterfront or Operations above the scene cards. Filters include short loops (up to four seconds) and review for replacement (sim use 3/5). Each score has its own column.
+
 ## Rebuild
 
 From the repository root with Python 3.10 or later, choose a fresh output directory.

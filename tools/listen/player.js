@@ -104,7 +104,7 @@ async function buffer(t){
    const s=offline.createBufferSource(),gain=offline.createGain()
    s.buffer=await decode(byId.get(id))
    s.loop=byId.get(id).loop
-   const end=Math.min(t.seconds,at+(id==='Reverse-broadband'?3:t.seconds))
+   const end=Math.min(t.seconds,at+(id==='Reverse-pulse'?3:t.seconds))
    gain.gain.setValueAtTime(s.loop?0:level,at)
    gain.gain.linearRampToValueAtTime(level,at+(s.loop ? .36 : .01))
    gain.gain.setValueAtTime(level,end-.7)
@@ -275,6 +275,7 @@ function details(t){
   }
   add('button','Play full mix').onclick=()=>launch(t)
  }else{
+  if(t.review==='review-for-replacement')add('p','Review for possible replacement · 3/5 sim use')
   add('p',t.description)
   add('p',t.equipment.map(k=>equipment[k]).join(' · '))
   add('p','Events · '+t.events.join(' / '))
@@ -318,14 +319,21 @@ $('.now').setAttribute('role','button')
 $('.now').tabIndex=0
 $('.now').onkeydown=e=>{if(e.key==='Enter')details(current)}
 $('.now').style.cursor='pointer'
-for(const t of mixes){
- const scene=document.createElement('button')
- scene.className='scene'
- scene.dataset.id=t.id
- scene.innerHTML=landscape(t.art,t.art)+'<strong>'+name(t)+'</strong><small>Scene mix · 16 s</small><span class="circle"></span>'
- scene.onclick=()=>toggle(t)
- $('#scenes').append(scene)
+function showScenes(){
+ $('#scenes').replaceChildren()
+ const first=$('#collection').selectedIndex*3
+ for(const t of mixes.slice(first,first+3)){
+  const scene=document.createElement('button')
+  scene.className='scene'
+  scene.dataset.id=t.id
+  scene.innerHTML=landscape(t.art,t.art)+'<strong>'+name(t)+'</strong><small>Scene mix · 16 s</small><span class="circle"></span>'
+  scene.onclick=()=>toggle(t)
+  $('#scenes').append(scene)
+ }
+ paint()
 }
+$('#collection').onchange=showScenes
+showScenes()
 function row(t){
  const el=document.createElement('div')
  el.className='row'
@@ -335,8 +343,10 @@ function row(t){
  const bars=t.wave.map((v,i)=>'M'+(i*3+1)+' '+(50-v/2)+'v'+Math.max(3,v)).join('')
  const wave='<svg aria-hidden="true" viewBox="0 0 432 100" preserveAspectRatio="none"><path d="'+bars+'" stroke="currentColor" stroke-width="2"/></svg>'
  el.innerHTML=`<button class="circle"></button><button class="name">${name(t)}<small>${t.group} · ${tags}</small>
- <small class="rating">★ ${t.ratings.realism} realism · ★ ${t.ratings.usefulness} sim use</small></button>
+ ${t.review==='review-for-replacement'?'<small class="rating">Review for replacement</small>':''}</button>
  <button class="wave" aria-label="Play from position in ${name(t)}">${wave+wave}</button>
+ <span class="score" aria-label="Realism ${t.ratings.realism} of 5">★ ${t.ratings.realism}</span>
+ <span class="score" aria-label="Sim use ${t.ratings.usefulness} of 5">★ ${t.ratings.usefulness}</span>
  <span>${duration(t)}</span><span class="kind ${t.kind}">${t.kind}</span>
  <span class="mode">${icon(t.loop?'loop':'one',16)}${t.loop?'Loop':'One-shot'}</span>
  <button class="fav" aria-label="Favourite ${name(t)}">${icon('heart')}</button>
@@ -363,12 +373,15 @@ for(const c of ['All sounds',...categories]){
 }
 function render(){
  const words=$('#search input').value.toLowerCase().trim().split(/\s+/)
- const kind=$('#origin').value,mode=$('#mode').value
+ const kind=$('#origin').value,mode=$('#mode').value,review=$('#review').value
  results=tracks.filter(t=>{
   if((category!=='All sounds'&&t.category!==category)||(saved&&!notes[t.id]?.saved))return false
-  if(kind&&kind!==t.kind||mode&&t.loop!==(mode==='Loop'))return false
+  if(kind&&kind!==t.kind)return false
+  if(mode==='Loop'&&!t.loop||mode==='One-shot'&&t.loop)return false
+  if(mode.startsWith('Short')&&(!t.loop||t.seconds>4))return false
+  if(review&&(review==='review')!==(t.review==='review-for-replacement'))return false
   if(fleet.value&&!t.equipment.includes(fleet.value))return false
-  const wordsInTrack=[...t.events,...t.equipment,...t.equipment.map(k=>equipment[k]),t.id,name(t),t.group,t.description,t.kind,t.category,t.source.attribution,notes[t.id]?.text].join(' ').toLowerCase()
+  const wordsInTrack=[...t.events,t.review==='review-for-replacement'?'review':'',t.loop&&t.seconds<=4?'short loop':'',...t.equipment,...t.equipment.map(k=>equipment[k]),t.id,name(t),t.group,t.description,t.kind,t.category,t.source.attribution,notes[t.id]?.text].join(' ').toLowerCase()
   return words.every(w=>wordsInTrack.includes(w))
  })
  const order=$('#sort').value
@@ -381,7 +394,7 @@ function render(){
  for(const button of $('nav').children)pressed(button,category===button.textContent)
  $('#saved b').textContent=tracks.filter(t=>notes[t.id]?.saved).length
  pressed($('#saved'),saved)
- $('#filters').classList.toggle('active',!!(kind||mode||order!=='Featured'))
+ $('#filters').classList.toggle('active',!!(kind||mode||review||order!=='Featured'))
  $('#results').replaceChildren(...results.map(row))
  $('#count').textContent='Sound ('+results.length+')'
  msg(results.length?'':saved?'No matching favourites. Use the heart beside a sound to save it.':'No matches. Try a different search or reset your filters.')

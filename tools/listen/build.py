@@ -22,14 +22,17 @@ groups = {
 }
 featured = ['Landing-heavy','Landing-square','Landing-light','Box-loaded','Hoist-take-up','Quay-impact','Rockaway-diesel','Telegraph-double',
             'Carrier-pass','Hobe-tide','Rail-squeal','Latch-seated','Box-empty','Trolley-run',
-            'Niehl-evening','Chain-tension','Ice-hall','Nixe-whistle','Dortmund-pair']
+            'Niehl-evening','Chain-tension','Ice-hall','Quay-klaxon','Gull-single']
 scenes = [
-    ('Quayside lift', 'crane', [('Niehl-evening',0,.26),('Rauma-horn',1,.42),('Hoist-pay-out',2,.64),
+    ('Sheltered basin','ship',[('Muggia-ripples',0,.48),('Gull-single',7,.085)]),
+    ('Working quay','crane',[('Trieste-lapping',0,.44),('Yard-distant',0,.18),('Gull-answer',5,.08)]),
+    ('Outer harbour','yard',[('Hobe-waves',0,.39),('Muggia-channel',0,.18),('Gull-flock',10,.065)]),
+    ('Quayside lift', 'crane', [('Niehl-evening',0,.26),('Quay-klaxon',1,.42),('Hoist-pay-out',2,.64),
                                ('Box-loaded',7.45,.91),('Latch-open',9,.77),('Hoist-take-up',10,.52)]),
-    ('Yard transfer','yard',[('Ice-hall',0,.17),('Carrier-pass',.2,.69),('Reverse-broadband',5,.26),
+    ('Yard transfer','yard',[('Ice-hall',0,.17),('Carrier-pass',.2,.69),('Reverse-pulse',5,.26),
                             ('Quay-hiss',8,.55),('Chassis-catch',9,.78),('Shuttle-approach',10,.63)]),
     ('Harbour departure','ship',[('Hobe-tide',0,.35),('Telegraph-double',.7,.35),
-                                 ('Breskens-departure',2,.55),('Vessel-short',5,.52),('Niehl-gull',8,.23)]),
+                                 ('Breskens-departure',2,.55),('Workboat-call',5,.52),('Gull-answer',8,.23)]),
 ]
 
 

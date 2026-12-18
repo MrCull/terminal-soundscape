@@ -48,28 +48,34 @@ groups = {
     'Yard tractor engine': ('tractor','idle',2,3),
 }
 overrides = {
+    'Shuttle-glide':(3,4), 'Pump-hold':(3,4), 'Rail-glide':(3,4), 'RTG-roll':(3,3),
+    'Back-up':(4,3), 'Pin-seat':(3,4), 'Pin-return':(3,4), 'Fifth-wheel':(3,4),
+    'Tug-drive':(3,4), 'Tug-idle':(3,3), 'Harbour-toot':(3,3),
+    'Valve-release':(3,3), 'Trolley-glide':(3,4), 'Carrier-roll':(3,4),
     'Landing-heavy':(4,4), 'Landing-square':(4,4), 'Landing-light':(3,4),
     'Box-loaded':(3,4), 'Box-empty':(3,4), 'Box-settle':(3,4),
     'Quay-impact':(4,4), 'Latch-seated':(4,5), 'Latch-open':(4,5),
     'Hoist-take-up':(4,4), 'Hoist-pay-out':(4,4), 'Carrier-pass':(4,3),
-    'Rauma-horn':(3,2), 'Dortmund-pair':(3,2), 'Niehl-gull':(5,2),
-    'Nixe-whistle':(2,2), 'Quay-hiss':(3,4), 'Trolley-run':(4,4),
+    'Quay-klaxon':(3,4), 'Workboat-call':(3,3),
+    'Tractor-pull':(3,3), 'Tractor-hum':(3,3), 'Rail-travel':(3,4),
+    'Stacker-roll':(4,4), 'Truck-roll':(4,4), 'Cooler-air':(3,4),
+    'STS-traverse':(4,4), 'Berth-hum':(3,4),
+    'Gull-single':(5,5), 'Gull-answer':(5,4), 'Gull-flock':(5,4),
+    'Quay-hiss':(3,4), 'Trolley-run':(4,4),
     'Ice-hall':(3,3), 'Ice-motor':(3,3), 'Niehl-evening':(5,5),
     'Shuttle-approach':(3,3), 'Stacker-tail':(4,4), 'Muggia-channel':(5,5)
 }
 # Auditioned synth sketches. A recognisable trigger can still sound artificial.
 synth_scores = {
-    **dict.fromkeys('Lock-pair Unlock-snap Twistlock-engage Twistlock-release Couple-pin Couple-jaws'.split(), (1,2)),
-    **dict.fromkeys('AGV-creep AGV-cruise Hoist-loaded Hoist-empty RTG-electric Trolley-electric Vessel-horn Vessel-short'.split(), (1,2)),
-    **dict.fromkeys('Forklift-lift Forklift-lower RMG-roll RMG-transfer RTG-diesel Straddle-low Straddle-fast Trolley-rail Reefer-compressor'.split(), (2,3)),
-    **dict.fromkeys('Air-brake Brake-double Crane-bell Crane-buzzer Gate-hold Gate-retry'.split(), (2,3)),
-    'Reefer-fan': (3,4), 'Reverse-pulse': (3,4), 'Reverse-broadband': (2,4),
+    'Reader-error': (3,4), 'Gate-denied': (3,4), 'Reverse-pulse': (3,4), 'Reefer-fan': (3,4),
     'Gate-pass': (3,4), 'Gate-clear': (3,4),
 }
 actions = {
+    'Gull-single':'ambience gull', 'Gull-answer':'ambience gull', 'Gull-flock':'ambience gull',
+    'Stacker-roll':'drive carry', 'STS-traverse':'trolley carry', 'Truck-roll':'drive',
     'Hoist-take-up':'pickup lift', 'Hoist-pay-out':'lower putdown',
-    'Forklift-lower':'lower', 'Stacker-tail':'stop', 'Hoist-loaded':'lift carry',
-    'Hoist-empty':'return', 'Breskens-departure':'departure'
+    'Stacker-tail':'stop',
+    'Breskens-departure':'departure'
 }
 
 
@@ -86,6 +92,9 @@ def annotate(track):
     realism, usefulness = overrides.get(name, (realism, usefulness))
     if isinstance(track['source'], str):
         realism, usefulness = synth_scores[name]
+    if name == 'Stacker-roll':
+        machines += ' shc'
     track['equipment'] = machines.split()
     track['events'] = actions.get(name,events).split()
     track['ratings'] = dict(realism=realism, usefulness=usefulness)
+    track['review'] = 'review-for-replacement' if usefulness == 3 else 'unauditioned'
