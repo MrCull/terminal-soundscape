@@ -18,6 +18,17 @@
 <h1>Sound library</h1>
 <p id="summary">Loading the terminal library…</p>
 <div id="scenes" aria-label="Mix previews"></div>
+<section id="fleet" aria-label="Equipment and movements">
+<select id="equipment" aria-label="Filter by equipment"><option value="">All equipment</option></select>
+<button id="moves" aria-expanded="false">▶ Try a movement</button>
+<span>★ Astra scores · Realism / Sim use</span>
+</section>
+<section id="cycle" hidden>
+<select id="machine" aria-label="Movement equipment"></select>
+<button id="begin">Start move</button><button id="finish" disabled>Finish move</button>
+<span id="phase" role="status"></span>
+<div id="parts"></div>
+</section>
 <div class="tools">
 <nav aria-label="Categories"></nav>
 <button id="filters"><span data-icon="filter"></span>Filters</button>
@@ -25,7 +36,7 @@
 <div id="options" hidden>
 <label>Source <select id="origin"><option value="">All sources</option><option>Field</option><option>Hybrid</option><option>Synth</option></select></label>
 <label>Playback <select id="mode"><option value="">All modes</option><option>Loop</option><option>One-shot</option></select></label>
-<label>Order <select id="sort"><option>Featured</option><option>Name</option><option>Shortest</option><option>Longest</option></select></label>
+<label>Order <select id="sort"><option>Featured</option><option>Realism</option><option>Sim use</option><option>Name</option><option>Shortest</option><option>Longest</option></select></label>
 <button id="reset">Reset all</button>
 </div>
 <div class="row heads"><span></span><span id="count">Sound</span><span>Waveform</span><span>Duration</span><span>Source</span><span>Playback</span></div>

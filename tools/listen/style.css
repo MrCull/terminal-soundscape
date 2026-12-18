@@ -90,3 +90,18 @@ h1{margin-top:22px}p{font-size:14px;margin-bottom:15px}
 .time{grid-column:1/-1;grid-row:2}
 .vol{display:none}.buttons{gap:10px}#cover{display:none}#play{width:39px;height:39px}.now{font-size:14px}#options{gap:8px}
 }
+#fleet,#cycle:not([hidden]),#parts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#fleet{margin-top:22px}
+#fleet span,#cycle{font-size:13px;color:var(--soft)}
+#fleet span{margin-left:auto}
+#fleet select,#cycle select{margin:0;max-width:100%}
+#cycle{background:var(--panel);padding:16px;border-radius:12px;margin-top:12px}
+#cycle button,#moves{padding:9px 14px;border:1px solid #484d58;border-radius:8px;font-size:14px}
+#cycle button:disabled{opacity:.45;cursor:default}
+#begin,#finish:not(:disabled){background:var(--accent);color:#101216}
+#parts{width:100%}
+#parts button{flex:1;min-width:115px;color:var(--ink);background:#101216}
+#parts button:hover,#parts button.active,.name .rating{color:#ffb47e}
+.name .rating{font-size:12px}
+.name small{overflow-wrap:anywhere}
+@media(max-width:720px){#fleet span{margin:0}#fleet select{width:100%}#parts button{padding:8px}}
