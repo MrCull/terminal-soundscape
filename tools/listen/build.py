@@ -33,6 +33,9 @@ scenes = [
                             ('Quay-hiss',8,.55),('Chassis-catch',9,.78),('Shuttle-approach',10,.63)]),
     ('Harbour departure','ship',[('Hobe-tide',0,.35),('Telegraph-double',.7,.35),
                                  ('Breskens-departure',2,.55),('Workboat-call',5,.52),('Gull-answer',8,.23)]),
+    ('Morning tide','ship',[('Muggia-channel',0,.35),('Trieste-lapping',0,.12),('Gull-single',11,.05)]),
+    ('Night shift','crane',[('Yard-distant',0,.18),('Muggia-channel',0,.24),('Berth-hum',3,.09)]),
+    ('Quiet basin','yard',[('Trieste-wash',0,.19),('Hobe-tide',0,.055)]),
 ]
 
 

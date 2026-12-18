@@ -72,3 +72,17 @@ class TwinTest(unittest.TestCase):
         self.spec['profiles']['motorWhine']['choices'].append('Trolley-run')
         with self.assertRaisesRegex(ValueError, 'incompatible'):
             twin.assemble(self.spec, {}, self.tracks)
+
+    def test_feedback(self):
+        from tools.review import report, validate
+        name = 'Rauma-warning'
+        row = dict(sha256=self.tracks[name]['sha256'], verdict='Replace', notes='Test')
+        data = dict(reviewer='Test', version=self.spec['version'], reviews={name: row})
+        result = report(self.spec, self.tracks, validate(data, self.spec, self.tracks))
+        self.assertEqual(result['cues']['gantryAlarm']['flagged'], [name])
+        self.assertIn(['Fifth-wheel', 'Handling-thump'], result['overlappingExcerpts']
+                      + [pair[::-1] for pair in result['overlappingExcerpts']])
+        for key, value in [('sha256', 'obsolete'), ('verdict', 'Approved'), ('realism', '6')]:
+            with self.assertRaises(ValueError):
+                validate(dict(data, reviews={name: dict(row, **{key: value})}),
+                         self.spec, self.tracks)

@@ -1,30 +1,30 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "mixerBlob": "93868ac12c98c1f70ffb76f9ea01bf120f81e374",
   "profiles": {
     "gantryAlarm": {
       "file": "gantry-alarm.wav", "loop": true,
       "machines": ["sts", "asc"], "states": ["gantrying"],
-      "choices": ["Gantry-pulse", "Gantry-call"],
-      "note": "Recovery horn proxy. Seek an isolated crane travel alarm."
+      "choices": ["Rauma-warning", "Dortmund-warning", "Gantry-pulse", "Gantry-call"],
+      "note": "Compare the Rauma crane and Dortmund terminal warnings with the recovery horns."
     },
     "motorWhine": {
       "file": "motor-whine.wav", "loop": true,
       "machines": ["sts", "asc"], "states": ["working"],
-      "choices": ["Trolley-glide", "STS-traverse"],
-      "note": "Compare two Rauma crane beds under repeated hoist travel."
+      "choices": ["Trolley-glide", "STS-traverse", "Bridge-drive"],
+      "note": "Compare Rauma and bridge crane beds under repeated hoist travel."
     },
     "twistlock": {
       "file": "twistlock.wav", "loop": false,
       "machines": ["sts", "asc", "shc"], "states": ["locking", "unlocking"],
-      "choices": ["Latch-seated", "Latch-open", "Pin-seat"],
+      "choices": ["Latch-seated", "Latch-open", "Pin-seat", "Handling-click"],
       "note": "Both directions share a cue. Seek isolated twistlock recordings."
     },
     "landingThud": {
       "file": "landing-thud.wav", "loop": false,
       "machines": ["sts", "asc", "shc"], "states": ["landing"],
-      "choices": ["Landing-heavy", "Landing-square", "Landing-light"],
-      "note": "Rauma loading impacts. Check contact timing and tail in a busy yard."
+      "choices": ["Landing-heavy", "Landing-square", "Landing-light", "Handling-thump"],
+      "note": "Rauma ship and truck loading impacts. Check contact timing and tail in a busy yard."
     },
     "reverseBeeper": {
       "file": "reverse-beeper.wav", "loop": true,
@@ -35,7 +35,7 @@
     "truckEngine": {
       "file": "truck-engine.wav", "loop": true,
       "machines": ["truck"], "states": ["idle", "driving"],
-      "choices": ["Truck-idle", "Truck-drive", "Truck-roll"],
+      "choices": ["Truck-idle", "Truck-drive", "Truck-roll", "Yard-diesel"],
       "note": "One engine covers idle and driving. Check for passing traffic during long waits."
     },
     "airBrake": {

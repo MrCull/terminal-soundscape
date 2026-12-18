@@ -32,3 +32,25 @@ FFmpeg loudnorm measured the 91 delivered WAVs between −24.09 and −23.96 LUF
 Choose **Compare Twin sounds** or open [landing comparisons](https://astra-terminal-yard.moistjasmine32.chatgpt.site/?role=landingThud). Each role shows the actual mixer states and equipment. Search also understands names like `motorWhine` and `gantrying`. The comparison buttons always include all takes for the role. Other filters narrow the table below.
 
 Use **My pick** to remember one take per role on this device. Changing the WAV invalidates the pick. **Hear my picks together** plays a 16-second busy terminal preview with defaults for undecided roles. **Copy picks and notes** copies JSON for all roles including undecided entries. See the [pack guide](../../packs/terminal-twin/README.md) for the separate human review process.
+
+## Review desk and movement timing
+
+Open **Review desk** to see the number of takes and distinct source recordings per mixer cue. Select a cue to compare. Select the sound name to check a loop join, rate realism and sim use, or choose Keep, Replace or Reject. Use **Filters → My verdict** to revisit decisions. These ratings are separate from Astra's estimates.
+
+Enter your reviewer name and select **Copy reviews**. To transfer between devices paste the JSON in the review desk on the other device and select **Import reviews**. Matching entries are replaced after confirmation. Other entries remain. The importer checks pack version and clip hashes. Picks and favourites remain separate. No account sync or automatic release approval occurs.
+
+Choose **Quiet shifts** for Morning tide, Night shift and Quiet basin. Open a mix via its playing title to adjust individual levels and replay. In **Try a movement**, travel can finish manually or after 3, 8 or 20 seconds. Restarting travel or resuming it starts a new timer.
+
+For browser checks install Python Playwright and Chromium, then run from the repository root.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tools/browser_check.py
+```
+
+The optional integration check requires Node 24 and a trusted checkout of shipping-container-sims. It runs the actual mixer and positional player with the audition WAVs in a temporary folder. It checks decoded audio, mixer mappings, shot offsets, staggering, duplicate starts, voice limits and mute. It leaves the simulator checkout untouched.
+
+```sh
+python tools/browser_check.py --modules ../shipping-container-sims/src/sims/terminal-twin/modules
+```

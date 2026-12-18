@@ -47,7 +47,7 @@ for(const [key,label] of Object.entries(equipment)){
  group.append(new Option(label+' ('+count+')',key))
  if(moves[key])machine.add(new Option(label,key))
 }
-let stage=-1, envelope, pausedPart=-1
+let stage=-1, envelope, pausedPart=-1, finishTimer
 function setStage(index){
  stage=index
  $('#finish').disabled=index!==1
@@ -121,6 +121,7 @@ function position(){
  return repeat?seconds%current.seconds:Math.min(seconds,current.seconds)
 }
 function stop(){
+ clearTimeout(finishTimer)
  version++
  setStage(-1)
  if(source){
@@ -175,6 +176,11 @@ async function launch(t,at=0,part=-1){
   }
   start=context.currentTime-at
   source.start(0,at)
+  if(part===1&&+$('#travel').value){
+   const seconds=+$('#travel').value
+   $('#phase').textContent='Travelling for '+seconds+' s'
+   finishTimer=setTimeout(()=>{if(ticket===version)playPart(2)},seconds*1000)
+  }
  }catch(e){
   if(ticket!==version)return
   stop()
@@ -268,12 +274,23 @@ function details(t){
  }
  add('h2',name(t))
  if(t.layers){
-  add('p','Play a layer on its own or select the scene to hear the full mix again.')
-  for(const [id,at] of t.layers){
+  add('p','Listen to a layer or adjust levels and play the mix again. Changes last for this visit.')
+  for(const part of t.layers){
+    const [id,at,level]=part
     const layer=byId.get(id)
-    add('button',format(at)+' · '+name(layer)).onclick=()=>launch(layer)
+    const row=add('div','')
+    row.className='layer'
+    add('button',format(at)+' · '+name(layer),row).onclick=()=>launch(layer)
+    const slider=add('input','',row)
+    const value=add('output',Math.round(level*100)+'%',row)
+    Object.assign(slider,{type:'range',min:'0',max:'100',value:String(Math.round(level*100))})
+    slider.setAttribute('aria-label',name(layer)+' level')
+    slider.oninput=()=>{
+     part[2]=+slider.value/100
+     value.textContent=slider.value+'%'
+    }
   }
-  add('button','Play full mix').onclick=()=>launch(t)
+  add('button','Play adjusted mix').onclick=()=>launch(t)
  }else{
   if(t.review==='review-for-replacement')add('p','Review for possible replacement · 3/5 sim use')
   add('p',t.description)
@@ -293,13 +310,34 @@ function details(t){
    render()
    $('dialog').close()
   }
+  if(t.loop)add('button','Hear loop join').onclick=()=>{
+   repeat=true
+   launch(t,Math.max(t.seconds*.5,t.seconds-.8))
+  }
+  const review=add('fieldset','')
+  add('legend','My review · saved locally',review)
+  for(const [key,title,values] of [
+   ['verdict','Verdict',['Unrated','Keep','Replace','Reject']],
+   ['realism','Realism',['—','1','2','3','4','5']],
+   ['usefulness','Sim use',['—','1','2','3','4','5']]
+  ]){
+   const field=add('label',title,review)
+   const select=add('select','',field)
+   select.id='my-'+key
+   for(const value of values)select.add(new Option(value,value))
+   select.value=rating(t)[key]||values[0]
+   select.onchange=()=>{
+    update(t,{opinion:{...rating(t),sha256:t.sha256,[key]:select.value}})
+    render()
+   }
+  }
   const label=add('label','Listening notes · saved on this device')
   label.style.display='block'
   label.style.marginTop='18px'
   const text=add('textarea','',label)
   text.rows=3
-  text.value=notes[t.id]?.text||''
-  text.oninput=()=>update(t,{text:text.value})
+  text.value=note(t)
+  text.oninput=()=>update(t,{text:text.value,textHash:t.sha256})
   const s=t.source
   const credit=add('details','')
   add('summary','Source & edit credits',credit)
@@ -340,10 +378,11 @@ function row(t){
  el.className='row'
  el.dataset.id=t.id
  const keys=fleet.value?[fleet.value,...t.equipment.filter(k=>k!==fleet.value)]:t.equipment
+ const opinion=rating(t).verdict
  const tags=keys.slice(0,3).join(' / ').toUpperCase()+(keys.length>3?' +'+(keys.length-3):'')
  const bars=t.wave.map((v,i)=>'M'+(i*3+1)+' '+(50-v/2)+'v'+Math.max(3,v)).join('')
  const wave='<svg aria-hidden="true" viewBox="0 0 432 100" preserveAspectRatio="none"><path d="'+bars+'" stroke="currentColor" stroke-width="2"/></svg>'
- el.innerHTML=`<button class="circle"></button><button class="name">${name(t)}<small>${t.group} · ${tags}</small>
+ el.innerHTML=`<button class="circle"></button><button class="name">${name(t)}<small>${t.group} · ${tags}${opinion&&opinion!=='Unrated'?' · '+opinion:''}</small>
  ${t.review==='review-for-replacement'?'<small class="rating">Review for replacement</small>':''}</button>
  <button class="wave" aria-label="Play from position in ${name(t)}">${wave+wave}</button>
  <span class="score" aria-label="Realism ${t.ratings.realism} of 5">★ ${t.ratings.realism}</span>
@@ -373,18 +412,23 @@ for(const c of ['All sounds',...categories]){
  $('nav').append(button)
 }
 function render(){
+ const verdict=$('#verdict')
+ const counts=tracks.filter(t=>rating(t).verdict&&rating(t).verdict!=='Unrated').length
+ const flagged=tracks.filter(t=>['Replace','Reject'].includes(rating(t).verdict)).length
+ $('#tally').textContent=counts+' / '+tracks.length+' assessed · '+flagged+' flagged'
  $('#compare').hidden=!role.value
  const words=$('#search input').value.toLowerCase().trim().split(/\s+/)
  const kind=$('#origin').value,mode=$('#mode').value,review=$('#review').value
  results=tracks.filter(t=>{
   if((category!=='All sounds'&&t.category!==category)||(saved&&!notes[t.id]?.saved))return false
+  if(verdict.value&&verdict.value!==(rating(t).verdict||'Unrated'))return false
   if(kind&&kind!==t.kind)return false
   if(mode==='Loop'&&!t.loop||mode==='One-shot'&&t.loop)return false
   if(mode.startsWith('Short')&&(!t.loop||t.seconds>4))return false
   if(review&&(review==='review')!==(t.review==='review-for-replacement'))return false
   if(fleet.value&&!t.equipment.includes(fleet.value))return false
   if(role.value&&role.value!==t.twin)return false
-  const wordsInTrack=[t.twin,...(pack.profiles[t.twin]?.states||[]),...t.events,t.review==='review-for-replacement'?'review':'',t.loop&&t.seconds<=4?'short loop':'',...t.equipment,...t.equipment.map(k=>equipment[k]),t.id,name(t),t.group,t.description,t.kind,t.category,t.source.attribution,notes[t.id]?.text].join(' ').toLowerCase()
+  const wordsInTrack=[t.twin,...(pack.profiles[t.twin]?.states||[]),...t.events,t.review==='review-for-replacement'?'review':'',t.loop&&t.seconds<=4?'short loop':'',...t.equipment,...t.equipment.map(k=>equipment[k]),t.id,name(t),t.group,t.description,t.kind,t.category,t.source.attribution,note(t)].join(' ').toLowerCase()
   return words.every(w=>wordsInTrack.includes(w))
  })
  const order=$('#sort').value
@@ -397,7 +441,7 @@ function render(){
  for(const button of $('nav').children)pressed(button,category===button.textContent)
  $('#saved b').textContent=tracks.filter(t=>notes[t.id]?.saved).length
  pressed($('#saved'),saved)
- $('#filters').classList.toggle('active',!!(kind||mode||review||order!=='Featured'))
+ $('#filters').classList.toggle('active',!!(verdict.value||kind||mode||review||order!=='Featured'))
  $('#results').replaceChildren(...results.map(row))
  $('#count').textContent='Sound ('+results.length+')'
  msg(results.length?'':saved?'No matching favourites. Use the heart beside a sound to save it.':'No matches. Try a different search or reset your filters.')
@@ -479,13 +523,69 @@ $('#copy').onclick=async()=>{
  for(const [key,p] of roles){
   const id=preference(key)
   picks[key]={id:id||null,sha256:byId.get(id)?.sha256,
-   notes:Object.fromEntries(p.choices.filter(i=>notes[i]?.text).map(i=>[i,notes[i].text]))}
+   notes:Object.fromEntries(p.choices.filter(i=>note(byId.get(i))).map(i=>[i,note(byId.get(i))]))}
  }
  try{
   await navigator.clipboard.writeText(JSON.stringify({version:pack.version,picks},null,2))
   $('#feedback').textContent='Copied picks and listening notes for all eight sounds.'
  }catch{$('#feedback').textContent='Clipboard unavailable. Check browser permissions.'}
 }
+const rating=t=>notes[t.id]?.opinion?.sha256===t.sha256?notes[t.id].opinion:{}
+const note=t=>notes[t.id]?.textHash&&notes[t.id].textHash!==t.sha256?'':notes[t.id]?.text||''
+for(const [key,p] of roles){
+ const button=document.createElement('button')
+ const sources=new Set(p.choices.map(id=>byId.get(id).source.sha256).filter(Boolean))
+ button.textContent=label(key)+' · '+p.choices.length+' takes · '+sources.size+' recordings'
+ button.onclick=()=>{
+  reset()
+  role.value=key
+  compare()
+  $('#compare').scrollIntoView({block:'center'})
+ }
+ $('#coverage').append(button)
+}
+const transfer=$('#transfer'),report=$('#report'),reviewer=$('#reviewer')
+reviewer.value=notes.reviewer?.name||''
+reviewer.oninput=()=>update({id:'reviewer'},{name:reviewer.value})
+$('#export').onclick=async()=>{
+ const reviews={}
+ for(const t of tracks){
+  const opinion=rating(t)
+  if(opinion.sha256||note(t))reviews[t.id]={...opinion,sha256:t.sha256,notes:note(t)}
+ }
+ transfer.value=JSON.stringify({version:pack.version,reviewer:reviewer.value.trim(),reviews},null,2)
+ try{
+  await navigator.clipboard.writeText(transfer.value)
+  report.textContent='Copied '+Object.keys(reviews).length+' reviews.'
+ }catch{
+  transfer.select()
+  report.textContent='Select and copy the text above.'
+ }
+}
+$('#restore').onclick=()=>{
+ try{
+  const data=JSON.parse(transfer.value)
+  if(data.version!==pack.version||typeof data.reviewer!=='string'||!data.reviews||
+     typeof data.reviews!=='object'||Array.isArray(data.reviews))throw Error()
+  const changes=[]
+  for(const [id,r] of Object.entries(data.reviews)){
+   const t=byId.get(id)
+   if(!t||t.sha256!==r.sha256||typeof r.notes!=='string'||
+     ![undefined,'Unrated','Keep','Reject','Replace'].includes(r.verdict)||
+     ![r.realism,r.usefulness].every(x=>[undefined,'—','1','2','3','4','5'].includes(x)))throw Error()
+   changes.push([t,{opinion:{sha256:t.sha256,verdict:r.verdict,realism:r.realism,usefulness:r.usefulness},
+                    text:r.notes,textHash:t.sha256}])
+  }
+  if(!changes.length)throw Error()
+  if(!confirm('Import '+changes.length+' reviews? This replaces your verdicts and notes for these clips.'))return
+  for(const [t,change] of changes)update(t,change)
+  reviewer.value=data.reviewer
+  reviewer.oninput()
+  render()
+  report.textContent='Imported '+changes.length+' reviews.'
+ }catch{report.textContent='Unable to import. Check the format, pack version and clip hashes.'}
+}
+
 const requested=new URLSearchParams(location.search).get('role')
 if(roles.some(([key])=>key===requested))role.value=requested
 

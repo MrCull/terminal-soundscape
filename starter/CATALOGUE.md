@@ -11,6 +11,7 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | ASC movement | [ASC-putdown](ASC-putdown.wav) | Hybrid | Once · 2.00s | Stacking crane rail drive with soft wheel knocks. Run-down and corner impacts. | asc | 3/5 | 4/5 | unauditioned |
 | Cab controls | [Cab-toggle](Cab-toggle.wav) | Field | Once · 0.86s | Small mechanical click in a waste crane cabin. | sts, mobile, stacker, shc, rtg | 4/5 | 3/5 | review-for-replacement |
 | Cab controls | [Cab-detent](Cab-detent.wav) | Field | Once · 0.91s | A heavier double click over a soft motor bed. | sts, mobile, stacker, shc, rtg | 4/5 | 3/5 | review-for-replacement |
+| Container landing | [Handling-thump](Handling-thump.wav) | Field | Once · 0.49s | Low impact during truck loading at Rauma. Exact contact unknown. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, container, truck, vessel | 4/5 | 4/5 | unauditioned |
 | Container landing | [Landing-heavy](Landing-heavy.wav) | Field | Once · 1.04s | Deep slam followed by a rolling second thump during ship loading at Rauma. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, container, truck, vessel | 4/5 | 4/5 | unauditioned |
 | Container landing | [Landing-square](Landing-square.wav) | Field | Once · 0.49s | Single blunt knock with a hollow steel tail at Rauma. Cut before the following squeal. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, container, truck, vessel | 4/5 | 4/5 | unauditioned |
 | Container landing | [Landing-light](Landing-light.wav) | Field | Once · 0.86s | Bright uneven pair of clacks with a short trailing chatter at Rauma. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, container, truck, vessel | 3/5 | 4/5 | unauditioned |
@@ -20,6 +21,8 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | Container landing | [Box-settle](Box-settle.wav) | Hybrid | Once · 1.85s | Uneven placement with a low settling thud and deck reflections. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, container, truck, vessel | 3/5 | 4/5 | unauditioned |
 | Crane hoist | [Hoist-take-up](Hoist-take-up.wav) | Hybrid | Once · 6.00s | Winch ramps up under load and brakes to a stop. | sts, asc, rtg, rmg, mobile, shc | 4/5 | 4/5 | unauditioned |
 | Crane hoist | [Hoist-pay-out](Hoist-pay-out.wav) | Hybrid | Once · 6.00s | Lowering run with a softer coast down. | sts, asc, rtg, rmg, mobile, shc | 4/5 | 4/5 | unauditioned |
+| Crane start | [Rauma-warning](Rauma-warning.wav) | Field | Loop · 2.07s | Three clear pulses from a Gottwald mobile crane operation. Gantry travel proxy. | sts, asc, rtg, rmg, mobile | 4/5 | 5/5 | unauditioned |
+| Crane start | [Dortmund-warning](Dortmund-warning.wav) | Field | Loop · 1.50s | Distant pulsed warning at Dortmund container terminal with background movement. | sts, asc, rtg, rmg, mobile | 4/5 | 4/5 | unauditioned |
 | Crane start | [Dock-warning](Dock-warning.wav) | Field | Once · 1.04s | Shorter Seahouses recovery signal for crane motion. | sts, asc, rtg, rmg, mobile | 3/5 | 4/5 | unauditioned |
 | Crane start | [Quay-klaxon](Quay-klaxon.wav) | Field | Once · 1.18s | Movement warning from the Seahouses lifeboat recovery operation. Crane start proxy. | sts, asc, rtg, rmg, mobile | 3/5 | 4/5 | unauditioned |
 | Crane start | [Gantry-pulse](Gantry-pulse.wav) | Field | Loop · 1.80s | Seahouses recovery horn every 1.8 s as a gantry travel warning proxy. | sts, asc, rtg, rmg, mobile | 3/5 | 4/5 | unauditioned |
@@ -56,7 +59,7 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | Reefer | [Ice-hall](Ice-hall.wav) | Field | Loop · 10.00s | An ice plant in Magong supplies a broad cooling fan substitute. | reefer, container | 3/5 | 3/5 | review-for-replacement |
 | Reefer | [Ice-motor](Ice-motor.wav) | Field | Loop · 10.00s | Lower machinery pulse from a second ice factory recording. | reefer, container | 3/5 | 3/5 | review-for-replacement |
 | Reversing alarm | [Reverse-pulse](Reverse-pulse.wav) | Synth | Loop · 1.00s | Single 1040 Hz beep per second | truck, shc, stacker, tractor, forklift, straddle, rtg | 3/5 | 4/5 | unauditioned |
-| Reversing alarm | [Back-up](Back-up.wav) | Field | Loop · 2.00s | Warning beeps amid moving equipment at Rauma. | truck, shc, stacker, tractor, forklift, straddle, rtg | 4/5 | 3/5 | review-for-replacement |
+| Reversing alarm | [Back-up](Back-up.wav) | Field | Loop · 0.82s | Short warning chirp from the Rauma reach stacker yard. Direction unverified. | truck, shc, stacker, tractor, forklift, straddle, rtg | 4/5 | 4/5 | unauditioned |
 | SHC movement | [SHC-pickup](SHC-pickup.wav) | Hybrid | Once · 2.00s | Shuttle carrier diesel proxy with tyre rumble. Latch and rising drive. | shc | 3/5 | 4/5 | unauditioned |
 | SHC movement | [SHC-carry](SHC-carry.wav) | Hybrid | Loop · 8.00s | Shuttle carrier diesel proxy with tyre rumble. Steady loaded travel. | shc | 3/5 | 5/5 | unauditioned |
 | SHC movement | [SHC-putdown](SHC-putdown.wav) | Hybrid | Once · 2.00s | Shuttle carrier diesel proxy with tyre rumble. Run-down and corner impacts. | shc | 3/5 | 4/5 | unauditioned |
@@ -66,6 +69,7 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | STS movement | [STS-pickup](STS-pickup.wav) | Hybrid | Once · 2.00s | Quay trolley with wheel chatter. Latch and rising drive. | sts | 4/5 | 4/5 | unauditioned |
 | STS movement | [STS-carry](STS-carry.wav) | Hybrid | Loop · 8.00s | Quay trolley with wheel chatter. Steady loaded travel. | sts | 4/5 | 5/5 | unauditioned |
 | STS movement | [STS-putdown](STS-putdown.wav) | Hybrid | Once · 2.00s | Quay trolley with wheel chatter. Run-down and corner impacts. | sts | 4/5 | 4/5 | unauditioned |
+| Spreader lock | [Handling-click](Handling-click.wav) | Field | Once · 0.59s | Short metal catch after a loading impact. Lock proxy. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, spreader | 3/5 | 4/5 | unauditioned |
 | Spreader lock | [Pin-seat](Pin-seat.wav) | Field | Once · 0.68s | Single hollow contact from ship loading as a latch proxy. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, spreader | 3/5 | 4/5 | unauditioned |
 | Spreader lock | [Latch-seated](Latch-seated.wav) | Hybrid | Once · 1.10s | Three damped latch clicks with a low pin knock. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, spreader | 4/5 | 5/5 | unauditioned |
 | Spreader unlock | [Pin-return](Pin-return.wav) | Field | Once · 0.94s | Chattering series of contacts as pins withdraw. Ship loading proxy. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, spreader | 3/5 | 4/5 | unauditioned |
@@ -80,9 +84,10 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | Terminal yard | [Niehl-evening](Niehl-evening.wav) | Field | Loop · 18.00s | Distant container yard traffic with occasional ticks at Cologne. | yard | 5/5 | 5/5 | unauditioned |
 | Trailer coupling | [Fifth-wheel](Fifth-wheel.wav) | Field | Once · 1.25s | Two separated impacts during truck handling for a hitch closing. | truck, tractor | 3/5 | 4/5 | unauditioned |
 | Trailer coupling | [Chassis-catch](Chassis-catch.wav) | Hybrid | Once · 1.85s | Rail impact reshaped into the heavy catch of a chassis coupling. | truck, tractor | 3/5 | 4/5 | unauditioned |
+| Trolley traverse | [Bridge-drive](Bridge-drive.wav) | Field | Loop · 2.00s | Bridge crane motor under load. Trolley proxy. | sts, asc, rtg, rmg | 3/5 | 4/5 | unauditioned |
 | Trolley traverse | [Trolley-glide](Trolley-glide.wav) | Field | Loop · 3.00s | Continuous crane texture for a trolley in motion. | sts, asc, rtg, rmg | 3/5 | 4/5 | unauditioned |
 | Trolley traverse | [Trolley-run](Trolley-run.wav) | Hybrid | Once · 6.00s | Rail trolley starts, rattles across the beam and slows. | sts, asc, rtg, rmg | 4/5 | 4/5 | unauditioned |
-| Truck brake | [Valve-release](Valve-release.wav) | Field | Once · 1.03s | Brief squealing air sound from the gantry recording for a brake release. | truck, tractor | 3/5 | 3/5 | review-for-replacement |
+| Truck brake | [Valve-release](Valve-release.wav) | Field | Once · 0.86s | Brief hiss in truck handling traffic, high-passed to reduce engine noise. Brake proxy. | truck, tractor | 3/5 | 4/5 | unauditioned |
 | Truck brake | [Queue-release](Queue-release.wav) | Field | Once · 1.18s | Short air release in Gdynia lorry traffic. Brake proxy, exact valve unknown. | truck, tractor | 3/5 | 4/5 | unauditioned |
 | Truck brake | [Quay-hiss](Quay-hiss.wav) | Field | Once · 1.10s | A short air release in the crane recording, useful as a brake substitute. | truck, tractor | 3/5 | 4/5 | unauditioned |
 | Truck movement | [Truck-start](Truck-start.wav) | Hybrid | Once · 2.00s | Road tractor with a pulsing exhaust. Pull away. | truck | 4/5 | 4/5 | unauditioned |
@@ -90,6 +95,7 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | Truck movement | [Truck-stop](Truck-stop.wav) | Hybrid | Once · 2.00s | Road tractor with a pulsing exhaust. Decelerate and vent air. | truck | 4/5 | 4/5 | unauditioned |
 | Truck traffic | [Gdynia-road](Gdynia-road.wav) | Field | Loop · 14.00s | Gdynia port lorry traffic, excerpt at 8 s | truck, yard | 5/5 | 3/5 | review-for-replacement |
 | Truck traffic | [Gdynia-lorries](Gdynia-lorries.wav) | Field | Loop · 16.00s | Gdynia port lorry traffic, excerpt at 42 s | truck, yard | 5/5 | 3/5 | review-for-replacement |
+| Truck traffic | [Yard-diesel](Yard-diesel.wav) | Field | Loop · 2.34s | Even engine texture recorded during truck handling. Individual vehicle unconfirmed. | truck, yard | 3/5 | 4/5 | unauditioned |
 | Truck traffic | [Truck-idle](Truck-idle.wav) | Field | Loop · 2.45s | Steady low rumble at the Gdynia lorry queue. Idle proxy with background traffic. | truck, yard | 3/5 | 4/5 | unauditioned |
 | Truck traffic | [Truck-roll](Truck-roll.wav) | Field | Loop · 3.00s | Gdynia road noise for short truck movements. | truck, yard | 4/5 | 4/5 | unauditioned |
 | Vessel engine | [Berth-hum](Berth-hum.wav) | Field | Loop · 2.00s | Ferry diesel under load for low-speed ship motion. | vessel | 3/5 | 4/5 | unauditioned |
@@ -107,6 +113,6 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | Waterline | [Trieste-wash](Trieste-wash.wav) | Field | Loop · 13.00s | Irregular sloshing and a distant ship at Molo 4. | vessel, harbour | 5/5 | 4/5 | unauditioned |
 | Waterline | [Muggia-channel](Muggia-channel.wav) | Field | Loop · 14.00s | Soft ripples with a low passing engine across the channel. | vessel, harbour | 5/5 | 5/5 | unauditioned |
 | Yard tractor drive | [Tug-drive](Tug-drive.wav) | Field | Loop · 2.00s | Passing road lorry used for a terminal tug rolling under load. | tractor | 3/5 | 4/5 | unauditioned |
-| Yard tractor drive | [Tractor-pull](Tractor-pull.wav) | Field | Loop · 3.00s | Loaded diesel rumble during tracked tractor recovery. Yard tug proxy. | tractor | 3/5 | 3/5 | review-for-replacement |
-| Yard tractor engine | [Tug-idle](Tug-idle.wav) | Field | Loop · 3.00s | Low diesel bed from a lifeboat recovery as a waiting tug substitute. | tractor | 3/5 | 3/5 | review-for-replacement |
-| Yard tractor engine | [Tractor-hum](Tractor-hum.wav) | Field | Loop · 2.00s | Steady machinery at Seahouses for a waiting tug. Engine state unconfirmed. | tractor | 3/5 | 3/5 | review-for-replacement |
+| Yard tractor drive | [Tractor-pull](Tractor-pull.wav) | Field | Loop · 2.08s | Moving Ursus C328 diesel with mechanical chatter, for yard tractor travel. | tractor | 3/5 | 4/5 | unauditioned |
+| Yard tractor engine | [Tug-idle](Tug-idle.wav) | Field | Loop · 2.70s | Dry diesel chatter from an Ursus C328 tractor. Yard tug idle proxy. | tractor | 3/5 | 4/5 | unauditioned |
+| Yard tractor engine | [Tractor-hum](Tractor-hum.wav) | Field | Loop · 3.15s | Heavier pulsing Ursus C342 tractor engine. Yard tug idle proxy. | tractor | 3/5 | 4/5 | unauditioned |
