@@ -146,3 +146,14 @@ h1{margin-top:22px}p{font-size:14px;margin-bottom:15px}
 #detail fieldset select{padding:5px}
 #detail .layer{display:grid;grid-template-columns:1fr 30% 44px;align-items:center;gap:8px;font-size:13px}
 #detail .layer input{width:100%}
+
+#votes{display:flex;gap:4px;margin:12px 0;flex-wrap:wrap}
+#votes button{padding:8px 13px;border-radius:8px;font-size:14px;background:var(--panel)}
+#votes b{font-size:12px;font-variant-numeric:tabular-nums}
+#votes button[aria-pressed=true]{background:var(--accent);color:#14161b;font-weight:650}
+.estimates{line-height:1.55}
+.score b{display:none}
+@media(max-width:760px){
+ .score b{display:block}
+ #votes button{padding:9px 8px;gap:5px;font-size:13px}
+}

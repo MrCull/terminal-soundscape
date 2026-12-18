@@ -35,7 +35,7 @@ Use **My pick** to remember one take per role on this device. Changing the WAV i
 
 ## Review desk and movement timing
 
-Open **Review desk** to see the number of takes and distinct source recordings per mixer cue. Select a cue to compare. Click a star in My realism or My sim use to save a score immediately. Click the selected star again to clear that score. Select the sound name to check a loop join, add notes or choose Keep, Replace or Reject. Use **Filters → My verdict** to revisit decisions. These ratings are separate from Astra's estimates.
+Open **Review desk** to see the number of takes and distinct source recordings per mixer cue. Select a cue to compare. Click one star under **My vote** to save an overall score. **All**, **Voted** and **Not voted** show counts within the current search and filters. Previous two-score reviews remain in exports and do not count as overall votes. Click the selected star again to clear that score. Select the sound name to check a loop join, add notes or choose Keep, Replace or Reject. Use **Filters → My verdict** to revisit decisions. These ratings are separate from Astra's estimates.
 
 Enter your reviewer name and select **Copy reviews**. To transfer between devices paste the JSON in the review desk on the other device and select **Import reviews**. Matching entries are replaced after confirmation. Other entries remain. The importer checks pack version and clip hashes. Picks and favourites remain separate. No account sync or automatic release approval occurs.
 

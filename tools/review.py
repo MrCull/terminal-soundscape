@@ -20,7 +20,7 @@ def validate(data, spec, tracks):
             raise ValueError(f'{name}: invalid verdict')
         if not isinstance(review.get('notes'), str):
             raise ValueError(f'{name}: missing notes field')
-        for key in ('realism', 'usefulness'):
+        for key in ('overall', 'realism', 'usefulness'):
             if review.get(key) not in (None, '—', '1', '2', '3', '4', '5'):
                 raise ValueError(f'{name}: invalid {key}')
     return data['reviews']
