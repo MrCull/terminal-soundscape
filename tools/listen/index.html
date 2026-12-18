@@ -19,7 +19,7 @@
 <p id="summary">Loading the terminal library…</p>
 <details id="desk">
 <summary>Review desk <span id="tally"></span></summary>
-<p>Choose a cue to compare takes. Open a sound name to rate it or check a loop. Your opinions stay in this browser until copied. They never authorise release.</p>
+<p>Choose a cue to compare takes. Rate directly in the table. Open a sound name for notes and loop checks. Your opinions stay in this browser until copied. They never authorise release.</p>
 <div id="coverage"></div>
 <label>Reviewer <input id="reviewer" maxlength="80" placeholder="Your name"></label>
 <button id="export">Copy reviews</button><button id="restore">Import reviews</button>
@@ -32,7 +32,7 @@
 <select id="equipment" aria-label="Filter by equipment"><option value="">All equipment</option></select>
 <select id="role" aria-label="Compare Terminal Twin sounds"><option value="">Compare Twin sounds…</option></select>
 <button id="moves" aria-expanded="false">▶ Try a movement</button>
-<span>★ Astra scores · Realism / Sim use</span>
+<span>Click a star to rate · Click it again to clear</span>
 </section>
 <section id="compare" hidden>
 <strong id="cue"></strong>
@@ -62,7 +62,7 @@
 <label>Order <select id="sort"><option>Featured</option><option>Realism</option><option>Sim use</option><option>Name</option><option>Shortest</option><option>Longest</option></select></label>
 <button id="reset">Reset all</button>
 </div>
-<div class="row heads"><span></span><span id="count">Sound</span><span>Waveform</span><span>Realism</span><span>Sim use</span><span>Duration</span><span>Source</span><span>Playback</span></div>
+<div class="row heads"><span></span><span id="count">Sound</span><span>Waveform</span><span>My realism</span><span>My sim use</span><span>Duration</span><span>Source</span><span>Playback</span></div>
 <div id="results"></div>
 <p id="notice" role="status"></p>
 </main>

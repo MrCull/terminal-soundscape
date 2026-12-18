@@ -373,6 +373,36 @@ function showScenes(){
 }
 $('#collection').onchange=showScenes
 showScenes()
+function starCell(cell,t,key,title){
+ cell.innerHTML=`<span><b>${title} · </b>Astra ${t.ratings[key]}/5</span>`
+ const stars=document.createElement('div')
+ stars.className='stars'
+ stars.setAttribute('role','group')
+ stars.setAttribute('aria-label','My '+title.toLowerCase()+' for '+name(t))
+ cell.append(stars)
+ function show(){
+  const score=Number(rating(t)[key])||0
+  for(const [i,button] of [...stars.children].entries()){
+   const selected=score===i+1
+   pressed(button,selected)
+   button.classList.toggle('filled',i<score)
+   button.title=selected?'Clear my rating':title+' · '+(i+1)+' of 5'
+  }
+ }
+ for(let n=1;n<=5;n++){
+  const button=document.createElement('button')
+  button.textContent='★'
+  button.setAttribute('aria-label',n+' of 5')
+  button.onclick=()=>{
+   const value=rating(t)[key]===String(n)?'—':String(n)
+   update(t,{opinion:{...rating(t),sha256:t.sha256,[key]:value}})
+   show()
+   updateTally()
+  }
+  stars.append(button)
+ }
+ show()
+}
 function row(t){
  const el=document.createElement('div')
  el.className='row'
@@ -385,12 +415,14 @@ function row(t){
  el.innerHTML=`<button class="circle"></button><button class="name">${name(t)}<small>${t.group} · ${tags}${opinion&&opinion!=='Unrated'?' · '+opinion:''}</small>
  ${t.review==='review-for-replacement'?'<small class="rating">Review for replacement</small>':''}</button>
  <button class="wave" aria-label="Play from position in ${name(t)}">${wave+wave}</button>
- <span class="score" aria-label="Realism ${t.ratings.realism} of 5">★ ${t.ratings.realism}</span>
- <span class="score" aria-label="Sim use ${t.ratings.usefulness} of 5">★ ${t.ratings.usefulness}</span>
+ <div class="score"></div><div class="score"></div>
  <span>${duration(t)}</span><span class="kind ${t.kind}">${t.kind}</span>
  <span class="mode">${icon(t.loop?'loop':'one',16)}${t.loop?'Loop':'One-shot'}</span>
  <button class="fav" aria-label="Favourite ${name(t)}">${icon('heart')}</button>
  <button class="info" aria-label="Details for ${name(t)}">${icon('info')}</button>`
+ const cells=el.querySelectorAll('.score')
+ starCell(cells[0],t,'realism','Realism')
+ starCell(cells[1],t,'usefulness','Sim use')
  el.querySelector('.circle').onclick=()=>toggle(t)
  el.querySelector('.wave').onclick=e=>{
   const rect=e.currentTarget.getBoundingClientRect()
@@ -411,11 +443,17 @@ for(const c of ['All sounds',...categories]){
  button.onclick=()=>{category=c;render()}
  $('nav').append(button)
 }
-function render(){
- const verdict=$('#verdict')
- const counts=tracks.filter(t=>rating(t).verdict&&rating(t).verdict!=='Unrated').length
+function updateTally(){
+ const counts=tracks.filter(t=>{
+  const r=rating(t)
+  return +r.realism||+r.usefulness||(r.verdict&&r.verdict!=='Unrated')
+ }).length
  const flagged=tracks.filter(t=>['Replace','Reject'].includes(rating(t).verdict)).length
  $('#tally').textContent=counts+' / '+tracks.length+' assessed · '+flagged+' flagged'
+}
+function render(){
+ const verdict=$('#verdict')
+ updateTally()
  $('#compare').hidden=!role.value
  const words=$('#search input').value.toLowerCase().trim().split(/\s+/)
  const kind=$('#origin').value,mode=$('#mode').value,review=$('#review').value
