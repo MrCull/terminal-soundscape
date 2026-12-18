@@ -1,6 +1,6 @@
 {
   "sts": {
-    "parts": ["STS-pickup", "STS-carry", "STS-putdown"],
+    "parts": ["Hoist-take-up", "STS-carry", "Landing-heavy"],
     "triggers": ["Spreader acquires box", "Loaded trolley travel during carrying or loading", "Box lands on ground position or vessel"]
   },
   "asc": {

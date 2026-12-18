@@ -71,4 +71,9 @@ def render(bank, out, save, rate):
                 label = ['Throttle easing off','Low auxiliary hum alongside','Propeller gathering speed']
             elif machine == 'Truck':
                 label = ['Pull away','Steady rolling','Decelerate and vent air']
-            save(machine+'-'+phase, y, loop, credit, machine+' movement', desc+'. '+label[i]+'.')
+            # Consume the same seeded noise for the other machines, but only publish
+            # the STS loop. The movement uses independent hoist and impact cues.
+            if machine == 'STS' and not loop:
+                continue
+            group = 'STS gantry crane' if machine == 'STS' else machine+' movement'
+            save(machine+'-'+phase, y, loop, credit, group, desc+'. '+label[i]+'.')

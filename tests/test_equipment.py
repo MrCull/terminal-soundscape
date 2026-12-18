@@ -40,8 +40,13 @@ class EquipmentTest(unittest.TestCase):
         for name in ('Gull-single', 'Gull-answer', 'Gull-flock'):
             self.assertFalse(self.bank[name]['loop'])
 
+    def test_retired_edits(self):
+        retired = json.loads((root / 'retired.json').read_text())
+        self.assertTrue(set(retired).isdisjoint(self.bank))
+        self.assertTrue(set(retired.values()).isdisjoint(t['sha256'] for t in self.bank.values()))
+
     def test_field_landings(self):
-        clips = [self.bank['Landing-' + kind] for kind in ('heavy', 'square', 'light')]
+        clips = [self.bank[key] for key in ('Landing-heavy', 'Landing-square', 'Handling-thump')]
         self.assertEqual(len({t['source']['start'] for t in clips}), 3)
         for t in clips:
             self.assertFalse(t['loop'])

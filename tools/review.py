@@ -11,8 +11,8 @@ else:
 def validate(data, spec, tracks):
     if data.get('version') != spec['version'] or not isinstance(data.get('reviews'), dict):
         raise ValueError('Expected a review export for the current pack')
-    if not isinstance(data.get('reviewer'), str) or not data['reviewer'].strip():
-        raise ValueError('Enter a reviewer name before copying')
+    if not isinstance(data.get('reviewer'), str):
+        raise ValueError('Expected a reviewer field')
     for name, review in data['reviews'].items():
         if name not in tracks or review.get('sha256') != tracks[name]['sha256']:
             raise ValueError(f'{name}: unknown or changed recording')
@@ -27,6 +27,10 @@ def validate(data, spec, tracks):
 
 
 def report(spec, tracks, reviews):
+    def flagged(name):
+        r = reviews.get(name, {})
+        return r.get('overall') in ('1','2') or r.get('verdict') in ('Replace','Reject')
+
     cues = {}
     for key, profile in spec['profiles'].items():
         choices = profile['choices']
@@ -34,8 +38,7 @@ def report(spec, tracks, reviews):
                    if isinstance(tracks[i]['source'], dict)}
         cues[key] = dict(takes=len(choices), recordings=len(masters),
                          needsMoreSources=len(masters) < 2,
-                         flagged=[i for i in choices if reviews.get(i, {}).get('verdict')
-                                  in ('Replace', 'Reject')])
+                         flagged=[i for i in choices if flagged(i)])
     # Related edits may be intentional. Report overlap for inspection, never auto-delete.
     intervals = {}
     overlap = []
@@ -53,7 +56,7 @@ def report(spec, tracks, reviews):
         prior.append((start, end, name))
     return dict(cues=cues, overlappingExcerpts=overlap,
                 replacementQueue=[i for i,t in tracks.items()
-                                  if t['review']=='review-for-replacement'],
+                                  if flagged(i) or t['review']=='review-for-replacement'],
                 listeningFeedback=reviews)
 
 

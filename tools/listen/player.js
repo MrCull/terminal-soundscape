@@ -104,7 +104,7 @@ async function buffer(t){
    const s=offline.createBufferSource(),gain=offline.createGain()
    s.buffer=await decode(byId.get(id))
    s.loop=byId.get(id).loop
-   const end=Math.min(t.seconds,at+(byId.get(id).group==='Reversing alarm'?3:t.seconds))
+   const end=Math.min(t.seconds,at+(['Reversing alarm','Crane start'].includes(byId.get(id).group)?3:t.seconds))
    gain.gain.setValueAtTime(s.loop?0:level,at)
    gain.gain.linearRampToValueAtTime(level,at+(s.loop ? .36 : .01))
    gain.gain.setValueAtTime(level,end-.7)
@@ -395,7 +395,7 @@ function starCell(cell,t){
   button.onclick=()=>{
    const value=rating(t).overall===String(n)?'—':String(n)
    update(t,{opinion:{...rating(t),sha256:t.sha256,overall:value}})
-   if(voteFilter==='all'){
+   if(voteModes[voteFilter](t)){
     show()
     updateTally()
    }else render()
@@ -413,10 +413,9 @@ function row(t){
  const tags=keys.slice(0,3).join(' / ').toUpperCase()+(keys.length>3?' +'+(keys.length-3):'')
  const bars=t.wave.map((v,i)=>'M'+(i*3+1)+' '+(50-v/2)+'v'+Math.max(3,v)).join('')
  const wave='<svg aria-hidden="true" viewBox="0 0 432 100" preserveAspectRatio="none"><path d="'+bars+'" stroke="currentColor" stroke-width="2"/></svg>'
- el.innerHTML=`<button class="circle"></button><button class="name">${name(t)}<small>${t.group} · ${tags}${opinion&&opinion!=='Unrated'?' · '+opinion:''}</small>
+ el.innerHTML=`<button class="circle"></button><div class="score"></div><button class="name">${name(t)}<small>${t.group} · ${tags}${opinion&&opinion!=='Unrated'?' · '+opinion:''}</small>
  ${t.review==='review-for-replacement'?'<small class="rating">Review for replacement</small>':''}</button>
  <button class="wave" aria-label="Play from position in ${name(t)}">${wave+wave}</button>
- <div class="score"></div>
  <div class="score estimates"><b>Astra</b>Realism ${t.ratings.realism}/5<br>Sim use ${t.ratings.usefulness}/5</div>
  <span>${duration(t)}</span><span class="kind ${t.kind}">${t.kind}</span>
  <span class="mode">${icon(t.loop?'loop':'one',16)}${t.loop?'Loop':'One-shot'}</span>
@@ -443,8 +442,10 @@ for(const c of ['All sounds',...categories]){
  button.onclick=()=>{category=c;render()}
  $('nav').append(button)
 }
-let voteFilter='all',matching=[]
+let voteFilter='library',matching=[]
 const voted=t=>Number(rating(t).overall)>0
+const lowVote=t=>[1,2].includes(Number(rating(t).overall))
+const voteModes={library:t=>!lowVote(t),voted,pending:t=>!voted(t),low:lowVote}
 const voteButtons=document.querySelectorAll('#votes button')
 for(const button of voteButtons)button.onclick=()=>{
  voteFilter=button.value
@@ -452,11 +453,9 @@ for(const button of voteButtons)button.onclick=()=>{
 }
 function updateTally(){
  const counts=tracks.filter(voted).length
- const n=matching.filter(voted).length
- const totals={all:matching.length,voted:n,pending:matching.length-n}
  for(const button of voteButtons){
   pressed(button,button.value===voteFilter)
-  button.querySelector('b').textContent=totals[button.value]
+  button.querySelector('b').textContent=matching.filter(voteModes[button.value]).length
  }
  const flagged=tracks.filter(t=>['Replace','Reject'].includes(rating(t).verdict)).length
  $('#tally').textContent=counts+' / '+tracks.length+' voted · '+flagged+' flagged'
@@ -479,7 +478,7 @@ function render(){
   return words.every(w=>wordsInTrack.includes(w))
  })
  updateTally()
- results=matching.filter(t=>voteFilter==='all'||voted(t)===(voteFilter==='voted'))
+ results=matching.filter(voteModes[voteFilter])
  const order=$('#sort').value
  if(order==='Realism'||order==='Sim use'){
   const key=order==='Realism'?'realism':'usefulness'
@@ -496,14 +495,14 @@ function render(){
  msg(results.length?'':saved?'No matching favourites. Use the heart beside a sound to save it.':'No matches. Try a different search or reset your filters.')
  if(!results.length){
   const b=document.createElement('button')
-  b.textContent="Show all sounds"
+  b.textContent="Back to library"
   b.onclick=reset
   $('#notice').append(' ',b)
  }
  paint()
 }
 function reset(){
- voteFilter='all'
+ voteFilter='library'
  role.value=''
  saved=false
  category='All sounds'

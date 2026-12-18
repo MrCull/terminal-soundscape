@@ -1,12 +1,12 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "mixerBlob": "93868ac12c98c1f70ffb76f9ea01bf120f81e374",
   "profiles": {
     "gantryAlarm": {
       "file": "gantry-alarm.wav", "loop": true,
       "machines": ["sts", "asc"], "states": ["gantrying"],
-      "choices": ["Rauma-warning", "Dortmund-warning", "Gantry-pulse", "Gantry-call"],
-      "note": "Compare the Rauma crane and Dortmund terminal warnings with the recovery horns."
+      "choices": ["Rauma-warning", "Dortmund-warning"],
+      "note": "Compare the Rauma crane and Dortmund terminal warnings."
     },
     "motorWhine": {
       "file": "motor-whine.wav", "loop": true,
@@ -17,13 +17,13 @@
     "twistlock": {
       "file": "twistlock.wav", "loop": false,
       "machines": ["sts", "asc", "shc"], "states": ["locking", "unlocking"],
-      "choices": ["Latch-seated", "Latch-open", "Pin-seat", "Handling-click"],
+      "choices": ["Pin-return", "Yard-catch", "Yard-knock"],
       "note": "Both directions share a cue. Seek isolated twistlock recordings."
     },
     "landingThud": {
       "file": "landing-thud.wav", "loop": false,
       "machines": ["sts", "asc", "shc"], "states": ["landing"],
-      "choices": ["Landing-heavy", "Landing-square", "Landing-light", "Handling-thump"],
+      "choices": ["Landing-heavy", "Landing-square", "Box-settle", "Handling-thump"],
       "note": "Rauma ship and truck loading impacts. Check contact timing and tail in a busy yard."
     },
     "reverseBeeper": {
