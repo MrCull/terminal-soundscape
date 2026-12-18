@@ -749,6 +749,86 @@
     }
   },
   {
+    "id": "Gantry-pulse",
+    "file": "Gantry-pulse.wav",
+    "seconds": 1.8,
+    "loop": true,
+    "group": "Crane start",
+    "description": "Seahouses recovery horn every 1.8 s as a gantry travel warning proxy.",
+    "lufs": -24.0,
+    "true_peak_dbtp": -9.72,
+    "sha256": "1370d1151ca4da59777fc7acf004e926b72389d2fa1a75651dbd98da64716c45",
+    "source": {
+      "file": "assets/candidates/aporee-41806-47658.ogg",
+      "sha256": "bda0bd0e2989cca97cfd3861ebfe3ac74ba44c80de60986555963e691413daa6",
+      "creator": "david m",
+      "source_url": "https://archive.org/details/aporee_41806_47658",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "david m, 5 Harbour Rd, Seahouses NE68 7RN, UK - RNLI lifeboat Grace Darling on the move ..., CC BY 3.0, https://archive.org/details/aporee_41806_47658. Changes: downloaded from the Internet Archive; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 252.53,
+      "length": 1.04,
+      "changes": "Mono excerpt, 310 Hz low cut, edge fades, loudness match and peak control. Padded to a 1.8 s cycle with a silent wrap."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "sts",
+      "asc",
+      "rtg",
+      "rmg",
+      "mobile"
+    ],
+    "events": [
+      "gantrying",
+      "warning"
+    ],
+    "ratings": {
+      "realism": 3,
+      "usefulness": 4
+    }
+  },
+  {
+    "id": "Gantry-call",
+    "file": "Gantry-call.wav",
+    "seconds": 2.5,
+    "loop": true,
+    "group": "Crane start",
+    "description": "Seahouses recovery horn every 2.5 s as a gantry travel warning proxy.",
+    "lufs": -23.99,
+    "true_peak_dbtp": -10.03,
+    "sha256": "f6f2c2541475d9bbe6ea49e685b3af9e5aee51a190673c8c1b31ef24fd5fa2b1",
+    "source": {
+      "file": "assets/candidates/aporee-41806-47658.ogg",
+      "sha256": "bda0bd0e2989cca97cfd3861ebfe3ac74ba44c80de60986555963e691413daa6",
+      "creator": "david m",
+      "source_url": "https://archive.org/details/aporee_41806_47658",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "david m, 5 Harbour Rd, Seahouses NE68 7RN, UK - RNLI lifeboat Grace Darling on the move ..., CC BY 3.0, https://archive.org/details/aporee_41806_47658. Changes: downloaded from the Internet Archive; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 334.62,
+      "length": 1.18,
+      "changes": "Mono excerpt, 280 Hz low cut, edge fades, loudness match and peak control. Padded to a 2.5 s cycle with a silent wrap."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "sts",
+      "asc",
+      "rtg",
+      "rmg",
+      "mobile"
+    ],
+    "events": [
+      "gantrying",
+      "warning"
+    ],
+    "ratings": {
+      "realism": 3,
+      "usefulness": 4
+    }
+  },
+  {
     "id": "Ferry-chains",
     "file": "Ferry-chains.wav",
     "seconds": 7.0,
@@ -2060,7 +2140,8 @@
     },
     "review": "unauditioned",
     "equipment": [
-      "sts"
+      "sts",
+      "asc"
     ],
     "events": [
       "trolley",
@@ -2836,6 +2917,42 @@
     }
   },
   {
+    "id": "Queue-release",
+    "file": "Queue-release.wav",
+    "seconds": 1.18,
+    "loop": false,
+    "group": "Truck brake",
+    "description": "Short air release in Gdynia lorry traffic. Brake proxy, exact valve unknown.",
+    "lufs": -23.99,
+    "true_peak_dbtp": -13.56,
+    "sha256": "df292a1ae0cd13e40f246458d617e133c391cdfe0235cfc8fd60e6c1868e5e2f",
+    "source": {
+      "file": "first-collection/audio/port-gdynia-lorries.wav",
+      "sha256": "5d056dce58807ccd0daf4925bf59d9129adc51b34a1705fd461052ee5ced0ce4",
+      "creator": "Museum of Municipal Engineering; sound recordist Monika Widzicka",
+      "source_url": "https://www.soundsofchanges.eu/sound/gdynia-port-container-terminal-2/",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Lorries at Gdynia container-terminal entrance, Museum of Municipal Engineering, sound recordist Monika Widzicka, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); resampled to 48 kHz PCM WAV; https://www.soundsofchanges.eu/sound/gdynia-port-container-terminal-2/",
+      "commercial_use": true,
+      "start": 16.34,
+      "length": 1.18,
+      "changes": "Mono excerpt, 1250 Hz low cut, edge fades, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "truck",
+      "tractor"
+    ],
+    "events": [
+      "braking"
+    ],
+    "ratings": {
+      "realism": 3,
+      "usefulness": 4
+    }
+  },
+  {
     "id": "Quay-hiss",
     "file": "Quay-hiss.wav",
     "seconds": 1.1,
@@ -3050,6 +3167,42 @@
     "ratings": {
       "realism": 5,
       "usefulness": 3
+    }
+  },
+  {
+    "id": "Truck-idle",
+    "file": "Truck-idle.wav",
+    "seconds": 2.45,
+    "loop": true,
+    "group": "Truck traffic",
+    "description": "Steady low rumble at the Gdynia lorry queue. Idle proxy with background traffic.",
+    "lufs": -24.02,
+    "true_peak_dbtp": -10.96,
+    "sha256": "d321d89a8bf54cfd7e48fe78edf7508a968e42eda868d1fc0e50979a3befd4cc",
+    "source": {
+      "file": "first-collection/audio/port-gdynia-lorries.wav",
+      "sha256": "5d056dce58807ccd0daf4925bf59d9129adc51b34a1705fd461052ee5ced0ce4",
+      "creator": "Museum of Municipal Engineering; sound recordist Monika Widzicka",
+      "source_url": "https://www.soundsofchanges.eu/sound/gdynia-port-container-terminal-2/",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Lorries at Gdynia container-terminal entrance, Museum of Municipal Engineering, sound recordist Monika Widzicka, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); resampled to 48 kHz PCM WAV; https://www.soundsofchanges.eu/sound/gdynia-port-container-terminal-2/",
+      "commercial_use": true,
+      "start": 35.9,
+      "length": 2.95,
+      "changes": "Mono excerpt, 40 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "truck",
+      "yard"
+    ],
+    "events": [
+      "idle"
+    ],
+    "ratings": {
+      "realism": 3,
+      "usefulness": 4
     }
   },
   {

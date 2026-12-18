@@ -21,8 +21,18 @@
 <div id="scenes" aria-label="Mix previews"></div>
 <section id="fleet" aria-label="Equipment and movements">
 <select id="equipment" aria-label="Filter by equipment"><option value="">All equipment</option></select>
+<select id="role" aria-label="Compare Terminal Twin sounds"><option value="">Compare Twin sounds…</option></select>
 <button id="moves" aria-expanded="false">▶ Try a movement</button>
 <span>★ Astra scores · Realism / Sim use</span>
+</section>
+<section id="compare" hidden>
+<strong id="cue"></strong>
+<p id="guidance"></p>
+<div id="takes"></div>
+<label>My pick <select id="pick"></select></label>
+<button id="busy">▶ Hear my picks together</button>
+<button id="copy">Copy picks and notes</button>
+<small id="feedback" role="status"></small>
 </section>
 <section id="cycle" hidden>
 <select id="machine" aria-label="Movement equipment"></select>
