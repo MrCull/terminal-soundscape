@@ -1,0 +1,330 @@
+import {landscape} from './art.js'
+const $=s=>document.querySelector(s)
+const icons={
+ play:'M6 4L20 12L6 20Z', pause:'M6 4h4v16H6zM14 4h4v16h-4z',
+ next:'M4 5l11 7-11 7zM18 5h2v14h-2z',prev:'M20 5L9 12l11 7zM4 5h2v14H4z',
+ heart:'M12 21L3 12C-3 5 7 0 12 7C17 0 27 5 21 12Z',
+ filter:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z',
+ loop:'M3 11V8q0-3 3-3h14l-3-3m3 3-3 3M21 13v3q0 3-3 3H4l3-3m-3 3 3 3',
+ one:'M3 12h4l2-8 4 16 2-8h6',search:'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
+ info:'M12 11v6M12 7v.5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+ close:'M5 5l14 14M5 19L19 5',volume:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',
+ mute:'M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6'
+}
+function icon(k,size=19){
+ return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${['play','pause','next','prev'].includes(k)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[k]}"/></svg>`
+}
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
+const {tracks,scenes,categories}=await fetch('library.json').then(r=>r.json()).catch(e=>{
+ $('#summary').textContent='Library unavailable. Refresh to try again.'
+ throw e
+})
+const mixes=scenes.map(([id,art,layers])=>({id,art,layers,group:'Scene mix',seconds:16}))
+const byId=new Map(tracks.map(t=>[t.id,t]))
+const name=t=>t.id.replaceAll('-',' ')
+const format=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
+const duration=t=>t.seconds.toFixed(t.seconds<2?2:1)+' s'
+const art=t=>t.art||(['Vessels','Port & rail'].includes(t.category)?'ship':t.category==='Vehicles'?'yard':'crane')
+const pressed=(el,on)=>el.setAttribute('aria-pressed',String(on))
+const toggleIcon=on=>icon(on?'pause':'play',17)
+const msg=s=>$('#notice').textContent=s
+let notes={}
+try{notes=JSON.parse(localStorage.astraNotes||'{}')}catch{}
+function update(t,props){
+ notes[t.id]={...notes[t.id],...props}
+ try{localStorage.astraNotes=JSON.stringify(notes)}catch{msg('Storage unavailable. Notes will only last for this visit.')}
+}
+let results=[],category='All sounds',saved=false,current=tracks[0],running=false,repeat=false
+let context, master, source, start=0, offset=0, version=0
+const cache=new Map()
+async function decode(t){
+ if(!cache.has(t.id)){
+  cache.set(t.id,fetch(t.file).then(r=>{
+   if(!r.ok)throw Error(r.status)
+   return r.arrayBuffer()
+  }).then(b=>context.decodeAudioData(b)).catch(e=>{cache.delete(t.id);throw e}))
+  if(cache.size>20)cache.delete(cache.keys().next().value)
+ }
+ return cache.get(t.id)
+}
+async function buffer(t){
+ if(!t.layers)return decode(t)
+ const offline=new OfflineAudioContext(1,32000*t.seconds,32000)
+ await Promise.all(t.layers.map(async ([id,at,level])=>{
+   const s=offline.createBufferSource(),gain=offline.createGain()
+   s.buffer=await decode(byId.get(id))
+   s.loop=byId.get(id).loop
+   const end=Math.min(t.seconds,at+(id==='Reverse-broadband'?3:t.seconds))
+   gain.gain.setValueAtTime(s.loop?0:level,at)
+   gain.gain.linearRampToValueAtTime(level,at+(s.loop ? .36 : .01))
+   gain.gain.setValueAtTime(level,end-.7)
+   gain.gain.linearRampToValueAtTime(0,end)
+   s.connect(gain).connect(offline.destination)
+   s.start(at)
+   s.stop(end)
+ }))
+ return offline.startRendering()
+}
+function position(){
+ if(!source)return offset
+ const seconds=Math.max(0,context.currentTime-start)
+ return repeat?seconds%current.seconds:Math.min(seconds,current.seconds)
+}
+function stop(){
+ version++
+ if(source){
+  source.onended=null
+  source.stop()
+  source.disconnect()
+  source=null
+ }
+ running=false
+}
+async function launch(t,at=0){
+ stop()
+ if(t!==current)repeat=!!t.loop
+ current=t
+ offset=at
+ running=true
+ const ticket=version
+ paint()
+ try{
+  if(!context){
+   context=new AudioContext()
+   master=context.createGain()
+   master.connect(context.destination)
+   adjust()
+  }
+  await context.resume()
+  const data=await buffer(t)
+  if(ticket!==version)return
+  source=context.createBufferSource()
+  source.buffer=data
+  source.loop=repeat
+  source.connect(master)
+  source.onended=()=>{if(version===ticket){stop();offset=0;paint()}}
+  start=context.currentTime-at
+  source.start(0,at)
+ }catch(e){
+  if(ticket!==version)return
+  stop()
+  paint()
+  $('#sub').textContent='Playback unavailable. Try again.'
+  console.error(e)
+ }
+}
+function toggle(t){
+ if(t===current&&running){
+  offset=position()
+  stop()
+  paint()
+ }else launch(t,t===current?offset:0)
+}
+function paint(){
+ $('#title').textContent=name(current)
+ $('#sub').textContent=current.layers?'Scene mix · Show sounds':current.group+' · '+current.kind
+ $('#cover').innerHTML=landscape(art(current),'coverArt')
+ $('#play').innerHTML=toggleIcon(running)
+ $('#play').ariaLabel=running?'Pause':'Play'
+ $('#duration').textContent=format(Math.ceil(current.seconds))
+ pressed($('#repeat'),repeat)
+ document.querySelectorAll('.row[data-id],.scene').forEach(el=>{
+   const active=el.dataset.id===current.id&&running
+   el.classList.toggle('active',active)
+   el.querySelector('.circle').innerHTML=toggleIcon(active)
+   const button=el.matches('.scene')?el:el.querySelector('.circle')
+   button.ariaLabel=(active?'Pause ':'Play ')+el.dataset.id
+   const path=el.querySelector('.wave svg+svg')
+   if(path)path.style.clipPath='inset(0 100% 0 0)'
+ })
+ progress()
+}
+function fill(slider){
+ slider.style.background='linear-gradient(to right,var(--accent) '+slider.value*100+'%,#464b56 0)'
+}
+function progress(){
+ const now=position(),p=now/current.seconds
+ $('#elapsed').textContent=format(now)
+ $('#seek').value=p
+ fill($('#seek'))
+ const wave=$('.row[data-id="'+current.id+'"] .wave svg+svg')
+ if(wave)wave.style.clipPath='inset(0 '+(100-p*100)+'% 0 0)'
+}
+setInterval(()=>{if(running)progress()},65)
+function adjust(){
+ const amount=Number($('#volume').value)
+ if(master)master.gain.setTargetAtTime(amount,context.currentTime,.01)
+ $('#mute').innerHTML=icon(amount?'volume':'mute')
+ fill($('#volume'))
+}
+let lastVolume=.36
+$('#volume').oninput=adjust
+$('#mute').onclick=()=>{
+ const v=$('#volume')
+ if(+v.value){lastVolume=v.value;v.value=0}else v.value=lastVolume
+ adjust()
+}
+$('#play').onclick=()=>toggle(current)
+$('#repeat').onclick=()=>{
+ const previousRepeat=repeat
+ const at=position()
+ repeat=!previousRepeat
+ if(running)launch(current,at)
+ else paint()
+}
+$('#seek').oninput=e=>{
+ const at=Math.min(.9999,e.target.value)*current.seconds
+ if(running)launch(current,at)
+ else{offset=at;progress()}
+}
+function skip(step){
+ const list=current.layers?mixes:results
+ if(!list.length)return
+ const i=list.indexOf(current)
+ launch(list[i<0?0:(i+step+list.length)%list.length])
+}
+$('#prev').onclick=()=>skip(-1)
+$('#next').onclick=()=>skip(1)
+function details(t){
+ const box=$('#detail')
+ box.replaceChildren()
+ function add(tag,txt,parent=box){
+  const el=document.createElement(tag)
+  el.textContent=txt
+  parent.append(el)
+  return el
+ }
+ add('h2',name(t))
+ if(t.layers){
+  add('p','Play a layer on its own or select the scene to hear the full mix again.')
+  for(const [id,at] of t.layers){
+    const layer=byId.get(id)
+    add('button',format(at)+' · '+name(layer)).onclick=()=>launch(layer)
+  }
+  add('button','Play full mix').onclick=()=>launch(t)
+ }else{
+  add('p',t.description)
+  add('p',[t.group,t.kind,t.loop?'Loop':'One-shot',duration(t),t.lufs+' LUFS',t.true_peak_dbtp+' dBTP'].join(' · '))
+  add('button','Play from start').onclick=()=>launch(t)
+  add('button','Similar sounds').onclick=()=>{
+   reset()
+   $('#search input').value=t.group
+   render()
+   $('dialog').close()
+  }
+  const label=add('label','Listening notes · saved on this device')
+  label.style.display='block'
+  label.style.marginTop='18px'
+  const text=add('textarea','',label)
+  text.rows=3
+  text.value=notes[t.id]?.text||''
+  text.oninput=()=>update(t,{text:text.value})
+  const s=t.source
+  const credit=add('details','')
+  add('summary','Source & edit credits',credit)
+  if(typeof s==='string')add('p',s,credit)
+  else{
+   add('p',s.attribution,credit)
+   add('p','Astra edit from '+s.start+' s. '+s.changes,credit)
+   add('a','Source recording',credit).href=s.source_url
+   add('span',' · ',credit)
+   add('a',s.license,credit).href=s.license_url
+  }
+  add('p','Audition copy · Human review pending.',credit)
+ }
+ $('dialog').showModal()
+}
+$('.now').onclick=()=>details(current)
+$('.now').setAttribute('role','button')
+$('.now').tabIndex=0
+$('.now').onkeydown=e=>{if(e.key==='Enter')details(current)}
+$('.now').style.cursor='pointer'
+for(const t of mixes){
+ const scene=document.createElement('button')
+ scene.className='scene'
+ scene.dataset.id=t.id
+ scene.innerHTML=landscape(t.art,t.art)+'<strong>'+name(t)+'</strong><small>Scene mix · 16 s</small><span class="circle"></span>'
+ scene.onclick=()=>toggle(t)
+ $('#scenes').append(scene)
+}
+function row(t){
+ const el=document.createElement('div')
+ el.className='row'
+ el.dataset.id=t.id
+ const bars=t.wave.map((v,i)=>'M'+(i*3+1)+' '+(50-v/2)+'v'+Math.max(3,v)).join('')
+ const wave='<svg aria-hidden="true" viewBox="0 0 432 100" preserveAspectRatio="none"><path d="'+bars+'" stroke="currentColor" stroke-width="2"/></svg>'
+ el.innerHTML=`<button class="circle"></button><button class="name">${name(t)}<small>${t.group}</small></button>
+ <button class="wave" aria-label="Play from position in ${name(t)}">${wave+wave}</button>
+ <span>${duration(t)}</span><span class="kind ${t.kind}">${t.kind}</span>
+ <span class="mode">${icon(t.loop?'loop':'one',16)}${t.loop?'Loop':'One-shot'}</span>
+ <button class="fav" aria-label="Favourite ${name(t)}">${icon('heart')}</button>
+ <button class="info" aria-label="Details for ${name(t)}">${icon('info')}</button>`
+ el.querySelector('.circle').onclick=()=>toggle(t)
+ el.querySelector('.wave').onclick=e=>{
+  const rect=e.currentTarget.getBoundingClientRect()
+  launch(t,e.detail?Math.min(.999,Math.max(0,(e.clientX-rect.left)/rect.width))*t.seconds:0)
+ }
+ el.querySelector('.name').onclick=el.querySelector('.info').onclick=()=>details(t)
+ const fav=el.querySelector('.fav')
+ pressed(fav,!!notes[t.id]?.saved)
+ fav.onclick=()=>{
+  update(t,{saved:!notes[t.id]?.saved})
+  render()
+ }
+ return el
+}
+for(const c of ['All sounds',...categories]){
+ const button=document.createElement('button')
+ button.textContent=c
+ button.onclick=()=>{category=c;render()}
+ $('nav').append(button)
+}
+function render(){
+ const words=$('#search input').value.toLowerCase().trim().split(/\s+/)
+ const kind=$('#origin').value,mode=$('#mode').value
+ results=tracks.filter(t=>{
+  if((category!=='All sounds'&&t.category!==category)||(saved&&!notes[t.id]?.saved))return false
+  if(kind&&kind!==t.kind||mode&&t.loop!==(mode==='Loop'))return false
+  const wordsInTrack=[t.id,name(t),t.group,t.description,t.kind,t.category,t.source.attribution,notes[t.id]?.text].join(' ').toLowerCase()
+  return words.every(w=>wordsInTrack.includes(w))
+ })
+ const order=$('#sort').value
+ if(order==='Name')results.sort((a,b)=>a.id.localeCompare(b.id))
+ if(order==='Shortest'||order==='Longest')results.sort((a,b)=>(a.seconds-b.seconds)*(order==='Shortest'?1:-1))
+ for(const button of $('nav').children)pressed(button,category===button.textContent)
+ $('#saved b').textContent=tracks.filter(t=>notes[t.id]?.saved).length
+ pressed($('#saved'),saved)
+ $('#filters').classList.toggle('active',!!(kind||mode||order!=='Featured'))
+ $('#results').replaceChildren(...results.map(row))
+ $('#count').textContent='Sound ('+results.length+')'
+ msg(results.length?'':saved?'No matching favourites. Use the heart beside a sound to save it.':'No matches. Try a different search or reset your filters.')
+ if(!results.length){
+  const b=document.createElement('button')
+  b.textContent="Show all sounds"
+  b.onclick=reset
+  $('#notice').append(' ',b)
+ }
+ paint()
+}
+function reset(){
+ saved=false
+ category='All sounds'
+ $('#search input').value=''
+ for(const el of document.querySelectorAll('select'))el.selectedIndex=0
+ render()
+}
+$('#reset').onclick=reset
+$('#saved').onclick=()=>{saved=!saved;render()}
+$('#filters').onclick=()=>{
+ $('#options').hidden=!$('#options').hidden
+ $('#filters').setAttribute('aria-expanded',!$('#options').hidden)
+}
+for(const el of document.querySelectorAll('select,#search input'))el.oninput=render
+document.addEventListener('keydown',e=>{
+ if($('dialog').open||e.target.matches('input,textarea,select,button')||e.metaKey||e.ctrlKey)return
+ if(e.key==='/'){e.preventDefault();$('#search input').focus()}
+ if(e.code==='Space'){e.preventDefault();toggle(current)}
+})
+$('#summary').textContent=tracks.length+' sounds · '+new Set(tracks.map(t=>t.group)).size+' scenarios · Matched at −24 LUFS'
+adjust()
+render()

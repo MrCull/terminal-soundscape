@@ -1,7 +1,7 @@
 # Terminal Soundscape
 
 
-**[Astra starter pack](starter/README.md)** · Open [the offline sound desk](starter/index.html) locally to mix 16 field recording loops and 37 synthetic effects across [26 scenarios](starter/CATALOGUE.md). These audition drafts are separate from the source inventory.
+**[Play Astra online](https://astra-terminal-yard.moistjasmine32.chatgpt.site)** (owner access) · Explore 91 level-matched sounds in [33 scenarios](starter/CATALOGUE.md), including 40 field edits, 14 hybrids and 37 synthesised effects. Start with Quayside lift, Yard transfer or Harbour departure. The [browser library](tools/listen/README.md) and [offline mixer](starter/README.md) use the same audition drafts.
 
 An independently usable, traceable collection of real terminal and port audio for browser simulations. The inventory contains 106 unauditioned audio candidates and six browser-compatible MP3 previews. There are no release-ready assets or validated event mappings yet. The 100 additions are source-documented port and harbour field recordings. Eight source descriptions mention cargo, terminal, or vessel operations; the other 92 are port and harbour soundscapes. All remain unauditioned.
 

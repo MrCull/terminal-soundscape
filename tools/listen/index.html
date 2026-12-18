@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra • Terminal Sound Library</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="player.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="logo"><svg viewBox="0 0 40 36" width="39" aria-hidden="true"><path d="M3 16v6m7-13v18m7-23v28m7-21v14m7-18v21m7-13v5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Astra</div>
+<div class="brand">Terminal Twin</div>
+<label id="search"><span data-icon="search"></span><input type="search" placeholder="Search sounds, equipment, locations…" aria-label="Search sounds"><kbd>/</kbd></label>
+<button id="saved"><span data-icon="heart"></span> <span>Favourites</span> <b>0</b></button>
+</div></header>
+<main class="wrap">
+<h1>Sound library</h1>
+<p id="summary">Loading the terminal library…</p>
+<div id="scenes" aria-label="Mix previews"></div>
+<div class="tools">
+<nav aria-label="Categories"></nav>
+<button id="filters"><span data-icon="filter"></span>Filters</button>
+</div>
+<div id="options" hidden>
+<label>Source <select id="origin"><option value="">All sources</option><option>Field</option><option>Hybrid</option><option>Synth</option></select></label>
+<label>Playback <select id="mode"><option value="">All modes</option><option>Loop</option><option>One-shot</option></select></label>
+<label>Order <select id="sort"><option>Featured</option><option>Name</option><option>Shortest</option><option>Longest</option></select></label>
+<button id="reset">Reset all</button>
+</div>
+<div class="row heads"><span></span><span id="count">Sound</span><span>Waveform</span><span>Duration</span><span>Source</span><span>Playback</span></div>
+<div id="results"></div>
+<p id="notice" role="status"></p>
+</main>
+<footer><div class="wrap transport">
+<div class="now"><div id="cover"></div><div><strong id="title"></strong><small id="sub"></small></div></div>
+<div class="buttons"><button id="prev" data-icon="prev" aria-label="Previous sound"></button><button id="play" class="circle" aria-label="Play"></button><button id="next" data-icon="next" aria-label="Next sound"></button></div>
+<div class="time"><output id="elapsed">0:00</output><input id="seek" type="range" min="0" max="1" step=".001" value="0" aria-label="Seek"><output id="duration"></output></div>
+<button id="repeat" data-icon="loop" title="Repeat" aria-label="Repeat"></button>
+<div class="vol"><button id="mute" data-icon="volume" aria-label="Mute"></button><input id="volume" type="range" min="0" max="1" step=".01" value=".36" aria-label="Master volume"></div>
+</div></footer>
+<dialog><form method="dialog"><button data-icon="close" aria-label="Close"></button></form><div id="detail"></div></dialog>
+</body></html>

@@ -10,7 +10,7 @@ h2{margin-top:32px}button{background:#ffb649;color:#101b22;border:none;border-ra
 header button{float:right}article{display:grid;grid-template-columns:72px 1fr minmax(60px,22%) 42px;align-items:center;gap:12px;border-bottom:1px solid #344550;padding:12px 0}
 input{width:100%;accent-color:#60ddcb}a{color:#60ddcb}span,p,details{font-size:14px;color:#b2c6ce}button.on{background:#60ddcb}details{margin:8px 0}summary{cursor:pointer}
 </style>
-<header><button id="stop">Stop all</button><small>ASTRA / 02</small><h1>Terminal Twin sound desk</h1><input id="filter" type="search" placeholder="Search equipment, action, field or synth" aria-label="Search sounds" style="padding:10px;margin-top:14px">
+<header><button id="stop">Stop all</button><small>ASTRA / 03</small><h1>Terminal Twin sound desk</h1><input id="filter" type="search" placeholder="Search equipment, action, field or synth" aria-label="Search sounds" style="padding:10px;margin-top:14px">
 <small id="count"></small></header>
 <p>Audition drafts · Layer loops, adjust levels and trigger one-shots. Start at low volume. Each WAV link saves an individual clip.</p>
 <main></main>
@@ -43,7 +43,7 @@ for(const item of bank){
  label.textContent=item.id.replaceAll('-',' ')
  label.append(document.createElement('br'))
  const info=document.createElement('span')
- info.textContent=item.description+' · '+(field?'Field':'Synth')+' · '+(item.loop?'Loop':'One-shot')+' · '+Number(item.seconds.toFixed(2))+' s'
+ info.textContent=item.description+' · '+(field?(item.source.hybrid?'Hybrid':'Field'):'Synth')+' · '+(item.loop?'Loop':'One-shot')+' · '+Number(item.seconds.toFixed(2))+' s'
  label.append(info)
  link.href=item.file
  volume.value=a.volume=.28
