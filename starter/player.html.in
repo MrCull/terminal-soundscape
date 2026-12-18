@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra • Terminal Twin</title>
+<style>
+body{background:#101b22;color:#edf3ed;font:16px system-ui;margin:5vh auto;padding:0 5%;max-width:880px}
+header{position:sticky;top:0;padding:14px 0;background:#101b22;border-bottom:2px solid #ffb649}
+h1{font-size:clamp(20px,4vw,32px);margin:0}small,h2{color:#ffb649;font: bold 14px monospace;letter-spacing:1px}
+h2{margin-top:32px}button{background:#ffb649;color:#101b22;border:none;border-radius:5px;padding:10px;cursor:pointer;font-weight:bold}
+header button{float:right}article{display:grid;grid-template-columns:72px 1fr minmax(60px,22%) 42px;align-items:center;gap:12px;border-bottom:1px solid #344550;padding:12px 0}
+input{width:100%;accent-color:#60ddcb}a{color:#60ddcb}span,p,details{font-size:14px;color:#b2c6ce}button.on{background:#60ddcb}details{margin:8px 0}summary{cursor:pointer}
+</style>
+<header><button id="stop">Stop all</button><small>ASTRA / 02</small><h1>Terminal Twin sound desk</h1><input id="filter" type="search" placeholder="Search equipment, action, field or synth" aria-label="Search sounds" style="padding:10px;margin-top:14px">
+<small id="count"></small></header>
+<p>Audition drafts · Layer loops, adjust levels and trigger one-shots. Start at low volume. Each WAV link saves an individual clip.</p>
+<main></main>
+<script>
+const bank = BANK_DATA
+const main = document.querySelector('main')
+const tracks = []
+document.querySelector('#stop').onclick = () => tracks.forEach(a => {a.pause(); a.currentTime=0})
+let section
+const entries=[]
+for(const item of bank){
+ const field = typeof item.source === 'object'
+ if(section?.dataset.name!==item.group){
+   section=document.createElement('section')
+   section.dataset.name=item.group
+   const heading=document.createElement('h2')
+   heading.textContent=item.group
+   section.append(heading)
+   main.append(section)
+ }
+ const entry=document.createElement('div')
+ section.append(entry)
+ entries.push(entry)
+ const row=document.createElement('article')
+ row.innerHTML='<button>Play</button><div></div><input type="range" min="0" max="1" step=".01"><a download>WAV</a>'
+ const [button,label,volume,link]=row.children
+ const a=new Audio(item.file)
+ tracks.push(a)
+ a.loop=item.loop
+ label.textContent=item.id.replaceAll('-',' ')
+ label.append(document.createElement('br'))
+ const info=document.createElement('span')
+ info.textContent=item.description+' · '+(field?'Field':'Synth')+' · '+(item.loop?'Loop':'One-shot')+' · '+Number(item.seconds.toFixed(2))+' s'
+ label.append(info)
+ link.href=item.file
+ volume.value=a.volume=.28
+ volume.ariaLabel=item.id+' volume'
+ volume.oninput=()=>a.volume=Number(volume.value)
+ button.ariaLabel=item.id+' playback'
+ button.onclick=()=>{
+   if(a.loop && !a.paused) a.pause()
+   else {a.currentTime=0; a.play().catch(()=>info.textContent='Playback unavailable')}
+ }
+ a.onplay=()=>{button.className='on';button.textContent=item.loop?'Stop':'Replay'}
+ a.onpause=()=>{button.className='';button.textContent='Play'}
+ entry.append(row)
+ if(field){
+   const d=document.createElement('details')
+   d.innerHTML='<summary>Credit and edit</summary>'
+   d.append(item.source.attribution+' '+item.source.changes+' from '+item.source.start+' s.')
+   entry.append(d)
+ }
+}
+const filter=document.querySelector('#filter')
+filter.oninput=()=>{
+ const terms=filter.value.toLowerCase().trim().split(/\s+/)
+ for(const entry of entries){
+   const text=(entry.parentNode.dataset.name+' '+entry.textContent).toLowerCase()
+   entry.hidden=!terms.every(term=>text.includes(term))
+ }
+ for(const group of main.children) group.hidden=!group.querySelector('div:not([hidden]) > article')
+ document.querySelector('#count').textContent=entries.filter(e=>!e.hidden).length+' / '+bank.length+' sounds · −24 LUFS'
+}
+filter.oninput()
+</script>
