@@ -17,7 +17,16 @@
 <main class="wrap">
 <h1>Sound library</h1>
 <p id="summary">Loading the terminal library…</p>
-<label>Mix previews <select id="collection"><option>Waterfront</option><option>Operations</option></select></label>
+<details id="desk">
+<summary>Review desk <span id="tally"></span></summary>
+<p>Choose a cue to compare takes. Open a sound name to rate it or check a loop. Your opinions stay in this browser until copied. They never authorise release.</p>
+<div id="coverage"></div>
+<label>Reviewer <input id="reviewer" maxlength="80" placeholder="Your name"></label>
+<button id="export">Copy reviews</button><button id="restore">Import reviews</button>
+<textarea id="transfer" rows="3" aria-label="Review JSON" placeholder="Paste copied reviews here to restore them on another device"></textarea>
+<small id="report" role="status"></small>
+</details>
+<label>Mix previews <select id="collection"><option>Waterfront</option><option>Operations</option><option>Quiet shifts</option></select></label>
 <div id="scenes" aria-label="Mix previews"></div>
 <section id="fleet" aria-label="Equipment and movements">
 <select id="equipment" aria-label="Filter by equipment"><option value="">All equipment</option></select>
@@ -36,6 +45,7 @@
 </section>
 <section id="cycle" hidden>
 <select id="machine" aria-label="Movement equipment"></select>
+<label>Travel <select id="travel"><option value="0">Manual finish</option><option value="3">3 seconds</option><option value="8">8 seconds</option><option value="20">20 seconds</option></select></label>
 <button id="begin">Start move</button><button id="finish" disabled>Finish move</button>
 <span id="phase" role="status"></span>
 <div id="parts"></div>
@@ -48,6 +58,7 @@
 <label>Source <select id="origin"><option value="">All sources</option><option>Field</option><option>Hybrid</option><option>Synth</option></select></label>
 <label>Playback <select id="mode"><option value="">All modes</option><option>Loop</option><option>Short loops ≤ 4 s</option><option>One-shot</option></select></label>
 <label>Review <select id="review"><option value="">All clips</option><option value="review">Review for replacement</option><option value="keep">Sim use 4–5</option></select></label>
+<label>My verdict <select id="verdict"><option value="">All</option><option>Unrated</option><option>Keep</option><option>Replace</option><option>Reject</option></select></label>
 <label>Order <select id="sort"><option>Featured</option><option>Realism</option><option>Sim use</option><option>Name</option><option>Shortest</option><option>Longest</option></select></label>
 <button id="reset">Reset all</button>
 </div>

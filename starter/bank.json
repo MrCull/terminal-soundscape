@@ -260,6 +260,52 @@
     }
   },
   {
+    "id": "Handling-thump",
+    "file": "Handling-thump.wav",
+    "seconds": 0.49,
+    "loop": false,
+    "group": "Container landing",
+    "description": "Low impact during truck loading at Rauma. Exact contact unknown.",
+    "lufs": -23.95,
+    "true_peak_dbtp": -8.72,
+    "sha256": "68c77ec344e22c86f13782520a64c2bc794117e3503ee7fb5e8f27fb7a4af677",
+    "source": {
+      "file": "assets/candidates/WWS_Containerreachstackers.ogg",
+      "sha256": "340f76f67082b3a1ae3dd621709b104736a3b0cb9e166f49da63641293527081",
+      "creator": "Teemu Ahola (recordist); Work With Sounds / Werstas (publisher)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_Containerreachstackers.ogg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Teemu Ahola / Work With Sounds / Werstas, WWS Containerreachstackers.ogg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:WWS_Containerreachstackers.ogg. Changes: downloaded from Wikimedia Commons; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 23.89,
+      "length": 0.49,
+      "changes": "Mono excerpt, 50 Hz low cut, edge fades, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "sts",
+      "asc",
+      "shc",
+      "rtg",
+      "rmg",
+      "mobile",
+      "stacker",
+      "straddle",
+      "container",
+      "truck",
+      "vessel"
+    ],
+    "events": [
+      "putdown",
+      "contact"
+    ],
+    "ratings": {
+      "realism": 4,
+      "usefulness": 4
+    }
+  },
+  {
     "id": "Landing-heavy",
     "file": "Landing-heavy.wav",
     "seconds": 1.04,
@@ -662,6 +708,86 @@
     "events": [
       "lower",
       "putdown"
+    ],
+    "ratings": {
+      "realism": 4,
+      "usefulness": 4
+    }
+  },
+  {
+    "id": "Rauma-warning",
+    "file": "Rauma-warning.wav",
+    "seconds": 2.07,
+    "loop": true,
+    "group": "Crane start",
+    "description": "Three clear pulses from a Gottwald mobile crane operation. Gantry travel proxy.",
+    "lufs": -24.02,
+    "true_peak_dbtp": -14.71,
+    "sha256": "f56af7cd0ff9904bc37b26c69a816761d7fdcef86fdc3180861039281f4d032d",
+    "source": {
+      "file": "assets/candidates/WWS_Mobileharbourcrane.ogg",
+      "sha256": "34b4562f52d2d752be3e55845208e9d118146f7202a77853a04484630785b0a5",
+      "creator": "Teemu Ahola (recordist); Work With Sounds / Werstas (publisher)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_Mobileharbourcrane.ogg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Teemu Ahola / Work With Sounds / Werstas, WWS Mobileharbourcrane.ogg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:WWS_Mobileharbourcrane.ogg. Changes: downloaded from Wikimedia Commons; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 4.86,
+      "length": 2.57,
+      "changes": "Mono excerpt, 750 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "sts",
+      "asc",
+      "rtg",
+      "rmg",
+      "mobile"
+    ],
+    "events": [
+      "gantrying",
+      "warning"
+    ],
+    "ratings": {
+      "realism": 4,
+      "usefulness": 5
+    }
+  },
+  {
+    "id": "Dortmund-warning",
+    "file": "Dortmund-warning.wav",
+    "seconds": 1.5,
+    "loop": true,
+    "group": "Crane start",
+    "description": "Distant pulsed warning at Dortmund container terminal with background movement.",
+    "lufs": -23.99,
+    "true_peak_dbtp": -14.37,
+    "sha256": "b4bf7957f651409a18e2776031e24d2d99cac8d5474a92e56e170aa9481e56fa",
+    "source": {
+      "file": "assets/candidates/WWS_ContainerTerminalatthePortofDortmund.ogg",
+      "sha256": "e53c4509e8b7a452884fdfecb373f420811b1877053cbcb9460fe8aff6d60d84",
+      "creator": "Konrad Gutkowski and Jonathan Nicolai (recordists); Work With Sounds (publisher)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_ContainerTerminalatthePortofDortmund.ogg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Konrad Gutkowski and Jonathan Nicolai / Work With Sounds, WWS ContainerTerminalatthePortofDortmund.ogg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:WWS_ContainerTerminalatthePortofDortmund.ogg. Changes: downloaded from Wikimedia Commons; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 137.65,
+      "length": 2.0,
+      "changes": "Mono excerpt, 720 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "sts",
+      "asc",
+      "rtg",
+      "rmg",
+      "mobile"
+    ],
+    "events": [
+      "gantrying",
+      "warning"
     ],
     "ratings": {
       "realism": 4,
@@ -1900,13 +2026,13 @@
   {
     "id": "Back-up",
     "file": "Back-up.wav",
-    "seconds": 2.0,
+    "seconds": 0.82,
     "loop": true,
     "group": "Reversing alarm",
-    "description": "Warning beeps amid moving equipment at Rauma.",
-    "lufs": -24.0,
-    "true_peak_dbtp": -12.54,
-    "sha256": "f8ecea31fbffe1e7c20f67a4331635bd3b1093c45f0a819ece7b524531dabab4",
+    "description": "Short warning chirp from the Rauma reach stacker yard. Direction unverified.",
+    "lufs": -24.02,
+    "true_peak_dbtp": -15.46,
+    "sha256": "b55489d57f82bfe6e39a95113f668273cca9bc13b1b2cb9814715e98f3893bc0",
     "source": {
       "file": "assets/candidates/WWS_Containerreachstackers.ogg",
       "sha256": "340f76f67082b3a1ae3dd621709b104736a3b0cb9e166f49da63641293527081",
@@ -1916,11 +2042,11 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Teemu Ahola / Work With Sounds / Werstas, WWS Containerreachstackers.ogg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:WWS_Containerreachstackers.ogg. Changes: downloaded from Wikimedia Commons; no audio processing.",
       "commercial_use": "allowed",
-      "start": 50,
-      "length": 2.5,
-      "changes": "Mono excerpt, 470 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+      "start": 67.32,
+      "length": 1.32,
+      "changes": "Mono excerpt, 930 Hz low cut, 500 ms loop crossfade, loudness match and peak control. Isolated bands around 1.2 and 2.4 kHz, gated a single pulse."
     },
-    "review": "review-for-replacement",
+    "review": "unauditioned",
     "equipment": [
       "truck",
       "shc",
@@ -1936,7 +2062,7 @@
     ],
     "ratings": {
       "realism": 4,
-      "usefulness": 3
+      "usefulness": 4
     }
   },
   {
@@ -2257,6 +2383,50 @@
     ],
     "ratings": {
       "realism": 4,
+      "usefulness": 4
+    }
+  },
+  {
+    "id": "Handling-click",
+    "file": "Handling-click.wav",
+    "seconds": 0.59,
+    "loop": false,
+    "group": "Spreader lock",
+    "description": "Short metal catch after a loading impact. Lock proxy.",
+    "lufs": -23.98,
+    "true_peak_dbtp": -11.25,
+    "sha256": "4dc8f85afedae178a0b3bf9e1f2c44e3621797bb87bd6f56ff484bd1b605a013",
+    "source": {
+      "file": "assets/candidates/WWS_Containerreachstackers.ogg",
+      "sha256": "340f76f67082b3a1ae3dd621709b104736a3b0cb9e166f49da63641293527081",
+      "creator": "Teemu Ahola (recordist); Work With Sounds / Werstas (publisher)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_Containerreachstackers.ogg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Teemu Ahola / Work With Sounds / Werstas, WWS Containerreachstackers.ogg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:WWS_Containerreachstackers.ogg. Changes: downloaded from Wikimedia Commons; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 24.51,
+      "length": 0.59,
+      "changes": "Mono excerpt, 220 Hz low cut, edge fades, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "sts",
+      "asc",
+      "shc",
+      "rtg",
+      "rmg",
+      "mobile",
+      "stacker",
+      "straddle",
+      "spreader"
+    ],
+    "events": [
+      "pickup",
+      "lock"
+    ],
+    "ratings": {
+      "realism": 3,
       "usefulness": 4
     }
   },
@@ -2801,6 +2971,45 @@
     }
   },
   {
+    "id": "Bridge-drive",
+    "file": "Bridge-drive.wav",
+    "seconds": 2.0,
+    "loop": true,
+    "group": "Trolley traverse",
+    "description": "Bridge crane motor under load. Trolley proxy.",
+    "lufs": -24.01,
+    "true_peak_dbtp": -11.67,
+    "sha256": "9921164bd9195f4801df01ceabfbaeaf7905c47f6f58dd7d12e722ab289aaa4e",
+    "source": {
+      "file": "first-collection/audio/crane-wws-bridge.wav",
+      "sha256": "856b519b4f8e286a04a9b994cb84f806420116622d6a1bab95924eac5689a69f",
+      "creator": "Work With Sounds / Technical Museum of Slovenia; sound recordist Dušan Oblak",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_Crane.ogg",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "WWS Crane, Work With Sounds / Technical Museum of Slovenia, sound recordist Dušan Oblak, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); converted from Ogg Vorbis to PCM WAV; source https://commons.wikimedia.org/wiki/File:WWS_Crane.ogg",
+      "commercial_use": true,
+      "start": 8.55,
+      "length": 2.5,
+      "changes": "Mono excerpt, 80 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "sts",
+      "asc",
+      "rtg",
+      "rmg"
+    ],
+    "events": [
+      "trolley",
+      "carry"
+    ],
+    "ratings": {
+      "realism": 3,
+      "usefulness": 4
+    }
+  },
+  {
     "id": "Trolley-glide",
     "file": "Trolley-glide.wav",
     "seconds": 3.0,
@@ -2882,38 +3091,37 @@
   {
     "id": "Valve-release",
     "file": "Valve-release.wav",
-    "seconds": 1.03,
+    "seconds": 0.86,
     "loop": false,
     "group": "Truck brake",
-    "description": "Brief squealing air sound from the gantry recording for a brake release.",
-    "lufs": -23.98,
-    "true_peak_dbtp": -12.46,
-    "sha256": "120234598df0b7b73aea19fefb33cdb7ee91cb14acfc482cdaa68043bac1a2fc",
+    "description": "Brief hiss in truck handling traffic, high-passed to reduce engine noise. Brake proxy.",
+    "lufs": -24.0,
+    "true_peak_dbtp": -13.25,
+    "sha256": "71f4a28b9d0432ab74d8b5a2ca7fc140602d32c03c5b6c35195a8941b51cc94e",
     "source": {
-      "file": "assets/candidates/WWS_Containershipgantrycrane.ogg",
-      "sha256": "4fe65a241f63091b6e7b7757b3feaf2e6df1b8eece18e9b57031d97e15aa5ff3",
+      "file": "assets/candidates/WWS_Containerreachstackers.ogg",
+      "sha256": "340f76f67082b3a1ae3dd621709b104736a3b0cb9e166f49da63641293527081",
       "creator": "Teemu Ahola (recordist); Work With Sounds / Werstas (publisher)",
-      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_Containershipgantrycrane.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_Containerreachstackers.ogg",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Teemu Ahola / Work With Sounds / Werstas, WWS Containershipgantrycrane.ogg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:WWS_Containershipgantrycrane.ogg. Changes: downloaded from Wikimedia Commons; no audio processing.",
+      "attribution": "Teemu Ahola / Work With Sounds / Werstas, WWS Containerreachstackers.ogg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:WWS_Containerreachstackers.ogg. Changes: downloaded from Wikimedia Commons; no audio processing.",
       "commercial_use": "allowed",
-      "start": 61.61,
-      "length": 1.03,
-      "changes": "Mono excerpt, 650 Hz low cut, edge fades, loudness match and peak control."
+      "start": 16.41,
+      "length": 0.86,
+      "changes": "Mono excerpt, 1450 Hz low cut, edge fades, loudness match and peak control."
     },
-    "review": "review-for-replacement",
+    "review": "unauditioned",
     "equipment": [
       "truck",
       "tractor"
     ],
     "events": [
-      "brake",
-      "stop"
+      "braking"
     ],
     "ratings": {
       "realism": 3,
-      "usefulness": 3
+      "usefulness": 4
     }
   },
   {
@@ -3167,6 +3375,43 @@
     "ratings": {
       "realism": 5,
       "usefulness": 3
+    }
+  },
+  {
+    "id": "Yard-diesel",
+    "file": "Yard-diesel.wav",
+    "seconds": 2.34,
+    "loop": true,
+    "group": "Truck traffic",
+    "description": "Even engine texture recorded during truck handling. Individual vehicle unconfirmed.",
+    "lufs": -23.98,
+    "true_peak_dbtp": -9.87,
+    "sha256": "7685c370842c7baaf65195d9afe5725b860781612a95921e76e0f4e63e82d441",
+    "source": {
+      "file": "assets/candidates/WWS_Containerreachstackers.ogg",
+      "sha256": "340f76f67082b3a1ae3dd621709b104736a3b0cb9e166f49da63641293527081",
+      "creator": "Teemu Ahola (recordist); Work With Sounds / Werstas (publisher)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_Containerreachstackers.ogg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Teemu Ahola / Work With Sounds / Werstas, WWS Containerreachstackers.ogg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:WWS_Containerreachstackers.ogg. Changes: downloaded from Wikimedia Commons; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 13.45,
+      "length": 2.84,
+      "changes": "Mono excerpt, 40 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "truck",
+      "yard"
+    ],
+    "events": [
+      "idle",
+      "drive"
+    ],
+    "ratings": {
+      "realism": 3,
+      "usefulness": 4
     }
   },
   {
@@ -3789,27 +4034,27 @@
   {
     "id": "Tractor-pull",
     "file": "Tractor-pull.wav",
-    "seconds": 3.0,
+    "seconds": 2.08,
     "loop": true,
     "group": "Yard tractor drive",
-    "description": "Loaded diesel rumble during tracked tractor recovery. Yard tug proxy.",
+    "description": "Moving Ursus C328 diesel with mechanical chatter, for yard tractor travel.",
     "lufs": -24.01,
-    "true_peak_dbtp": -11.17,
-    "sha256": "3be7d27e42a48b8aa0e3bd08478c1e39bbfb081618ecd50fcadb8ecdbe8fe966",
+    "true_peak_dbtp": -10.01,
+    "sha256": "120337018f9eea15bb668d1018cc2fe41d309c53e911999a345571456647398b",
     "source": {
-      "file": "assets/candidates/aporee-41806-47658.ogg",
-      "sha256": "bda0bd0e2989cca97cfd3861ebfe3ac74ba44c80de60986555963e691413daa6",
-      "creator": "david m",
-      "source_url": "https://archive.org/details/aporee_41806_47658",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "attribution": "david m, 5 Harbour Rd, Seahouses NE68 7RN, UK - RNLI lifeboat Grace Darling on the move ..., CC BY 3.0, https://archive.org/details/aporee_41806_47658. Changes: downloaded from the Internet Archive; no audio processing.",
-      "commercial_use": "allowed",
-      "start": 342,
-      "length": 3.5,
-      "changes": "Mono excerpt, 45 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+      "file": "first-collection/audio/vehicle-ursus-c328-driving.wav",
+      "sha256": "2f532c0e84cf556e030bc29d7867f6a37e2842c91abd7d3e0d311ad7dd2808b9",
+      "creator": "Work With Sounds / Museum of Municipal Engineering; sound recordist Monika Widzicka",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC328driving.ogg",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "WWS_TractorUrsusC328driving.ogg, Work With Sounds / Museum of Municipal Engineering, sound recordist Monika Widzicka, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); converted to mono PCM WAV; https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC328driving.ogg",
+      "commercial_use": true,
+      "start": 11.5,
+      "length": 2.58,
+      "changes": "Mono excerpt, 42 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
     },
-    "review": "review-for-replacement",
+    "review": "unauditioned",
     "equipment": [
       "tractor"
     ],
@@ -3818,33 +4063,33 @@
     ],
     "ratings": {
       "realism": 3,
-      "usefulness": 3
+      "usefulness": 4
     }
   },
   {
     "id": "Tug-idle",
     "file": "Tug-idle.wav",
-    "seconds": 3.0,
+    "seconds": 2.7,
     "loop": true,
     "group": "Yard tractor engine",
-    "description": "Low diesel bed from a lifeboat recovery as a waiting tug substitute.",
-    "lufs": -24.01,
-    "true_peak_dbtp": -11.4,
-    "sha256": "85a4832f127fd5718e46129f37cb2acb51ae50bd14b5db198f8c32e8707a7836",
+    "description": "Dry diesel chatter from an Ursus C328 tractor. Yard tug idle proxy.",
+    "lufs": -23.99,
+    "true_peak_dbtp": -4.76,
+    "sha256": "97cce043f0a50ca5809d1f75690617c0f78fba1267d324c2973646eaa97fa55c",
     "source": {
-      "file": "assets/candidates/aporee-41806-47658.ogg",
-      "sha256": "bda0bd0e2989cca97cfd3861ebfe3ac74ba44c80de60986555963e691413daa6",
-      "creator": "david m",
-      "source_url": "https://archive.org/details/aporee_41806_47658",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "attribution": "david m, 5 Harbour Rd, Seahouses NE68 7RN, UK - RNLI lifeboat Grace Darling on the move ..., CC BY 3.0, https://archive.org/details/aporee_41806_47658. Changes: downloaded from the Internet Archive; no audio processing.",
-      "commercial_use": "allowed",
-      "start": 375,
-      "length": 3.5,
-      "changes": "Mono excerpt, 43 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+      "file": "first-collection/audio/vehicle-ursus-c328-engine.wav",
+      "sha256": "feac5a114f81c4db986947f658dd81b571358e5ed701b1c587b807cee05fc33f",
+      "creator": "Work With Sounds / Museum of Municipal Engineering; sound recordist Monika Widzicka",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC328engine.ogg",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "WWS_TractorUrsusC328engine.ogg, Work With Sounds / Museum of Municipal Engineering, sound recordist Monika Widzicka, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); converted to mono PCM WAV; https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC328engine.ogg",
+      "commercial_use": true,
+      "start": 22,
+      "length": 3.2,
+      "changes": "Mono excerpt, 45 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
     },
-    "review": "review-for-replacement",
+    "review": "unauditioned",
     "equipment": [
       "tractor"
     ],
@@ -3853,33 +4098,33 @@
     ],
     "ratings": {
       "realism": 3,
-      "usefulness": 3
+      "usefulness": 4
     }
   },
   {
     "id": "Tractor-hum",
     "file": "Tractor-hum.wav",
-    "seconds": 2.0,
+    "seconds": 3.15,
     "loop": true,
     "group": "Yard tractor engine",
-    "description": "Steady machinery at Seahouses for a waiting tug. Engine state unconfirmed.",
-    "lufs": -24.01,
-    "true_peak_dbtp": -11.13,
-    "sha256": "77beeda4711f167e2c48740f57d62948851fac19b2e93aa979b144b77fbfb1a3",
+    "description": "Heavier pulsing Ursus C342 tractor engine. Yard tug idle proxy.",
+    "lufs": -24.0,
+    "true_peak_dbtp": -9.64,
+    "sha256": "a33a55ae4cc0fe3074acc86b2cfe8d2b469c7a0f983e3c54fc5fadd8c1a4c347",
     "source": {
-      "file": "assets/candidates/aporee-41806-47658.ogg",
-      "sha256": "bda0bd0e2989cca97cfd3861ebfe3ac74ba44c80de60986555963e691413daa6",
-      "creator": "david m",
-      "source_url": "https://archive.org/details/aporee_41806_47658",
-      "license": "CC BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "attribution": "david m, 5 Harbour Rd, Seahouses NE68 7RN, UK - RNLI lifeboat Grace Darling on the move ..., CC BY 3.0, https://archive.org/details/aporee_41806_47658. Changes: downloaded from the Internet Archive; no audio processing.",
-      "commercial_use": "allowed",
-      "start": 369,
-      "length": 2.5,
-      "changes": "Mono excerpt, 40 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+      "file": "first-collection/audio/vehicle-ursus-c342-engine.wav",
+      "sha256": "0b2e9b02cce946e827e8969eb82ed4798e2df41b43d1a59738acc29bd93b5b60",
+      "creator": "Work With Sounds / Museum of Municipal Engineering; sound recordist Monika Widzicka",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC342engine.ogg",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "WWS_TractorUrsusC342engine.ogg, Work With Sounds / Museum of Municipal Engineering, sound recordist Monika Widzicka, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); converted to mono PCM WAV; https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC342engine.ogg",
+      "commercial_use": true,
+      "start": 10,
+      "length": 3.65,
+      "changes": "Mono excerpt, 45 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
     },
-    "review": "review-for-replacement",
+    "review": "unauditioned",
     "equipment": [
       "tractor"
     ],
@@ -3888,7 +4133,7 @@
     ],
     "ratings": {
       "realism": 3,
-      "usefulness": 3
+      "usefulness": 4
     }
   }
 ]

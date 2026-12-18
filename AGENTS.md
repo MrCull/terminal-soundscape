@@ -24,3 +24,7 @@ Use `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `won
 ### Domain docs
 
 Single-context: `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
+
+## Terminal Twin audio
+
+For edits and rendering see starter/README.md. For player changes and real mixer checks see tools/listen/README.md. For exporting sounds or processing feedback see packs/terminal-twin/README.md.

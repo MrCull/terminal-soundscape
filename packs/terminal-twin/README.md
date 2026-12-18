@@ -22,3 +22,9 @@ The [source manifest](manifest.json) follows [soundMixer.ts](https://github.com/
 4. Increment the pack version for changed selections. Run `python tools/twin.py build/release --release`. A missing or stale decision blocks release.
 
 Run `PYTHONPATH=src python -m unittest discover -s tests` and `python tools/check_audio.py` (NumPy and FFmpeg required). The latter measures integrated loudness, true peak and the sample step across each loop wrap. It cannot detect distracting repetition or confirm the source event.
+
+## Review queue
+
+Run `python tools/review.py queue.json` for the current replacement queue, source counts per cue and overlapping excerpts. The overlap check flags excerpts sharing at least 80% of the shorter source range. Some are deliberate layers or edits of the same passage. Durations for derivatives without an explicit source length are estimates. This is a sourcing aid, not acoustic fingerprinting.
+
+To include feedback pasted from the listening room, save the Review desk JSON as a local file and add `--feedback my-reviews.json`. Use a fresh output path. The validator rejects stale clip hashes or a different pack version. Keep private reviewer data out of public commits. A listener's Keep verdict never updates the separate release gate.

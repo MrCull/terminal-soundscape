@@ -15,20 +15,26 @@ STACK = 'WWS_Containerreachstackers'
 
 # name, family, source, offset, length (before loop overlap), loop, low cut, listening cue
 takes = [
+    ('Rauma-warning', 'Crane start', 'WWS_Mobileharbourcrane', 4.86, 2.57, True, 750, 'Three clear pulses from a Gottwald mobile crane operation. Gantry travel proxy.'),
+    ('Dortmund-warning', 'Crane start', 'WWS_ContainerTerminalatthePortofDortmund', 137.65, 2.0, True, 720, 'Distant pulsed warning at Dortmund container terminal with background movement.'),
+    ('Handling-thump', 'Container landing', STACK, 23.89, .49, False, 50, 'Low impact during truck loading at Rauma. Exact contact unknown.'),
+    ('Handling-click', 'Spreader lock', STACK, 24.51, .59, False, 220, 'Short metal catch after a loading impact. Lock proxy.'),
+    ('Yard-diesel', 'Truck traffic', STACK, 13.45, 2.84, True, 40, 'Even engine texture recorded during truck handling. Individual vehicle unconfirmed.'),
+    ('Bridge-drive', 'Trolley traverse', 'crane-wws-bridge', 8.55, 2.5, True, 80, 'Bridge crane motor under load. Trolley proxy.'),
     ('Shuttle-glide', 'AGV travel', ICE, 94, 3.5, True, 130, 'Smooth ice plant whir as a distant electric drive proxy.'),
     ('Dock-warning', 'Crane start', 'aporee-41806-47658', 252.53, 1.04, False, 310, 'Shorter Seahouses recovery signal for crane motion.'),
     ('Pump-hold', 'Forklift hydraulics', 'aporee-26870-30981', 105, 2.5, True, 120, 'Steady high motor buzz from a cooling plant for a hydraulic lift.'),
     ('Rail-glide', 'RMG rail crane', RAIL, 385, 3.5, True, 70, 'Continuous freight rolling texture for long gantry travel.'),
     ('RTG-roll', 'RTG yard crane', STACK, 71.9, 3.5, True, 46, 'Reach stacker engine in the yard as a rubber-tyred gantry proxy.'),
-    ('Back-up', 'Reversing alarm', STACK, 50, 2.5, True, 470, 'Warning beeps amid moving equipment at Rauma.'),
+    ('Back-up', 'Reversing alarm', STACK, 67.32, 1.32, True, 930, 'Short warning chirp from the Rauma reach stacker yard. Direction unverified.'),
     ('Pin-seat', 'Spreader lock', GANTRY, 58.63, .68, False, 105, 'Single hollow contact from ship loading as a latch proxy.'),
     ('Pin-return', 'Spreader unlock', GANTRY, 51.18, .94, False, 175, 'Chattering series of contacts as pins withdraw. Ship loading proxy.'),
     ('Carrier-roll', 'Straddle carrier', STACK, 34, 3.5, True, 52, 'Reach stacker engine as a wheeled carrier travel bed.'),
     ('Fifth-wheel', 'Trailer coupling', STACK, 23.69, 1.25, False, 78, 'Two separated impacts during truck handling for a hitch closing.'),
     ('Trolley-glide', 'Trolley traverse', GANTRY, 82, 3.5, True, 90, 'Continuous crane texture for a trolley in motion.'),
-    ('Valve-release', 'Truck brake', GANTRY, 61.61, 1.03, False, 650, 'Brief squealing air sound from the gantry recording for a brake release.'),
+    ('Valve-release', 'Truck brake', STACK, 16.41, .86, False, 1450, 'Brief hiss in truck handling traffic, high-passed to reduce engine noise. Brake proxy.'),
     ('Tug-drive', 'Yard tractor drive', 'port-gdynia-lorries', 53.1, 2.5, True, 52, 'Passing road lorry used for a terminal tug rolling under load.'),
-    ('Tug-idle', 'Yard tractor engine', 'aporee-41806-47658', 375, 3.5, True, 43, 'Low diesel bed from a lifeboat recovery as a waiting tug substitute.'),
+    ('Tug-idle', 'Yard tractor engine', 'vehicle-ursus-c328-engine', 22, 3.2, True, 45, 'Dry diesel chatter from an Ursus C328 tractor. Yard tug idle proxy.'),
 
     ('Muggia-ripples', 'Waterline', 'aporee-19669-22848', 20, 4.5, True, 80, 'Light water bubbling over a soft distant motor. Quiet waterfront bed.'),
     ('Trieste-lapping', 'Waterline', 'aporee-19779-22967', 134, 3.5, True, 110, 'Water lapping against the quay with distant harbour traffic.'),
@@ -37,8 +43,8 @@ takes = [
     ('Gull-answer', 'Harbour', 'aporee-54232-62000', 82.69, 1.48, False, 350, 'Two rising gull calls above the Norwegian fishing harbour.'),
     ('Gull-flock', 'Harbour', 'aporee-54232-62000', 89.32, 2.22, False, 410, 'A brief chorus of seagulls for the outer harbour.'),
     ('Quay-klaxon', 'Crane start', 'aporee-41806-47658', 334.62, 1.18, False, 280, 'Movement warning from the Seahouses lifeboat recovery operation. Crane start proxy.'),
-    ('Tractor-pull', 'Yard tractor drive', 'aporee-41806-47658', 342, 3.5, True, 45, 'Loaded diesel rumble during tracked tractor recovery. Yard tug proxy.'),
-    ('Tractor-hum', 'Yard tractor engine', 'aporee-41806-47658', 369, 2.5, True, 40, 'Steady machinery at Seahouses for a waiting tug. Engine state unconfirmed.'),
+    ('Tractor-pull', 'Yard tractor drive', 'vehicle-ursus-c328-driving', 11.5, 2.58, True, 42, 'Moving Ursus C328 diesel with mechanical chatter, for yard tractor travel.'),
+    ('Tractor-hum', 'Yard tractor engine', 'vehicle-ursus-c342-engine', 10, 3.65, True, 45, 'Heavier pulsing Ursus C342 tractor engine. Yard tug idle proxy.'),
     ('Rail-travel', 'RMG rail crane', RAIL, 379, 2.5, True, 55, 'Freight wheels rolling at Bratislava as a rail gantry travel substitute.'),
     ('STS-traverse', 'STS gantry crane', GANTRY, 34, 3.5, True, 55, 'Short machinery bed from the Rauma ship crane for trolley travel.'),
     ('Stacker-roll', 'Reach stacker', STACK, 68.82, 2.5, True, 55, 'Short travel texture from the reach stacker operation. Also suits a shuttle.'),
@@ -103,6 +109,16 @@ def render(sources, save, digest, rate):
                                      'license_url', 'attribution', 'commercial_use')}
         edit = '500 ms loop crossfade' if loop else 'edge fades'
         credit.update(start=start, length=length, changes=f'Mono excerpt, {cutoff} Hz low cut, {edit}, loudness match and peak control.')
+        if name == 'Back-up':
+            # Keep the recorded warning and its first overtone above the engine.
+            def isolate(hz):
+                band = signal.butter(3, [hz-75, hz+75], fs=rate, btype='bandpass', output='sos')
+                return signal.sosfilt(band, x)
+            x = isolate(1200) + .35*isolate(2400)
+            # Retain one warning pulse and leave a gap across the loop seam.
+            time = np.arange(len(x))/rate
+            x *= np.clip((time-.56)/.03, 0, 1)*np.clip((1.03-time)/.05, 0, 1)
+            credit['changes'] += ' Isolated bands around 1.2 and 2.4 kHz, gated a single pulse.'
         credits[name] = credit
         save(name, x if loop else fade(x, rate), loop, credit, group, description)
 

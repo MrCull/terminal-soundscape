@@ -48,17 +48,19 @@ groups = {
     'Yard tractor engine': ('tractor','idle',2,3),
 }
 overrides = {
+    'Rauma-warning':(4,5), 'Dortmund-warning':(4,4), 'Handling-thump':(4,4),
+    'Handling-click':(3,4), 'Bridge-drive':(3,4), 'Yard-diesel':(3,4),
     'Queue-release':(3,4), 'Truck-idle':(3,4),
     'Shuttle-glide':(3,4), 'Pump-hold':(3,4), 'Rail-glide':(3,4), 'RTG-roll':(3,3),
-    'Back-up':(4,3), 'Pin-seat':(3,4), 'Pin-return':(3,4), 'Fifth-wheel':(3,4),
-    'Tug-drive':(3,4), 'Tug-idle':(3,3), 'Harbour-toot':(3,3),
-    'Valve-release':(3,3), 'Trolley-glide':(3,4), 'Carrier-roll':(3,4),
+    'Back-up':(4,4), 'Pin-seat':(3,4), 'Pin-return':(3,4), 'Fifth-wheel':(3,4),
+    'Tug-drive':(3,4), 'Tug-idle':(3,4), 'Harbour-toot':(3,3),
+    'Valve-release':(3,4), 'Trolley-glide':(3,4), 'Carrier-roll':(3,4),
     'Landing-heavy':(4,4), 'Landing-square':(4,4), 'Landing-light':(3,4),
     'Box-loaded':(3,4), 'Box-empty':(3,4), 'Box-settle':(3,4),
     'Quay-impact':(4,4), 'Latch-seated':(4,5), 'Latch-open':(4,5),
     'Hoist-take-up':(4,4), 'Hoist-pay-out':(4,4), 'Carrier-pass':(4,3),
     'Quay-klaxon':(3,4), 'Workboat-call':(3,3),
-    'Tractor-pull':(3,3), 'Tractor-hum':(3,3), 'Rail-travel':(3,4),
+    'Tractor-pull':(3,4), 'Tractor-hum':(3,4), 'Rail-travel':(3,4),
     'Stacker-roll':(4,4), 'Truck-roll':(4,4), 'Cooler-air':(3,4),
     'STS-traverse':(4,4), 'Berth-hum':(3,4),
     'Gull-single':(5,5), 'Gull-answer':(5,4), 'Gull-flock':(5,4),
@@ -72,6 +74,8 @@ synth_scores = {
     'Gate-pass': (3,4), 'Gate-clear': (3,4),
 }
 actions = {
+    'Rauma-warning':'gantrying warning', 'Dortmund-warning':'gantrying warning',
+    'Yard-diesel':'idle drive', 'Valve-release':'braking',
     'Gantry-pulse':'gantrying warning', 'Gantry-call':'gantrying warning',
     'Truck-idle':'idle', 'Queue-release':'braking',
     'Gull-single':'ambience gull', 'Gull-answer':'ambience gull', 'Gull-flock':'ambience gull',
