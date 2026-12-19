@@ -6,6 +6,9 @@
   "Dock-warning": "e7a06cd855a3b8471b4a4217861180d45099362039104a802fa466095a64d718",
   "Gantry-call": "f6f2c2541475d9bbe6ea49e685b3af9e5aee51a190673c8c1b31ef24fd5fa2b1",
   "Gantry-pulse": "1370d1151ca4da59777fc7acf004e926b72389d2fa1a75651dbd98da64716c45",
+  "Gate-clear": "c45dd108edbca6ae7c81eba344f24cde293354d87f0f85dad54ea796fbb03e74",
+  "Gate-denied": "3477672ae431da69352e62c94873eec93688797ee67edad94c29b7b255d21b63",
+  "Gate-pass": "2bf9bb5afb4db2b2b1ed63a947a29fda36afcfbe011385765f8c6b572a942fa5",
   "Gothenburg-return": "de802ec95c6b1a0c6eb82abad4bee1afa56e1f4de1dee14df33638e6fd95037f",
   "Gothenburg-strike": "6fb87f37e7ad22c47bc74e0d4179a791debe59a433059a10bf8181e412fb5647",
   "Handling-click": "4dc8f85afedae178a0b3bf9e1f2c44e3621797bb87bd6f56ff484bd1b605a013",
@@ -14,7 +17,9 @@
   "Latch-seated": "715c010e0bfc2e608a81f4fd5e89a9469006b50ae42a338a5ab126c91fbcd230",
   "Pin-seat": "fcf888531cf2cdfb0d04f9acb92358f760424ef09dd5068ee498e863cab36d07",
   "Quay-klaxon": "dd8eebdee171d7d76996b8059335e2598466751524fbcdb5058d394ddf97d95e",
+  "Reader-error": "6fcde82d881e93bedc9367951f2471a873ac07896e15670a78d873f0f4c19bb6",
   "STS-pickup": "ca4dcbb02ebab3c574bac2c3a61ec331cf6b2fa146f064a9b92e23ad3339e7cf",
   "STS-putdown": "fcad4cb7be18724e136c0f13ad1ba8a2cbbaac86c784167cef11d868fcdab57f",
-  "Telegraph-double": "8212f322728f347aa4bb39ad518d8d4f09a56ce5c5599dcde06200b838eab173"
+  "Telegraph-double": "8212f322728f347aa4bb39ad518d8d4f09a56ce5c5599dcde06200b838eab173",
+  "Telegraph-triple": "0188fcdbf2dc2d3361923543a45989ecf218da44d6e9280836c6df219eb32f49"
 }

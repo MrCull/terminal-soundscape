@@ -22,10 +22,6 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | Deck machinery | [Chain-tension](Chain-tension.wav) | Hybrid | Once · 1.10s | Short gathering chain effect with three uneven pulls. | vessel | 4/5 | 3/5 | review-for-replacement |
 | Forklift hydraulics | [Pump-hold](Pump-hold.wav) | Field | Loop · 2.00s | Steady high motor buzz from a cooling plant for a hydraulic lift. | forklift | 3/5 | 4/5 | unauditioned |
 | Forklift hydraulics | [Forks-rise](Forks-rise.wav) | Hybrid | Once · 6.00s | Hydraulic pump builds pressure, holds, then releases. | forklift | 3/5 | 4/5 | unauditioned |
-| Gate clearance | [Gate-pass](Gate-pass.wav) | Synth | Once · 2.00s | Quick double reader chirp | gate, truck | 3/5 | 4/5 | unauditioned |
-| Gate clearance | [Gate-clear](Gate-clear.wav) | Synth | Once · 2.00s | Single high clearance chime | gate, truck | 3/5 | 4/5 | unauditioned |
-| Gate rejection | [Reader-error](Reader-error.wav) | Synth | Once · 2.00s | Two short reader chirps and a longer error tone. | gate, truck | 3/5 | 4/5 | unauditioned |
-| Gate rejection | [Gate-denied](Gate-denied.wav) | Synth | Once · 2.00s | Three rapid reader chirps for a failed check. | gate, truck | 3/5 | 4/5 | unauditioned |
 | Harbour | [Rotterdam-quay](Rotterdam-quay.wav) | Field | Loop · 24.00s | Rotterdam harbour background, excerpt at 36 s | harbour | 5/5 | 4/5 | unauditioned |
 | Harbour | [Rotterdam-basin](Rotterdam-basin.wav) | Field | Loop · 19.00s | Rotterdam harbour background, excerpt at 6 s | harbour | 5/5 | 4/5 | unauditioned |
 | Harbour | [Gull-single](Gull-single.wav) | Field | Once · 0.68s | One short seagull cry at Reine. Trigger sparingly over light water. | harbour | 5/5 | 5/5 | unauditioned |
@@ -87,7 +83,6 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | Vessel movement | [Vessel-approach](Vessel-approach.wav) | Hybrid | Once · 4.00s | Ferry propeller wash standing in for a box ship. Throttle easing off. | vessel | 3/5 | 4/5 | unauditioned |
 | Vessel movement | [Vessel-berth](Vessel-berth.wav) | Hybrid | Loop · 8.00s | Ferry propeller wash standing in for a box ship. Low auxiliary hum alongside. | vessel | 3/5 | 5/5 | unauditioned |
 | Vessel movement | [Vessel-departure](Vessel-departure.wav) | Hybrid | Once · 4.00s | Ferry propeller wash standing in for a box ship. Propeller gathering speed. | vessel | 3/5 | 4/5 | unauditioned |
-| Vessel signal | [Telegraph-triple](Telegraph-triple.wav) | Field | Once · 2.25s | Three strikes with a long bright decay. | vessel | 4/5 | 3/5 | review-for-replacement |
 | Vessel signal | [Workboat-call](Workboat-call.wav) | Hybrid | Once · 2.37s | Low harbour signal made from a slowed recovery klaxon. Workboat proxy. | vessel | 3/5 | 3/5 | review-for-replacement |
 | Vessel signal | [Harbour-toot](Harbour-toot.wav) | Hybrid | Once · 1.73s | Short higher-pitched harbour call for manoeuvring. Recovery horn proxy. | vessel | 3/5 | 3/5 | review-for-replacement |
 | Waterline | [Muggia-ripples](Muggia-ripples.wav) | Field | Loop · 4.00s | Light water bubbling over a soft distant motor. Quiet waterfront bed. | vessel, harbour | 5/5 | 4/5 | unauditioned |

@@ -1,54 +1,54 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "mixerBlob": "93868ac12c98c1f70ffb76f9ea01bf120f81e374",
   "profiles": {
     "gantryAlarm": {
       "file": "gantry-alarm.wav", "loop": true,
       "machines": ["sts", "asc"], "states": ["gantrying"],
       "choices": ["Rauma-warning", "Dortmund-warning"],
-      "note": "Compare the Rauma crane and Dortmund terminal warnings."
+      "note": "Loop during rail travel only. Fade out when the crane stops. Both recordings are warning proxies."
     },
     "motorWhine": {
       "file": "motor-whine.wav", "loop": true,
       "machines": ["sts", "asc"], "states": ["working"],
       "choices": ["Trolley-glide", "STS-traverse", "Bridge-drive"],
-      "note": "Compare Rauma and bridge crane beds under repeated hoist travel."
+      "note": "Loop during hoist or trolley motion. Fade down during waits. The crane bed includes yard noise."
     },
     "twistlock": {
       "file": "twistlock.wav", "loop": false,
       "machines": ["sts", "asc", "shc"], "states": ["locking", "unlocking"],
       "choices": ["Pin-return", "Yard-catch", "Yard-knock"],
-      "note": "Both directions share a cue. Seek isolated twistlock recordings."
+      "note": "Play once from the start on each lock or unlock transition. Both directions share a contact proxy. The exact mechanism is unconfirmed."
     },
     "landingThud": {
       "file": "landing-thud.wav", "loop": false,
       "machines": ["sts", "asc", "shc"], "states": ["landing"],
       "choices": ["Landing-heavy", "Landing-square", "Box-settle", "Handling-thump"],
-      "note": "Rauma ship and truck loading impacts. Check contact timing and tail in a busy yard."
+      "note": "Start at box contact and allow the tail to finish. Avoid doubling the impact with a putdown clip."
     },
     "reverseBeeper": {
       "file": "reverse-beeper.wav", "loop": true,
       "machines": ["shc", "truck"], "states": ["reversing"],
       "choices": ["Reverse-pulse", "Back-up"],
-      "note": "Check repeated beeps against the gantry alarm. Seek a cleaner field alternative."
+      "note": "Loop while reversing. Stop when forward motion resumes or the vehicle stops. The default is a synthetic warning."
     },
     "truckEngine": {
       "file": "truck-engine.wav", "loop": true,
       "machines": ["truck"], "states": ["idle", "driving"],
-      "choices": ["Truck-idle", "Truck-drive", "Truck-roll", "Yard-diesel"],
-      "note": "One engine covers idle and driving. Check for passing traffic during long waits."
+      "choices": ["Truck-drive", "Truck-idle", "Truck-roll", "Yard-diesel"],
+      "note": "Loop while driving or idle. The mixer shares one file across both states. Check for audible movement during long stops."
     },
     "airBrake": {
       "file": "air-brake.wav", "loop": false,
       "machines": ["truck"], "states": ["braking"],
-      "choices": ["Queue-release", "Quay-hiss", "Valve-release"],
-      "note": "Check air hiss at stop. Confirm source with a close truck brake recording."
+      "choices": ["Valve-release", "Queue-release", "Quay-hiss"],
+      "note": "Play once at the end of a truck drive leg. The hiss comes from truck handling activity and the exact valve is unknown."
     },
     "harbourAmbience": {
       "file": "harbour-ambience.wav", "loop": true, "positional": false,
       "machines": ["harbour"], "states": ["idle"],
       "choices": ["Muggia-channel", "Trieste-wash", "Hobe-tide", "Muggia-ripples", "Trieste-lapping", "Hobe-waves"],
-      "note": "Listen through several repeats. Keep gull calls separate."
+      "note": "Loop quietly at a constant level independent of camera position. Keep gulls separate to avoid a repeating call."
     }
   }
 }

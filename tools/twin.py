@@ -50,7 +50,8 @@ def assemble(spec, reviews, tracks, release=False):
         output[kind] = dict(file=profile['file'], loop=profile['loop'],
                             positional=profile.get('positional', True),
                             machines=profile['machines'], states=profile['states'],
-                            id=selected, sha256=digest, seconds=track['seconds'])
+                            id=selected, sha256=digest, seconds=track['seconds'],
+                            description=track['description'], playback=profile['note'])
         credits[profile['file']] = source
     pending = [k for k, row in coverage.items() if not row['approved']]
     if release and pending:

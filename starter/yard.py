@@ -6,7 +6,6 @@ from scipy import signal
 
 GANTRY = 'WWS_Containershipgantrycrane'
 RAIL = 'aporee-53845-61563'
-BELL = 'ship-wws-soldek-telegraph'
 FERRY = 'aporee-46313-52612'
 ICE = 'aporee-26652-30754'
 STACK = 'WWS_Containerreachstackers'
@@ -58,7 +57,6 @@ takes = [
     ('Quay-impact', 'Container landing', GANTRY, 78.59, 1.31, False, 85, 'A sharp knock and a second, higher rattle during loading at Rauma.'),
     ('Quay-hiss', 'Truck brake', GANTRY, 31.53, 1.1, False, 440, 'A short air release in the crane recording, useful as a brake substitute.'),
     ('Stacker-tail', 'Reach stacker', STACK, 88.12, 2.79, False, 54, 'A mechanical scrape ends with a low clunk in the reach stacker recording.'),
-    ('Telegraph-triple', 'Vessel signal', BELL, 2.36, 2.25, False, 140, 'Three strikes with a long bright decay.'),
     ('Rail-squeal', 'Rail shunting', RAIL, 134.82, 3.72, False, 70, 'Sharp wheel squeal and clatter at Bratislava cargo port.'),
     ('Rail-jolt', 'Rail shunting', RAIL, 381.24, 2.72, False, 43, 'Hollow wagon knocks over a rolling motor sound.'),
     ('Ferry-chains', 'Deck machinery', 'aporee-31096-35743', 20.65, 7.5, True, 105, 'Light intermittent rattling from a ferry with the engine bass rolled off.'),
