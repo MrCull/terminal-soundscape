@@ -1,7 +1,7 @@
 # Terminal Soundscape
 
 
-**[Play Astra online](https://astra-terminal-yard.moistjasmine32.chatgpt.site)** (owner access) · Explore 91 level-matched sounds in [31 scenarios](starter/CATALOGUE.md), including 64 field edits, 25 hybrids and 2 synthesised effects. Filter by equipment, then try a movement. For AI lookup see [bank.json](starter/bank.json) and [moves.json](starter/moves.json). The [browser library](tools/listen/README.md) and [offline mixer](starter/README.md) use the same audition drafts.
+**[Play Astra online](https://astra-terminal-yard.moistjasmine32.chatgpt.site)** (owner access) · Explore 100 level-matched sounds in [31 scenarios](starter/CATALOGUE.md), including 73 field edits, 25 hybrids and 2 synthesised effects. Filter by equipment, then try a movement. For AI lookup see [bank.json](starter/bank.json) and [moves.json](starter/moves.json). The [browser library](tools/listen/README.md) and [offline mixer](starter/README.md) use the same audition drafts.
 [Compare the eight Terminal Twin cues](https://astra-terminal-yard.moistjasmine32.chatgpt.site/?role=gantryAlarm) · [Build the simulator audition pack](packs/terminal-twin/README.md) · [Mixer mappings and alternatives](packs/terminal-twin/manifest.json)
 
 

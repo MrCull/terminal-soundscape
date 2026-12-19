@@ -1,5 +1,5 @@
 {
-  "version": "0.3.1",
+  "version": "0.3.2",
   "mixerBlob": "93868ac12c98c1f70ffb76f9ea01bf120f81e374",
   "profiles": {
     "gantryAlarm": {
@@ -11,13 +11,13 @@
     "motorWhine": {
       "file": "motor-whine.wav", "loop": true,
       "machines": ["sts", "asc"], "states": ["working"],
-      "choices": ["Trolley-glide", "STS-traverse", "Bridge-drive"],
+      "choices": ["Trolley-glide", "STS-traverse", "Bridge-drive", "Dockside-drive"],
       "note": "Loop during hoist or trolley motion. Fade down during waits. The crane bed includes yard noise."
     },
     "twistlock": {
       "file": "twistlock.wav", "loop": false,
       "machines": ["sts", "asc", "shc"], "states": ["locking", "unlocking"],
-      "choices": ["Pin-return", "Yard-catch", "Yard-knock"],
+      "choices": ["Pin-return", "Yard-catch", "Yard-knock", "Dockside-latch", "Dockside-release"],
       "note": "Play once from the start on each lock or unlock transition. Both directions share a contact proxy. The exact mechanism is unconfirmed."
     },
     "landingThud": {
@@ -29,25 +29,25 @@
     "reverseBeeper": {
       "file": "reverse-beeper.wav", "loop": true,
       "machines": ["shc", "truck"], "states": ["reversing"],
-      "choices": ["Reverse-pulse", "Back-up"],
+      "choices": ["Reverse-pulse", "Back-up", "Dockside-pulse"],
       "note": "Loop while reversing. Stop when forward motion resumes or the vehicle stops. The default is a synthetic warning."
     },
     "truckEngine": {
       "file": "truck-engine.wav", "loop": true,
       "machines": ["truck"], "states": ["idle", "driving"],
-      "choices": ["Truck-drive", "Truck-idle", "Truck-roll", "Yard-diesel"],
+      "choices": ["Truck-drive", "Truck-idle", "Truck-roll", "Yard-diesel", "Dockside-idle"],
       "note": "Loop while driving or idle. The mixer shares one file across both states. Check for audible movement during long stops."
     },
     "airBrake": {
       "file": "air-brake.wav", "loop": false,
       "machines": ["truck"], "states": ["braking"],
-      "choices": ["Valve-release", "Queue-release", "Quay-hiss"],
+      "choices": ["Valve-release", "Queue-release", "Quay-hiss", "Dockside-hiss"],
       "note": "Play once at the end of a truck drive leg. The hiss comes from truck handling activity and the exact valve is unknown."
     },
     "harbourAmbience": {
       "file": "harbour-ambience.wav", "loop": true, "positional": false,
       "machines": ["harbour"], "states": ["idle"],
-      "choices": ["Muggia-channel", "Trieste-wash", "Hobe-tide", "Muggia-ripples", "Trieste-lapping", "Hobe-waves"],
+      "choices": ["Muggia-channel", "Trieste-wash", "Hobe-tide", "Muggia-ripples", "Trieste-lapping", "Hobe-waves", "Dockside-basin", "Dockside-wash"],
       "note": "Loop quietly at a constant level independent of camera position. Keep gulls separate to avoid a repeating call."
     }
   }

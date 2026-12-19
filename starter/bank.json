@@ -1480,6 +1480,48 @@
     }
   },
   {
+    "id": "Dockside-pulse",
+    "file": "Dockside-pulse.wav",
+    "seconds": 1.05,
+    "loop": true,
+    "group": "Reversing alarm",
+    "description": "Single Dortmund terminal signal isolated from overlapping alarms. Reverse proxy for short manoeuvres, vehicle unknown.",
+    "lufs": -24.01,
+    "true_peak_dbtp": -12.96,
+    "sha256": "abc312f74aab39caf7f7bb5537bddb1acd7fd29da17c77adeade724fa2aa2962",
+    "source": {
+      "file": "assets/candidates/WWS_ContainerTerminalatthePortofDortmund.ogg",
+      "sha256": "e53c4509e8b7a452884fdfecb373f420811b1877053cbcb9460fe8aff6d60d84",
+      "creator": "Konrad Gutkowski and Jonathan Nicolai (recordists); Work With Sounds (publisher)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_ContainerTerminalatthePortofDortmund.ogg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Konrad Gutkowski and Jonathan Nicolai / Work With Sounds, WWS ContainerTerminalatthePortofDortmund.ogg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:WWS_ContainerTerminalatthePortofDortmund.ogg. Changes: downloaded from Wikimedia Commons; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 132.18,
+      "length": 1.55,
+      "changes": "Mono excerpt, 620 Hz low cut, 500 ms loop crossfade, loudness match and peak control. Bandpass 940–1110 Hz and single pulse gate."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "truck",
+      "shc",
+      "stacker",
+      "tractor",
+      "forklift",
+      "straddle",
+      "rtg"
+    ],
+    "events": [
+      "reverse",
+      "warning"
+    ],
+    "ratings": {
+      "realism": 3,
+      "usefulness": 4
+    }
+  },
+  {
     "id": "Back-up",
     "file": "Back-up.wav",
     "seconds": 0.82,
@@ -1768,6 +1810,92 @@
     "ratings": {
       "realism": 4,
       "usefulness": 5
+    }
+  },
+  {
+    "id": "Dockside-latch",
+    "file": "Dockside-latch.wav",
+    "seconds": 0.62,
+    "loop": false,
+    "group": "Spreader mechanism",
+    "description": "Sharp metallic snap at Trieste sailing port. Trigger once on lock engagement. Marina hardware stands in for the spreader.",
+    "lufs": -24.0,
+    "true_peak_dbtp": -3.59,
+    "sha256": "3e1e45553bf71b02fd20c18e7ad76f915efa1912752c414dc61bd994f2c4af14",
+    "source": {
+      "file": "assets/candidates/aporee-33996-39098.ogg",
+      "sha256": "8fd0fbc9f5ddf2bf7398d7f543ae4cc37b578887716e9b1c83e630ff7e95466c",
+      "creator": "Fritz Schlüter",
+      "source_url": "https://archive.org/details/aporee_33996_39098",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Fritz Schlüter, Triest, Italien - Trieste - Sailing port, CC BY 3.0, https://archive.org/details/aporee_33996_39098. Changes: downloaded from the Internet Archive; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 95.76,
+      "length": 0.62,
+      "changes": "Mono excerpt, 150 Hz low cut, edge fades, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "sts",
+      "asc",
+      "shc",
+      "rtg",
+      "rmg",
+      "mobile",
+      "stacker",
+      "straddle",
+      "spreader"
+    ],
+    "events": [
+      "lock"
+    ],
+    "ratings": {
+      "realism": 3,
+      "usefulness": 4
+    }
+  },
+  {
+    "id": "Dockside-release",
+    "file": "Dockside-release.wav",
+    "seconds": 0.64,
+    "loop": false,
+    "group": "Spreader mechanism",
+    "description": "Lighter metal chatter from Trieste sailing port. Play once on unlock as a spreader substitute.",
+    "lufs": -23.98,
+    "true_peak_dbtp": -2.89,
+    "sha256": "64a5a4975ca93e365fb64d4f3ea280055eed296102d0f1a4a988b285d42f4ec8",
+    "source": {
+      "file": "assets/candidates/aporee-33996-39098.ogg",
+      "sha256": "8fd0fbc9f5ddf2bf7398d7f543ae4cc37b578887716e9b1c83e630ff7e95466c",
+      "creator": "Fritz Schlüter",
+      "source_url": "https://archive.org/details/aporee_33996_39098",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Fritz Schlüter, Triest, Italien - Trieste - Sailing port, CC BY 3.0, https://archive.org/details/aporee_33996_39098. Changes: downloaded from the Internet Archive; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 96.45,
+      "length": 0.64,
+      "changes": "Mono excerpt, 120 Hz low cut, edge fades, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "sts",
+      "asc",
+      "shc",
+      "rtg",
+      "rmg",
+      "mobile",
+      "stacker",
+      "straddle",
+      "spreader"
+    ],
+    "events": [
+      "unlock"
+    ],
+    "ratings": {
+      "realism": 3,
+      "usefulness": 4
     }
   },
   {
@@ -2189,6 +2317,45 @@
     }
   },
   {
+    "id": "Dockside-drive",
+    "file": "Dockside-drive.wav",
+    "seconds": 4.0,
+    "loop": true,
+    "group": "Trolley traverse",
+    "description": "Low sustained whine at the Le Havre lock. Substitute for a loaded trolley drive. Fade out before landing.",
+    "lufs": -24.0,
+    "true_peak_dbtp": -9.36,
+    "sha256": "0d0aaedcc88aaa1ad170b978d0e015cc8d664dc8700a72b7f6d1155750e0e07a",
+    "source": {
+      "file": "assets/candidates/aporee-32836-37736.ogg",
+      "sha256": "1e5c21420b506e410a1b180ffffe6c746108ca636f7495e5099c41117664d4bd",
+      "creator": "Vincent Duseigne",
+      "source_url": "https://archive.org/details/aporee_32836_37736",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Vincent Duseigne, Le Port, Le Havre, France - The enormous lock, CC BY 3.0, https://archive.org/details/aporee_32836_37736. Changes: downloaded from the Internet Archive; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 109,
+      "length": 4.5,
+      "changes": "Mono excerpt, 55 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "sts",
+      "asc",
+      "rtg",
+      "rmg"
+    ],
+    "events": [
+      "trolley",
+      "carry"
+    ],
+    "ratings": {
+      "realism": 3,
+      "usefulness": 5
+    }
+  },
+  {
     "id": "Bridge-drive",
     "file": "Bridge-drive.wav",
     "seconds": 2.0,
@@ -2304,6 +2471,43 @@
     "ratings": {
       "realism": 4,
       "usefulness": 4
+    }
+  },
+  {
+    "id": "Dockside-hiss",
+    "file": "Dockside-hiss.wav",
+    "seconds": 0.93,
+    "loop": false,
+    "group": "Truck brake",
+    "description": "Short hiss during crane loading at Rauma. Air brake proxy for the last instant of a stop.",
+    "lufs": -24.03,
+    "true_peak_dbtp": -10.66,
+    "sha256": "be7bdc3d532f3217b40945d31d8d430e44837e038ff2d8a09f93e8934c12716e",
+    "source": {
+      "file": "assets/candidates/WWS_Containershipgantrycrane.ogg",
+      "sha256": "4fe65a241f63091b6e7b7757b3feaf2e6df1b8eece18e9b57031d97e15aa5ff3",
+      "creator": "Teemu Ahola (recordist); Work With Sounds / Werstas (publisher)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_Containershipgantrycrane.ogg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Teemu Ahola / Work With Sounds / Werstas, WWS Containershipgantrycrane.ogg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:WWS_Containershipgantrycrane.ogg. Changes: downloaded from Wikimedia Commons; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 107.18,
+      "length": 0.93,
+      "changes": "Mono excerpt, 1300 Hz low cut, edge fades, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "truck",
+      "tractor"
+    ],
+    "events": [
+      "brake",
+      "stop"
+    ],
+    "ratings": {
+      "realism": 3,
+      "usefulness": 5
     }
   },
   {
@@ -2596,6 +2800,42 @@
     }
   },
   {
+    "id": "Dockside-idle",
+    "file": "Dockside-idle.wav",
+    "seconds": 2.24,
+    "loop": true,
+    "group": "Truck traffic",
+    "description": "Low running engine before a warning in the Rauma stacker yard. Stationary truck proxy, vehicle unconfirmed.",
+    "lufs": -23.98,
+    "true_peak_dbtp": -10.62,
+    "sha256": "bc2e9824963af2fa1248437ab64c5e0295bfc27072ec3afd08492ec9eb6e5e51",
+    "source": {
+      "file": "assets/candidates/WWS_Containerreachstackers.ogg",
+      "sha256": "340f76f67082b3a1ae3dd621709b104736a3b0cb9e166f49da63641293527081",
+      "creator": "Teemu Ahola (recordist); Work With Sounds / Werstas (publisher)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WWS_Containerreachstackers.ogg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Teemu Ahola / Work With Sounds / Werstas, WWS Containerreachstackers.ogg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:WWS_Containerreachstackers.ogg. Changes: downloaded from Wikimedia Commons; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 45.6,
+      "length": 2.74,
+      "changes": "Mono excerpt, 42 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "truck",
+      "yard"
+    ],
+    "events": [
+      "idle"
+    ],
+    "ratings": {
+      "realism": 3,
+      "usefulness": 4
+    }
+  },
+  {
     "id": "Yard-diesel",
     "file": "Yard-diesel.wav",
     "seconds": 2.34,
@@ -2695,6 +2935,41 @@
     "equipment": [
       "truck",
       "yard"
+    ],
+    "events": [
+      "drive"
+    ],
+    "ratings": {
+      "realism": 4,
+      "usefulness": 4
+    }
+  },
+  {
+    "id": "Dockside-ferry",
+    "file": "Dockside-ferry.wav",
+    "seconds": 4.0,
+    "loop": true,
+    "group": "Vessel engine",
+    "description": "Low engine vibration on the Belfast to Scotland ferry. Loop under a moving vessel and fade at berth.",
+    "lufs": -24.0,
+    "true_peak_dbtp": -8.78,
+    "sha256": "6d96a65ab5e8f5b0d1a259c3e6a50701b3cf4a24b9e17e9b4ba0a75035c46590",
+    "source": {
+      "file": "assets/candidates/aporee-31085-35730.ogg",
+      "sha256": "6db2dc601a80df8a9474d2f91807960f6107208c3027c16557eeb9da39931afd",
+      "creator": "Sylvia Shale",
+      "source_url": "https://archive.org/details/aporee_31085_35730",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Sylvia Shale, Sruth na Maoile, UK - Ferry Engine: Belfast to Scotland, CC BY 3.0, https://archive.org/details/aporee_31085_35730. Changes: downloaded from the Internet Archive; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 18,
+      "length": 4.5,
+      "changes": "Mono excerpt, 115 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "vessel"
     ],
     "events": [
       "drive"
@@ -2990,6 +3265,80 @@
     "ratings": {
       "realism": 3,
       "usefulness": 3
+    }
+  },
+  {
+    "id": "Dockside-basin",
+    "file": "Dockside-basin.wav",
+    "seconds": 10.0,
+    "loop": true,
+    "group": "Waterline",
+    "description": "Soft water, distant hum and a faint bird at Beiliao fishing port in Penghu. Keep low under idle machinery.",
+    "lufs": -24.0,
+    "true_peak_dbtp": -10.57,
+    "sha256": "355d8bcb82b48d2317f3aa1cf62f8cf843087d724d4bfcfe5e71b9a983886f6f",
+    "source": {
+      "file": "assets/candidates/aporee-26170-30253.ogg",
+      "sha256": "ecf15e948a983be58937039b4678829e9ae4c45f1ddac92360f969372ba1434e",
+      "creator": "Wu,Tsan-Cheng",
+      "source_url": "https://archive.org/details/aporee_26170_30253",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Wu,Tsan-Cheng, 北寮漁港, Huxi Township - In the fishing port, CC BY 3.0, https://archive.org/details/aporee_26170_30253. Changes: downloaded from the Internet Archive; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 38,
+      "length": 10.5,
+      "changes": "Mono excerpt, 80 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "vessel",
+      "harbour"
+    ],
+    "events": [
+      "water",
+      "ambience"
+    ],
+    "ratings": {
+      "realism": 5,
+      "usefulness": 4
+    }
+  },
+  {
+    "id": "Dockside-wash",
+    "file": "Dockside-wash.wav",
+    "seconds": 4.8,
+    "loop": true,
+    "group": "Waterline",
+    "description": "Close bubbling wash at Guoye fishing port in Penghu. Use near the quay edge and fade inland.",
+    "lufs": -24.01,
+    "true_peak_dbtp": -8.13,
+    "sha256": "9606cf0f1824664cddf809a903613bc02d5350017826e116e7054ef5d70b3e8e",
+    "source": {
+      "file": "assets/candidates/aporee-26196-30281.ogg",
+      "sha256": "41cc84ae11897d096890900aabe4513bd7b852b88f8f7a4f5c2ca899d92845bf",
+      "creator": "Wu,Tsan-Cheng",
+      "source_url": "https://archive.org/details/aporee_26196_30281",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Wu,Tsan-Cheng, 菓葉村, Huxi Township - Small fishing port, CC BY 3.0, https://archive.org/details/aporee_26196_30281. Changes: downloaded from the Internet Archive; no audio processing.",
+      "commercial_use": "allowed",
+      "start": 48.7,
+      "length": 5.3,
+      "changes": "Mono excerpt, 110 Hz low cut, 500 ms loop crossfade, loudness match and peak control."
+    },
+    "review": "unauditioned",
+    "equipment": [
+      "vessel",
+      "harbour"
+    ],
+    "events": [
+      "water",
+      "ambience"
+    ],
+    "ratings": {
+      "realism": 5,
+      "usefulness": 4
     }
   },
   {
