@@ -29,7 +29,9 @@ Run `python tools/review.py queue.json` for the current replacement queue, sourc
 
 To include feedback pasted from the listening room, save the Review desk JSON as a local file and add `--feedback my-reviews.json`. Use a fresh output path. The validator rejects stale clip hashes or a different pack version. Keep private reviewer data out of public commits. A listener's Keep verdict never updates the separate release gate.
 
-## Audition priorities for 0.3.1
+## Audition priorities for 0.3.2
+
+[Play the nine Dockside edits](https://astra-terminal-yard.moistjasmine32.chatgpt.site/?q=dockside). Compare the pulse against Reverse-pulse and the latch and release against Pin-return. The ferry loop is a separate vessel experiment outside the mixer. Existing defaults stay in place pending listening votes.
 
 The eight defaults cover the current mixer. For one-shots use the playback fix in [simulator PR 463](https://github.com/MrCull/shipping-container-sims/pull/463) or verify the equivalent behaviour. Start offsets belong on loops only. A random offset on a short impact can discard its attack.
 

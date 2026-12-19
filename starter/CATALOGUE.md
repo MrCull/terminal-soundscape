@@ -44,6 +44,7 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | Reefer | [Ice-hall](Ice-hall.wav) | Field | Loop · 10.00s | An ice plant in Magong supplies a broad cooling fan substitute. | reefer, container | 3/5 | 3/5 | review-for-replacement |
 | Reefer | [Ice-motor](Ice-motor.wav) | Field | Loop · 10.00s | Lower machinery pulse from a second ice factory recording. | reefer, container | 3/5 | 3/5 | review-for-replacement |
 | Reversing alarm | [Reverse-pulse](Reverse-pulse.wav) | Synth | Loop · 1.00s | Single 1040 Hz beep per second | truck, shc, stacker, tractor, forklift, straddle, rtg | 3/5 | 4/5 | unauditioned |
+| Reversing alarm | [Dockside-pulse](Dockside-pulse.wav) | Field | Loop · 1.05s | Single Dortmund terminal signal isolated from overlapping alarms. Reverse proxy for short manoeuvres, vehicle unknown. | truck, shc, stacker, tractor, forklift, straddle, rtg | 3/5 | 4/5 | unauditioned |
 | Reversing alarm | [Back-up](Back-up.wav) | Field | Loop · 0.82s | Short warning chirp from the Rauma reach stacker yard. Direction unverified. | truck, shc, stacker, tractor, forklift, straddle, rtg | 4/5 | 4/5 | unauditioned |
 | SHC movement | [SHC-pickup](SHC-pickup.wav) | Hybrid | Once · 2.00s | Shuttle carrier diesel proxy with tyre rumble. Latch and rising drive. | shc | 3/5 | 4/5 | unauditioned |
 | SHC movement | [SHC-carry](SHC-carry.wav) | Hybrid | Loop · 8.00s | Shuttle carrier diesel proxy with tyre rumble. Steady loaded travel. | shc | 3/5 | 5/5 | unauditioned |
@@ -52,6 +53,8 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | STS gantry crane | [Gantry-quayside](Gantry-quayside.wav) | Field | Loop · 13.00s | Container ship loading at Rauma, excerpt at 28 s | sts | 5/5 | 4/5 | unauditioned |
 | STS gantry crane | [STS-traverse](STS-traverse.wav) | Field | Loop · 3.00s | Short machinery bed from the Rauma ship crane for trolley travel. | sts, asc | 4/5 | 4/5 | unauditioned |
 | STS gantry crane | [STS-carry](STS-carry.wav) | Hybrid | Loop · 8.00s | Quay trolley with wheel chatter. Steady loaded travel. | sts | 4/5 | 5/5 | unauditioned |
+| Spreader mechanism | [Dockside-latch](Dockside-latch.wav) | Field | Once · 0.62s | Sharp metallic snap at Trieste sailing port. Trigger once on lock engagement. Marina hardware stands in for the spreader. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, spreader | 3/5 | 4/5 | unauditioned |
+| Spreader mechanism | [Dockside-release](Dockside-release.wav) | Field | Once · 0.64s | Lighter metal chatter from Trieste sailing port. Play once on unlock as a spreader substitute. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, spreader | 3/5 | 4/5 | unauditioned |
 | Spreader mechanism | [Yard-catch](Yard-catch.wav) | Field | Once · 0.76s | Sliding metal and a firm catch during Rauma truck loading. Twistlock proxy. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, spreader | 3/5 | 4/5 | unauditioned |
 | Spreader mechanism | [Yard-knock](Yard-knock.wav) | Field | Once · 0.81s | Two low mechanical knocks during reach stacker handling. Twistlock proxy. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, spreader | 3/5 | 4/5 | unauditioned |
 | Spreader mechanism | [Pin-return](Pin-return.wav) | Field | Once · 0.94s | Chattering series of contacts as pins withdraw. Ship loading proxy. | sts, asc, shc, rtg, rmg, mobile, stacker, straddle, spreader | 3/5 | 4/5 | unauditioned |
@@ -63,9 +66,11 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | Terminal yard | [Niehl-evening](Niehl-evening.wav) | Field | Loop · 18.00s | Distant container yard traffic with occasional ticks at Cologne. | yard | 5/5 | 5/5 | unauditioned |
 | Trailer coupling | [Fifth-wheel](Fifth-wheel.wav) | Field | Once · 1.25s | Two separated impacts during truck handling for a hitch closing. | truck, tractor | 3/5 | 4/5 | unauditioned |
 | Trailer coupling | [Chassis-catch](Chassis-catch.wav) | Hybrid | Once · 1.85s | Rail impact reshaped into the heavy catch of a chassis coupling. | truck, tractor | 3/5 | 4/5 | unauditioned |
+| Trolley traverse | [Dockside-drive](Dockside-drive.wav) | Field | Loop · 4.00s | Low sustained whine at the Le Havre lock. Substitute for a loaded trolley drive. Fade out before landing. | sts, asc, rtg, rmg | 3/5 | 5/5 | unauditioned |
 | Trolley traverse | [Bridge-drive](Bridge-drive.wav) | Field | Loop · 2.00s | Bridge crane motor under load. Trolley proxy. | sts, asc, rtg, rmg | 3/5 | 4/5 | unauditioned |
 | Trolley traverse | [Trolley-glide](Trolley-glide.wav) | Field | Loop · 3.00s | Continuous crane texture for a trolley in motion. | sts, asc, rtg, rmg | 3/5 | 4/5 | unauditioned |
 | Trolley traverse | [Trolley-run](Trolley-run.wav) | Hybrid | Once · 6.00s | Rail trolley starts, rattles across the beam and slows. | sts, asc, rtg, rmg | 4/5 | 4/5 | unauditioned |
+| Truck brake | [Dockside-hiss](Dockside-hiss.wav) | Field | Once · 0.93s | Short hiss during crane loading at Rauma. Air brake proxy for the last instant of a stop. | truck, tractor | 3/5 | 5/5 | unauditioned |
 | Truck brake | [Valve-release](Valve-release.wav) | Field | Once · 0.86s | Brief hiss in truck handling traffic, high-passed to reduce engine noise. Brake proxy. | truck, tractor | 3/5 | 4/5 | unauditioned |
 | Truck brake | [Queue-release](Queue-release.wav) | Field | Once · 1.18s | Short air release in Gdynia lorry traffic. Brake proxy, exact valve unknown. | truck, tractor | 3/5 | 4/5 | unauditioned |
 | Truck brake | [Quay-hiss](Quay-hiss.wav) | Field | Once · 1.10s | A short air release in the crane recording, useful as a brake substitute. | truck, tractor | 3/5 | 4/5 | unauditioned |
@@ -74,9 +79,11 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | Truck movement | [Truck-stop](Truck-stop.wav) | Hybrid | Once · 2.00s | Road tractor with a pulsing exhaust. Decelerate and vent air. | truck | 4/5 | 4/5 | unauditioned |
 | Truck traffic | [Gdynia-road](Gdynia-road.wav) | Field | Loop · 14.00s | Gdynia port lorry traffic, excerpt at 8 s | truck, yard | 5/5 | 3/5 | review-for-replacement |
 | Truck traffic | [Gdynia-lorries](Gdynia-lorries.wav) | Field | Loop · 16.00s | Gdynia port lorry traffic, excerpt at 42 s | truck, yard | 5/5 | 3/5 | review-for-replacement |
+| Truck traffic | [Dockside-idle](Dockside-idle.wav) | Field | Loop · 2.24s | Low running engine before a warning in the Rauma stacker yard. Stationary truck proxy, vehicle unconfirmed. | truck, yard | 3/5 | 4/5 | unauditioned |
 | Truck traffic | [Yard-diesel](Yard-diesel.wav) | Field | Loop · 2.34s | Even engine texture recorded during truck handling. Individual vehicle unconfirmed. | truck, yard | 3/5 | 4/5 | unauditioned |
 | Truck traffic | [Truck-idle](Truck-idle.wav) | Field | Loop · 2.45s | Steady low rumble at the Gdynia lorry queue. Idle proxy with background traffic. | truck, yard | 3/5 | 4/5 | unauditioned |
 | Truck traffic | [Truck-roll](Truck-roll.wav) | Field | Loop · 3.00s | Gdynia road noise for short truck movements. | truck, yard | 4/5 | 4/5 | unauditioned |
+| Vessel engine | [Dockside-ferry](Dockside-ferry.wav) | Field | Loop · 4.00s | Low engine vibration on the Belfast to Scotland ferry. Loop under a moving vessel and fade at berth. | vessel | 4/5 | 4/5 | unauditioned |
 | Vessel engine | [Berth-hum](Berth-hum.wav) | Field | Loop · 2.00s | Ferry diesel under load for low-speed ship motion. | vessel | 3/5 | 4/5 | unauditioned |
 | Vessel engine | [Rockaway-diesel](Rockaway-diesel.wav) | Field | Loop · 9.00s | NYC ferry diesel with audible pitch movement and hull vibration. | vessel | 4/5 | 4/5 | unauditioned |
 | Vessel engine | [Breskens-departure](Breskens-departure.wav) | Field | Loop · 12.00s | Low beating propeller texture from a departing ferry. | vessel | 4/5 | 4/5 | unauditioned |
@@ -85,6 +92,8 @@ All clips are audition drafts. See [pack notes](README.md) and [credits](bank.js
 | Vessel movement | [Vessel-departure](Vessel-departure.wav) | Hybrid | Once · 4.00s | Ferry propeller wash standing in for a box ship. Propeller gathering speed. | vessel | 3/5 | 4/5 | unauditioned |
 | Vessel signal | [Workboat-call](Workboat-call.wav) | Hybrid | Once · 2.37s | Low harbour signal made from a slowed recovery klaxon. Workboat proxy. | vessel | 3/5 | 3/5 | review-for-replacement |
 | Vessel signal | [Harbour-toot](Harbour-toot.wav) | Hybrid | Once · 1.73s | Short higher-pitched harbour call for manoeuvring. Recovery horn proxy. | vessel | 3/5 | 3/5 | review-for-replacement |
+| Waterline | [Dockside-basin](Dockside-basin.wav) | Field | Loop · 10.00s | Soft water, distant hum and a faint bird at Beiliao fishing port in Penghu. Keep low under idle machinery. | vessel, harbour | 5/5 | 4/5 | unauditioned |
+| Waterline | [Dockside-wash](Dockside-wash.wav) | Field | Loop · 4.80s | Close bubbling wash at Guoye fishing port in Penghu. Use near the quay edge and fade inland. | vessel, harbour | 5/5 | 4/5 | unauditioned |
 | Waterline | [Muggia-ripples](Muggia-ripples.wav) | Field | Loop · 4.00s | Light water bubbling over a soft distant motor. Quiet waterfront bed. | vessel, harbour | 5/5 | 4/5 | unauditioned |
 | Waterline | [Trieste-lapping](Trieste-lapping.wav) | Field | Loop · 3.00s | Water lapping against the quay with distant harbour traffic. | vessel, harbour | 5/5 | 4/5 | unauditioned |
 | Waterline | [Hobe-waves](Hobe-waves.wav) | Field | Loop · 4.00s | Continuous breaking waves for an exposed waterfront. | vessel, harbour | 5/5 | 4/5 | unauditioned |

@@ -45,6 +45,7 @@ groups = {
     'Yard tractor engine': ('tractor','idle',2,3),
 }
 overrides = {
+    'Dockside-idle':(3,4), 'Dockside-pulse':(3,4), 'Dockside-ferry':(4,4),
     'STS-carry':(4,5),
     'Rauma-warning':(4,5), 'Dortmund-warning':(4,4), 'Handling-thump':(4,4),
     'Bridge-drive':(3,4), 'Yard-diesel':(3,4),
@@ -71,6 +72,7 @@ synth_scores = {
     'Reverse-pulse': (3,4), 'Reefer-fan': (3,4),
 }
 actions = {
+    'Dockside-idle':'idle', 'Dockside-latch':'lock', 'Dockside-release':'unlock',
     'STS-carry':'carry', 'Pin-return':'putdown unlock',
     'Rauma-warning':'gantrying warning', 'Dortmund-warning':'gantrying warning',
     'Yard-diesel':'idle drive', 'Valve-release':'braking',

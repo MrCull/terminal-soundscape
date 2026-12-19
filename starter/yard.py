@@ -12,6 +12,15 @@ STACK = 'WWS_Containerreachstackers'
 
 # name, family, source, offset, length (before loop overlap), loop, low cut, listening cue
 takes = [
+    ('Dockside-pulse', 'Reversing alarm', 'WWS_ContainerTerminalatthePortofDortmund', 132.18, 1.55, True, 620, 'Single Dortmund terminal signal isolated from overlapping alarms. Reverse proxy for short manoeuvres, vehicle unknown.'),
+    ('Dockside-latch', 'Spreader mechanism', 'aporee-33996-39098', 95.76, .62, False, 150, 'Sharp metallic snap at Trieste sailing port. Trigger once on lock engagement. Marina hardware stands in for the spreader.'),
+    ('Dockside-release', 'Spreader mechanism', 'aporee-33996-39098', 96.45, .64, False, 120, 'Lighter metal chatter from Trieste sailing port. Play once on unlock as a spreader substitute.'),
+    ('Dockside-basin', 'Waterline', 'aporee-26170-30253', 38, 10.5, True, 80, 'Soft water, distant hum and a faint bird at Beiliao fishing port in Penghu. Keep low under idle machinery.'),
+    ('Dockside-wash', 'Waterline', 'aporee-26196-30281', 48.7, 5.3, True, 110, 'Close bubbling wash at Guoye fishing port in Penghu. Use near the quay edge and fade inland.'),
+    ('Dockside-drive', 'Trolley traverse', 'aporee-32836-37736', 109, 4.5, True, 55, 'Low sustained whine at the Le Havre lock. Substitute for a loaded trolley drive. Fade out before landing.'),
+    ('Dockside-ferry', 'Vessel engine', 'aporee-31085-35730', 18, 4.5, True, 115, 'Low engine vibration on the Belfast to Scotland ferry. Loop under a moving vessel and fade at berth.'),
+    ('Dockside-hiss', 'Truck brake', GANTRY, 107.18, .93, False, 1300, 'Short hiss during crane loading at Rauma. Air brake proxy for the last instant of a stop.'),
+    ('Dockside-idle', 'Truck traffic', STACK, 45.6, 2.74, True, 42, 'Low running engine before a warning in the Rauma stacker yard. Stationary truck proxy, vehicle unconfirmed.'),
     ('Yard-catch', 'Spreader mechanism', STACK, 18.66, .76, False, 78, 'Sliding metal and a firm catch during Rauma truck loading. Twistlock proxy.'),
     ('Yard-knock', 'Spreader mechanism', STACK, 20.0, .81, False, 62, 'Two low mechanical knocks during reach stacker handling. Twistlock proxy.'),
     ('Rauma-warning', 'Crane start', 'WWS_Mobileharbourcrane', 4.86, 2.57, True, 750, 'Three clear pulses from a Gottwald mobile crane operation. Gantry travel proxy.'),
@@ -99,6 +108,11 @@ def render(sources, save, digest, rate):
                                      'license_url', 'attribution', 'commercial_use')}
         edit = '500 ms loop crossfade' if loop else 'edge fades'
         credit.update(start=start, length=length, changes=f'Mono excerpt, {cutoff} Hz low cut, {edit}, loudness match and peak control.')
+        if name == 'Dockside-pulse':
+            band = signal.butter(4, [940, 1110], fs=rate, btype='bandpass', output='sos')
+            time = np.arange(len(x))/rate
+            x = signal.sosfilt(band, x) * np.clip((time-.51)/.02, 0, 1) * np.clip((.91-time)/.06, 0, 1)
+            credit['changes'] += ' Bandpass 940–1110 Hz and single pulse gate.'
         if name == 'Back-up':
             # Keep the recorded warning and its first overtone above the engine.
             def isolate(hz):

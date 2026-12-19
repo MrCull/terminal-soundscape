@@ -25,7 +25,7 @@ Astra auditioned short source passages, the 38 new edits (excerpts for longer fi
 - The high call in Niehl gull and the prominent splashes in Hobe tide make repetitions easy to recognise. Use these sparingly under quieter beds such as Muggia channel.
 - The Bratislava rail recordings retain the rolling background. The telegraph takes have more space between attacks and are better suited to isolated cues.
 
-FFmpeg loudnorm measured the 91 delivered WAVs between −24.09 and −23.96 LUFS integrated, with maximum true peak −2.32 dBTP. This applies to individual clips. Scene levels vary with the mix. For source rights and precise edits see [bank.json](../../starter/bank.json).
+FFmpeg loudnorm measured the 100 delivered WAVs between −24.06 and −23.95 LUFS integrated, with maximum true peak −2.89 dBTP. This applies to individual clips. Scene levels vary with the mix. For source rights and precise edits see [bank.json](../../starter/bank.json).
 
 ## Terminal Twin comparisons
 
