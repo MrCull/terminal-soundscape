@@ -10,7 +10,7 @@ Run from the repository root with Python 3.10+ into a new directory.
 python tools/twin.py build/twin
 ```
 
-The output includes eight WAVs under `sounds/`, a runtime manifest with SHA-256 hashes, credits by filename and a coverage report listing alternatives, outstanding recording needs and human approval status. Retain the credits with any distribution. The CI artifact is for audition only.
+The output includes eight WAVs under `sounds/`, a runtime manifest with SHA-256 hashes, descriptions and per-cue playback guidance, credits by filename and a coverage report listing alternatives, outstanding recording needs and human approval status. Retain the credits with any distribution. The CI artifact is for audition only.
 
 The [source manifest](manifest.json) follows [soundMixer.ts](https://github.com/MrCull/shipping-container-sims/blob/main/src/sims/terminal-twin/modules/soundMixer.ts) and [positionalSound.ts](https://github.com/MrCull/shipping-container-sims/blob/main/src/sims/terminal-twin/modules/positionalSound.ts). The mixer Git blob ID records the checked revision. For each profile every listed machine uses every listed state. The first choice is the default. Files match the names in `src/sims/terminal-twin/assets/sounds/`. No simulator checkout or automatic installation is required. Recheck both files and update the contract test when the simulator changes.
 
@@ -28,3 +28,12 @@ Run `PYTHONPATH=src python -m unittest discover -s tests` and `python tools/chec
 Run `python tools/review.py queue.json` for the current replacement queue, source counts per cue and overlapping excerpts. The overlap check flags excerpts sharing at least 80% of the shorter source range. Some are deliberate layers or edits of the same passage. Durations for derivatives without an explicit source length are estimates. This is a sourcing aid, not acoustic fingerprinting.
 
 To include feedback pasted from the listening room, save the Review desk JSON as a local file and add `--feedback my-reviews.json`. Use a fresh output path. The validator rejects stale clip hashes or a different pack version. Keep private reviewer data out of public commits. A listener's Keep verdict never updates the separate release gate.
+
+## Audition priorities for 0.3.1
+
+The eight defaults cover the current mixer. For one-shots use the playback fix in [simulator PR 463](https://github.com/MrCull/shipping-container-sims/pull/463) or verify the equivalent behaviour. Start offsets belong on loops only. A random offset on a short impact can discard its attack.
+
+- Compare Truck-drive while moving and waiting. If road noise sounds wrong at rest, give the simulator separate idle and travel states for audio.
+- Prioritise an isolated reversing alarm, close spreader lock and unlock recordings, a steady hoist motor, and gentle water without passing engines. Keep gull calls independent.
+- Check ASC and SHC landings at the contact event. The movement previews borrow impacts from other handling operations. The vessel movement is an experimental preview outside the eight mixer profiles.
+- Treat votes as listening preferences. Check repeated playback at several camera distances and verify source rights before approving a release.

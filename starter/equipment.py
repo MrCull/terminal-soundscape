@@ -6,7 +6,7 @@ labels = {
     'rmg':'RMG · Rail-mounted gantry', 'mobile':'Mobile harbour crane',
     'stacker':'Reach stacker', 'straddle':'Straddle carrier', 'forklift':'Forklift',
     'tractor':'Yard tractor', 'rail':'Freight train', 'reefer':'Reefer',
-    'gate':'Gate reader', 'yard':'Terminal ambience', 'harbour':'Harbour ambience',
+    'yard':'Terminal ambience', 'harbour':'Harbour ambience',
     'container':'Container', 'spreader':'Spreader'
 }
 handlers = 'sts asc shc rtg rmg mobile stacker straddle'
@@ -21,8 +21,6 @@ groups = {
     'Deck machinery': ('vessel','chain',4,3),
     'Engine telegraph': ('vessel','signal',4,3),
     'Forklift hydraulics': ('forklift','lift',3,4),
-    'Gate clearance': ('gate truck','entry',3,5),
-    'Gate rejection': ('gate truck','denied',3,4),
     'Harbour': ('harbour','ambience',5,4),
     'Mobile harbour crane': ('mobile','operation',5,3),
     'RMG rail crane': ('rmg asc','gantry carry',3,4),
@@ -47,7 +45,7 @@ groups = {
     'Yard tractor engine': ('tractor','idle',2,3),
 }
 overrides = {
-    'STS-carry':(4,5), 'Telegraph-triple':(4,3),
+    'STS-carry':(4,5),
     'Rauma-warning':(4,5), 'Dortmund-warning':(4,4), 'Handling-thump':(4,4),
     'Bridge-drive':(3,4), 'Yard-diesel':(3,4),
     'Queue-release':(3,4), 'Truck-idle':(3,4),
@@ -70,11 +68,10 @@ overrides = {
 }
 # Auditioned synth sketches. A recognisable trigger can still sound artificial.
 synth_scores = {
-    'Reader-error': (3,4), 'Gate-denied': (3,4), 'Reverse-pulse': (3,4), 'Reefer-fan': (3,4),
-    'Gate-pass': (3,4), 'Gate-clear': (3,4),
+    'Reverse-pulse': (3,4), 'Reefer-fan': (3,4),
 }
 actions = {
-    'STS-carry':'carry', 'Telegraph-triple':'signal telegraph', 'Pin-return':'putdown unlock',
+    'STS-carry':'carry', 'Pin-return':'putdown unlock',
     'Rauma-warning':'gantrying warning', 'Dortmund-warning':'gantrying warning',
     'Yard-diesel':'idle drive', 'Valve-release':'braking',
     'Truck-idle':'idle', 'Queue-release':'braking',

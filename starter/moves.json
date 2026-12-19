@@ -4,11 +4,11 @@
     "triggers": ["Spreader acquires box", "Loaded trolley travel during carrying or loading", "Box lands on ground position or vessel"]
   },
   "asc": {
-    "parts": ["ASC-pickup", "ASC-carry", "ASC-putdown"],
+    "parts": ["Hoist-take-up", "ASC-carry", "Box-settle"],
     "triggers": ["locking", "Loaded travel to slot or pad after lifting", "Contact before unlocking"]
   },
   "shc": {
-    "parts": ["SHC-pickup", "SHC-carry", "SHC-putdown"],
+    "parts": ["SHC-pickup", "SHC-carry", "Handling-thump"],
     "triggers": ["locking", "routing-loaded while driving", "End of lowering before unlocking"]
   },
   "truck": {

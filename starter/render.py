@@ -110,19 +110,6 @@ save('Reefer-fan', fan*(1+.09*np.sin(phase/2)) + .45*np.sin(2*phase) +
 t = np.arange(rate*1.5)/rate
 save('Reverse-pulse', np.tanh(1.6*np.sin(tau*1040*t))*np.clip((t-.5)*90,0,1)*
      np.clip((.86-t)*55,0,1), True)
-t = np.arange(rate*2)/rate
-def gate(start, end, fade=.015):
-    return np.clip((t-start)/fade,0,1)*np.clip((end-t)/fade,0,1)
-
-for name, freq, envelope, group, desc in [
-    ('Reader-error', 825, gate(.01,.09)+gate(.15,.23)+gate(.29,.56), 'Gate rejection', 'Two short reader chirps and a longer error tone.'),
-    ('Gate-denied', 660, gate(.01,.11)+gate(.18,.28)+gate(.35,.45), 'Gate rejection', 'Three rapid reader chirps for a failed check.'),
-    ('Gate-pass', 740, gate(0,.1)+gate(.14,.24), 'Gate clearance', 'Quick double reader chirp'),
-    ('Gate-clear', 988, gate(0,.32), 'Gate clearance', 'Single high clearance chime'),
-]:
-    phase = tau*freq*t + .08*np.sin(31*t)
-    y = sum(np.sin(k*phase)/k for k in range(1,10))
-    save(name, envelope*y, group=group, description=desc)
 
 yard.render(sources, save, digest, rate)
 motion.render(bank, out, save, rate)

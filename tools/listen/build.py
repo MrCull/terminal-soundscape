@@ -18,24 +18,23 @@ groups = {
     'Vehicles': 'Truck movement|SHC movement|Yard tractor engine|Yard tractor drive|Truck traffic|Truck brake|Trailer coupling|Reach stacker|AGV travel|Straddle carrier|Forklift hydraulics',
     'Port & rail': 'Rail shunting|Terminal yard|Harbour|Waterline',
     'Vessels': 'Vessel movement|Vessel engine|Deck machinery|Vessel signal|Engine telegraph',
-    'Signals': 'Crane start|Gate clearance|Gate rejection|Reversing alarm',
+    'Signals': 'Crane start|Reversing alarm',
 }
-featured = ['Landing-heavy','Landing-square','Handling-thump','Box-settle','Hoist-take-up','Quay-impact','Rockaway-diesel','Telegraph-triple',
-            'Carrier-pass','Hobe-tide','Rail-squeal','Yard-catch','Yard-knock','Trolley-run',
-            'Niehl-evening','Chain-tension','Ice-hall','Rauma-warning','Gull-single']
+featured = ['Landing-heavy','Landing-square','Handling-thump','Box-settle','Hoist-take-up','Quay-impact','Rockaway-diesel','Valve-release',
+            'Carrier-pass','Muggia-channel','Rail-squeal','Yard-catch','Truck-drive','Dortmund-warning',
+            'Niehl-evening','Truck-stop','Ice-hall','Rauma-warning','Gull-single']
 scenes = [
-    ('Sheltered basin','ship',[('Muggia-ripples',0,.48),('Gull-single',7,.085)]),
-    ('Working quay','crane',[('Trieste-lapping',0,.44),('Yard-distant',0,.18),('Gull-answer',5,.08)]),
-    ('Outer harbour','yard',[('Hobe-waves',0,.39),('Muggia-channel',0,.18),('Gull-flock',10,.065)]),
+    ('Sheltered basin','ship',[('Muggia-channel',0,.36),('Gull-single',7,.085)]),
+    ('Working quay','crane',[('Trieste-wash',0,.35),('Yard-distant',0,.18),('Gull-answer',5,.08)]),
+    ('Outer harbour','yard',[('Trieste-wash',0,.26),('Muggia-channel',0,.18),('Gull-flock',10,.065)]),
     ('Quayside lift', 'crane', [('Niehl-evening',0,.26),('Rauma-warning',1,.19),('Hoist-pay-out',2,.64),
                                ('Box-settle',7.45,.91),('Pin-return',9,.77),('Hoist-take-up',10,.52)]),
     ('Yard transfer','yard',[('Ice-hall',0,.17),('Carrier-pass',.2,.69),('Reverse-pulse',5,.26),
-                            ('Quay-hiss',8,.55),('Chassis-catch',9,.78),('Shuttle-approach',10,.63)]),
-    ('Harbour departure','ship',[('Hobe-tide',0,.35),('Telegraph-triple',.7,.35),
-                                 ('Breskens-departure',2,.55),('Workboat-call',5,.52),('Gull-answer',8,.23)]),
-    ('Morning tide','ship',[('Muggia-channel',0,.35),('Trieste-lapping',0,.12),('Gull-single',11,.05)]),
-    ('Night shift','crane',[('Yard-distant',0,.18),('Muggia-channel',0,.24),('Berth-hum',3,.09)]),
-    ('Quiet basin','yard',[('Trieste-wash',0,.19),('Hobe-tide',0,.055)]),
+                            ('Valve-release',8,.55),('Chassis-catch',9,.78),('Shuttle-approach',10,.63)]),
+    ('Harbour departure','ship',[('Trieste-wash',0,.26),('Rockaway-diesel',2,.42),('Gull-answer',8,.23)]),
+    ('Morning tide','ship',[('Muggia-channel',0,.35),('Yard-distant',0,.09),('Gull-single',11,.05)]),
+    ('Night shift','crane',[('Yard-distant',0,.18),('Muggia-channel',0,.24),('Rockaway-diesel',3,.09)]),
+    ('Quiet basin','yard',[('Trieste-wash',0,.19),('Muggia-channel',0,.055)]),
 ]
 
 

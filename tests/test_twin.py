@@ -44,6 +44,8 @@ class TwinTest(unittest.TestCase):
             self.assertEqual(len(files), 8)
             self.assertEqual({f.name for f in files}, twin.read(out/'credits.json').keys())
             for row in data['profiles'].values():
+                self.assertTrue(row['playback'].strip())
+                self.assertEqual(row['description'], self.tracks[row['id']]['description'])
                 digest = hashlib.sha256((out/'sounds'/row['file']).read_bytes()).hexdigest()
                 self.assertEqual(row['sha256'], digest)
             with self.assertRaises(FileExistsError):
